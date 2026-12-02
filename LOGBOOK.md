@@ -8,7 +8,7 @@ This file is public: never write passwords, client details or unfixed security i
 
 ## To do
 
-- [ ] Merge the 2 December pull request, then send a real test message through each form
+- [ ] Send a real test message through each of the three forms
 - [ ] Publish a first client testimonial (the section is ready but hidden in `index.html`)
 - [ ] Create or check the Google Business Profile, with details that match the site
 
@@ -16,7 +16,7 @@ This file is public: never write passwords, client details or unfixed security i
 
 ## 2 December 2026 — Visibility audit and security headers
 
-**Status: in a pull request, not published yet.**
+**Status: published.**
 
 **Why:** an audit of the site found no phone number on the main pages, no FAQ on the home page, no privacy notice near the forms and no page targeting local searches.
 
