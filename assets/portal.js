@@ -111,12 +111,12 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement, en = function () { return root.lang === 'en'; };
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
-  var home = !!document.getElementById('explorer'), base = home ? '' : 'index.html';
+  var home = !!document.getElementById('explorer'), base = home ? '' : '/';
 
   /* rubriques du site */
   var ITEMS = [
     ['Accueil', 'Home', 'Retour au début', 'Back to the top', base + '#top'],
-    ['Les offres', 'Offers', 'Sites à prix fixe', 'Fixed-price websites', 'boutique.html'],
+    ['Les offres', 'Offers', 'Sites à prix fixe', 'Fixed-price websites', '/boutique'],
     ['Services', 'Services', 'Ce que je fais', 'What I do', base + '#services'],
     ['Méthode', 'Process', '4 étapes', '4 steps', base + '#process'],
     ['Projets', 'Projects', 'ChantierBot, CVlink, MoodCast', 'ChantierBot, CVlink, MoodCast', base + '#projets'],

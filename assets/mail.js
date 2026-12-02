@@ -14,6 +14,11 @@
     if (body.email) body.replyto = body.email;
     var mail = fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return !!(j && j.success); }, function () { return r.ok; }); }, function () { return false; });
-    Promise.all([netlify, mail]).then(function (res) { done(res[0] || res[1]); });
+    Promise.all([netlify, mail]).then(function (res) {
+      var ok = res[0] || res[1];
+      // statistique anonyme : seul le nom du formulaire est compté, jamais son contenu
+      if (ok && window.umami) { try { window.umami.track('formulaire-envoye', { formulaire: body.formulaire }); } catch (e) {} }
+      done(ok);
+    });
   };
 })();

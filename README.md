@@ -1,20 +1,31 @@
-# NextLevel Dev — Landing page freelance
+# NextLevel Dev — Freelance web developer site
 
-Landing page futuriste pour une activité de développeur **full stack freelance**.
-Frontend, backend, bases de données, DevOps et intégration IA — une stack complète, un seul interlocuteur.
+The website of **NextLevel Dev**, Christophe Datcharry's freelance web development business in the French Basque Country. It presents fixed-price websites for tradespeople and shops, along with custom web applications and AI integration.
 
 > `{ CODE. BUILD. AUTOMATE. INNOVATE. }`
 
-**🔗 Site en ligne : [nextleveldev.fr](https://nextleveldev.fr)**
+**🔗 Live site: [nextleveldev.fr](https://nextleveldev.fr)** · **📓 Project history: [LOGBOOK.md](LOGBOOK.md)**
 
 ---
 
-## ✨ Aperçu
+## ✨ Features
 
-- **Fond 3D animé** (Three.js) : champ de particules néon + icosaèdre filaire, avec parallaxe souris.
-- **Terminal signature** repris de l'identité de marque (`const nextLevel = { ... }`) avec effet machine à écrire.
-- **Design system** cohérent : palette néon (cyan / bleu / violet / magenta) sur fond sombre, typographies `Rajdhani` (titres), `Inter` (texte), `JetBrains Mono` (code).
-- Sections : Hero · Services · Méthode · Résultats · Contact · Footer.
+- **French by default, with an English version**: a language switch remembers the visitor's choice. The local landing page is in French only.
+- **Quote builder**: visitors pick a plan and options, see the estimate update live, then send the request. There is no online payment.
+- **Contact forms** delivered by email, with a honeypot against spam.
+- **Launch offer** that can be switched off from a single file, which restores the regular prices across the site.
+- **Monthly theme**: an illustrated header scene that changes on the first of each month.
+- **Digital business card** with a downloadable vCard and a QR code.
+- **Cookie-free analytics** with Umami.
+
+## 🧱 Stack
+
+- Plain HTML, CSS and JavaScript: no framework and no build step
+- [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (self-hosted)
+- Google Fonts: Syne, Manrope, JetBrains Mono
+- [Netlify](https://www.netlify.com) for hosting and form history
+- [Web3Forms](https://web3forms.com) to forward form messages by email
+- [Umami](https://umami.is) for analytics
 
 ---
 
@@ -22,125 +33,91 @@ Frontend, backend, bases de données, DevOps et intégration IA — une stack co
 
 ```
 nextleveldev/
-├── index.html              # Page d'accueil (landing FR/EN, HTML + CSS + JS inline)
-├── boutique.html           # Boutique : formules, options, demande de devis par email (FR/EN)
-├── mentions-legales.html   # Mentions légales & confidentialité (FR/EN)
-├── manifest.json           # Manifeste PWA (icône, thème, nom)
-├── robots.txt              # Directives pour les moteurs de recherche
-├── sitemap.xml              # Plan du site pour le référencement
-├── README.md                # Ce fichier
+├── index.html              # Home page: services, FAQ, process, projects, contact
+├── boutique.html           # Plans, options and quote request
+├── contact.html            # Contact page
+├── carte.html              # Digital business card
+├── creation-site-internet-artisan-saint-palais.html   # Local landing page (French)
+├── mentions-legales.html   # Legal notice and privacy policy
+├── netlify.toml            # Security headers
+├── manifest.json           # Web app manifest
+├── robots.txt
+├── sitemap.xml
+├── LOGBOOK.md              # What changed, when and why
 └── assets/
-    ├── logo-lockup.png            # Logo + « NEXTLEVEL DEV » (partage social, JSON-LD)
-    ├── logo-mark.png              # Emblème N1 carré (favicon, navigation)
-    ├── logo-mark-transparent.png  # Emblème N1 fond transparent (à utiliser sur fond sombre)
-    └── logo.png                   # Image de marque d'origine (conservée)
+    ├── offer.js            # Launch offer settings
+    ├── mail.js             # Form submission
+    ├── season.js           # Monthly header theme
+    ├── portal.js           # Menu, section switching and page transitions
+    ├── intro.js            # Opening animation, played once per visit
+    ├── letters.js, fx.js, bg.js, smooth.js   # Visual effects and scrolling
+    ├── *.css               # Styles shared between pages
+    └── images, logos, vCard and QR code
 ```
 
 ---
 
-## 🎨 Pages de preview
+## 🚀 Run locally
 
-Deux pages autonomes, générées séparément du site principal (`index.html`), à titre de variante à évaluer avant de les fusionner ou non dans le site officiel. Le logo y est intégré en base64 : aucune dépendance à `assets/`, elles s'ouvrent telles quelles.
-
-### `landing-preview.html`
-
-Variante de la page d'accueil, même identité de marque mais traitement différent : wordmark en dégradé chrome → violet → cyan, cartes de services au format `<Vitrine />` / `<Pro />` / `<IA · Chatbot />`, séquence d'entrée animée au chargement (hero) puis révélations en fondu au scroll sur chaque section — le tout désactivé si `prefers-reduced-motion` est actif.
-
-### `boutique-preview.html`
-
-Page boutique / configurateur de devis : les 3 formules (Vitrine, Pro, IA & Chatbot) et des options (maintenance, hébergement, SEO, identité visuelle) sont sélectionnables, avec un récapitulatif et un total qui se mettent à jour en direct (JS, aucun backend). Le bouton final ouvre un e-mail pré-rempli vers `chris@nextleveldevcom.com` avec le détail de la sélection — **ce n'est pas un paiement en ligne**, juste un générateur de demande de devis.
-
-### Statut
-
-Ces deux pages ne sont pas encore reliées à `index.html` ni entre elles par des liens relatifs (elles ont été publiées indépendamment en tant qu'Artifacts Claude). À intégrer manuellement si retenues : remplacer les liens absolus vers les Artifacts par des chemins relatifs (`landing-preview.html`, `boutique-preview.html`), et brancher le bouton de devis sur un vrai formulaire si besoin.
-
----
-
-## 🚀 Lancer le site en local
-
-Aucune dépendance à installer : tout est autonome. Il suffit d'un serveur statique.
+You only need [Node.js](https://nodejs.org):
 
 ```bash
-# Option 1 — Python
-python3 -m http.server 8000
-
-# Option 2 — Node
 npx serve .
 ```
 
-Puis ouvrir `http://localhost:8000`.
+Then open the address shown in the terminal.
 
-> ⚠️ Ouvrir `index.html` directement (`file://`) fonctionne aussi, mais un serveur local est recommandé (chargement des polices et du manifest).
+Use a server that supports URLs without `.html`, as `serve` does. The menu links to `/boutique`, so opening the files directly or using `python -m http.server` breaks that link.
+
+> ⚠️ **Forms are live, even locally.** Submitting one sends a real email through Web3Forms.
+
+## 🌐 Deployment
+
+The site is hosted on Netlify, at [nextleveldev.fr](https://nextleveldev.fr). It is fully static and needs no build command.
 
 ---
 
-## 🌐 Déploiement
+## 🔧 Customisation
 
-Le site est actuellement déployé sur **Netlify** : **https://nextleveldev.netlify.app**
+| What | Where |
+|---|---|
+| Remaining launch spots (`0` ends the offer) | `PLACES_RESTANTES` in `assets/offer.js` |
+| Prices | `index.html`, `boutique.html` and the local landing page, including the structured data |
+| French text | Directly in the HTML |
+| English text | The `DICT` object in each page; `mentions-legales.html` holds both languages side by side |
+| Colours | `:root` CSS variables at the top of each page |
+| Monthly theme | `assets/season.js`; add `?mois=12` to the URL to preview a month |
+| Form delivery | `assets/mail.js` |
 
-Il est 100 % statique, donc déployable tout aussi bien sur **Vercel**, **GitHub Pages** ou **Cloudflare Pages**.
+**Two things to remember when editing:**
 
-1. Poussez le dossier sur un dépôt Git.
-2. Connectez-le à l'hébergeur.
-3. Aucun build nécessaire — dossier racine = `/`.
-
-Pensez à remplacer `https://nextleveldev.example/` par votre vrai domaine dans :
-`index.html` (balises canonical / Open Graph / JSON-LD), `sitemap.xml` et `robots.txt`.
+- **Changing French text:** update the matching key in `DICT` too. The English translation is looked up by the exact French text.
+- **Adding an external service** (script, font, API): allow its domain in the `Content-Security-Policy` in `netlify.toml`, or browsers will block it.
 
 ---
 
 ## 🔍 SEO
 
-- Balises `<title>` et `<meta name="description">` optimisées.
-- **Open Graph** + **Twitter Card** pour un partage propre sur les réseaux.
-- **Données structurées JSON-LD** (`ProfessionalService`) pour les moteurs.
-- `canonical`, `robots.txt`, `sitemap.xml`, `theme-color`.
-- HTML sémantique (`header`, `main`, `section`, `article`, `footer`, `ol`).
+- A unique title, description and canonical URL for each page
+- Open Graph tags on every page except the legal notice
+- JSON-LD structured data: local business, service and FAQ
+- `sitemap.xml` and `robots.txt`
 
-## ♿ Accessibilité (WCAG)
+## 🔒 Security and privacy
 
-- **Lien d'évitement** (« Aller au contenu principal »).
-- Navigation au **clavier** avec `:focus-visible` visible partout.
-- **Contrastes** de texte conformes AA sur fond sombre.
-- `alt` pertinents, éléments décoratifs marqués `aria-hidden`.
-- Landmarks ARIA, `aria-label`, `aria-expanded` sur le menu, `aria-live` sur le retour du formulaire.
-- **`prefers-reduced-motion`** respecté : animations 3D, curseur et révélations désactivés si l'utilisateur le demande (fond statique en secours).
+- Security headers set in `netlify.toml`: Content Security Policy, framing protection, referrer and permissions policies
+- No cookies and no advertising trackers
+- A privacy notice under every form
+- The Web3Forms key in `assets/mail.js` is a public key, designed to be visible in the browser. Never commit private keys to this repository.
 
-## ⚡ Performance
+## ♿ Accessibility
 
-- **Zéro framework** : HTML/CSS/JS natif.
-- Polices en **preconnect** + `display=swap`.
-- Three.js chargé en **`defer`** (après le rendu de la page) — fallback statique si absent.
-- Animation **mise en pause** quand l'onglet est masqué (CPU + batterie).
-- `IntersectionObserver` pour les révélations (pas d'écoute de scroll coûteuse).
-- Resize **débounced**, `pixelRatio` plafonné à 2.
+- Animations are reduced or turned off when the visitor has enabled `prefers-reduced-motion`
+- Visible keyboard focus
+- Form results are announced to screen readers
 
 ---
 
-## 🔧 Personnalisation
+## 📄 License
 
-| Élément | Où le modifier |
-|---|---|
-| Couleurs | variables CSS `:root` dans `index.html` |
-| Textes | directement dans le HTML |
-| Email de contact | rechercher `hello@nextleveldev.example` |
-| Densité des particules 3D | constante `COUNT` dans le script |
-
-### Brancher le formulaire de contact
-
-Le formulaire est en démo (aucun backend). Pour recevoir les messages, utilisez un service sans serveur :
-
-- **Formspree** : `<form action="https://formspree.io/f/VOTRE_ID" method="POST">`
-- **Netlify Forms** : ajoutez `netlify` à la balise `<form>`.
-
----
-
-## 🧱 Stack
-
-- HTML5 sémantique · CSS3 (variables, grid, clamp) · JavaScript (ES6+)
-- [Three.js](https://threejs.org/) r128 pour la 3D
-- Google Fonts : Rajdhani, Inter, JetBrains Mono
-
-## 📄 Licence
-
-Projet personnel NextLevel Dev. Le logo et l'identité de marque restent la propriété de leur auteur.
+The code is released under the [MIT License](LICENSE). The NextLevel Dev logo and brand identity remain the property of their owner.
