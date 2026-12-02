@@ -118,6 +118,8 @@ The site is hosted on Netlify, at [nextleveldev.fr](https://nextleveldev.fr). It
 
 ---
 
-## 📄 License
+## 📄 Copyright
 
-The code is released under the [MIT License](LICENSE). The NextLevel Dev logo and brand identity remain the property of their owner.
+© 2026 NextLevel Dev, Christophe Datcharry. All rights reserved.
+
+The code, texts, images, logo and brand identity may not be copied or reused without prior written permission. This does not apply to third-party components such as [Lenis](https://github.com/darkroomengineering/lenis), which keep their own licenses.

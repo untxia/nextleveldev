@@ -33,12 +33,14 @@ This file is public: never write passwords, client details or unfixed security i
 - Added security headers in `netlify.toml`.
 - Added anonymous counting of phone clicks and sent forms.
 - Rewrote the README in English to match the current site, and started this logbook.
+- Removed the MIT License.
 
 **Decisions**
 
 - **A discreet phone number:** the audit suggested showing it everywhere. It stays off the home page, the footers and the data given to search engines, so visitors are guided to the forms first.
 - **French by default:** the site targets local tradespeople. Browsers set to another language, possibly including search engine robots, used to get the English version.
 - **A notice instead of a consent checkbox:** the forms are only used to answer a request and prepare a quote.
+- **All rights reserved instead of MIT:** the license let anyone reuse the site's code, while the legal notice forbids it. Copies made earlier under MIT keep that license.
 - **No invented testimonials:** the section stays hidden until a real client has given one.
 
 **Checked:** every page in Chrome, on desktop and mobile sizes, with the security headers on. Form submissions were simulated, so real email delivery still needs a test after publishing.
