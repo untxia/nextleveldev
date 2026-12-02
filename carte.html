@@ -8,12 +8,12 @@
 <meta name="author" content="NextLevel Dev">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#08080c">
-<link rel="canonical" href="https://nextleveldev.fr/carte.html">
+<link rel="canonical" href="https://nextleveldev.fr/carte">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NextLevel Dev">
 <meta property="og:title" content="Carte de visite numérique · Christophe Datcharry · NextLevel Dev">
 <meta property="og:description" content="Ajoutez mon contact en un geste : développeur web &amp; IA freelance, Pays Basque, Béarn et à distance.">
-<meta property="og:url" content="https://nextleveldev.fr/carte.html">
+<meta property="og:url" content="https://nextleveldev.fr/carte">
 <meta property="og:image" content="https://nextleveldev.fr/assets/logo-lockup.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -414,8 +414,7 @@
   function initial() {
     var s = stored();
     if (s === 'fr' || s === 'en') return s;
-    var nl = (navigator.language || 'fr').toLowerCase();
-    return nl.indexOf('fr') === 0 ? 'fr' : 'en';
+    return 'fr'; // français par défaut ; l'anglais s'active avec le bouton EN
   }
   function translate(l) {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), nodes = [], t;
