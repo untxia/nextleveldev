@@ -249,3 +249,49 @@
 @media (prefers-reduced-motion: reduce) {
   .season-bar .pp .physique { transform: none !important; }
 }
+
+
+/* Paysages plus profonds et météo saisonnière */
+.season-bar .ss-land { filter: drop-shadow(0 -1px 2px rgba(0,0,0,.12)); }
+.season-bar .ss-weather { position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; opacity:.72; }
+.season-bar .ss-weather::before,
+.season-bar .ss-weather::after { content:""; position:absolute; inset:-30% -10%; pointer-events:none; }
+.season-bar[data-weather="snow"] .ss-weather::before {
+  background-image: radial-gradient(2px 2px at 8% 18%,rgba(255,255,255,.9) 50%,transparent 60%), radial-gradient(1.5px 1.5px at 32% 62%,rgba(255,255,255,.8) 50%,transparent 60%), radial-gradient(2px 2px at 70% 34%,rgba(255,255,255,.8) 50%,transparent 60%), radial-gradient(1px 1px at 88% 76%,rgba(255,255,255,.8) 50%,transparent 60%);
+  background-size:150px 90px; animation:ssWeatherSnow 8s linear infinite; opacity:.55;
+}
+.season-bar[data-weather="rain"] .ss-weather::before,
+.season-bar[data-weather="showers"] .ss-weather::before {
+  background:repeating-linear-gradient(105deg,transparent 0 24px,rgba(190,220,255,.42) 25px,transparent 26px 42px);
+  animation:ssWeatherRain .55s linear infinite; opacity:.38;
+}
+.season-bar[data-weather="rain"] .ss-weather::after,
+.season-bar[data-weather="showers"] .ss-weather::after {
+  background:linear-gradient(180deg,rgba(15,23,42,.06),rgba(15,23,42,.2));
+}
+.season-bar[data-weather="mist"] .ss-weather::before {
+  inset:35% -20% -15%; background:linear-gradient(90deg,transparent,rgba(220,232,245,.28),rgba(255,255,255,.12),transparent);
+  filter:blur(8px); animation:ssWeatherMist 13s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="heat"] .ss-weather::before,
+.season-bar[data-weather="sunny"] .ss-weather::before {
+  inset:auto -10% 0; height:45%; background:linear-gradient(0deg,rgba(255,208,130,.14),transparent);
+  filter:blur(5px); animation:ssHeat 5s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="autumn"] .ss-weather::before,
+.season-bar[data-weather="breeze"] .ss-weather::before,
+.season-bar[data-weather="coastal"] .ss-weather::before {
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);
+  animation:ssWind 7s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="spring"] .ss-weather::before {
+  background:linear-gradient(180deg,transparent 55%,rgba(190,230,255,.09));
+}
+@keyframes ssWeatherSnow { from { transform:translate3d(-12px,-12px,0); } to { transform:translate3d(18px,55px,0); } }
+@keyframes ssWeatherRain { from { transform:translate3d(-8px,-12px,0); } to { transform:translate3d(14px,24px,0); } }
+@keyframes ssWeatherMist { from { transform:translateX(-12%); opacity:.25; } to { transform:translateX(12%); opacity:.7; } }
+@keyframes ssHeat { from { opacity:.35; transform:translateY(0); } to { opacity:.8; transform:translateY(-3px); } }
+@keyframes ssWind { from { transform:translateX(-4%); opacity:.2; } to { transform:translateX(4%); opacity:.65; } }
+@media (prefers-reduced-motion:reduce) {
+  .season-bar .ss-weather::before, .season-bar .ss-weather::after { animation:none !important; }
+}
