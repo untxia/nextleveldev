@@ -197,3 +197,55 @@
   .season-bar .pp.walk, .season-bar .pp.run,
   .season-bar .pp.walk *, .season-bar .pp.run * { animation: none !important; }
 }
+
+
+/* Silhouettes différenciées : morphologies cohérentes selon les personnages */
+.season-bar .pp .physique {
+  transform-box: view-box;
+  transform-origin: 20px 50%;
+}
+.season-bar .pp.build-slim .physique { filter: none; }
+.season-bar .pp.build-average .physique { filter: none; }
+.season-bar .pp.build-stocky .physique { filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
+
+/* Marche avec transfert du poids et foulée moins saccadée */
+.season-bar .pp.walk .lg-a,
+.season-bar .pp.run .lg-a { transform-origin: 50% 7%; }
+.season-bar .pp.walk .lg-b,
+.season-bar .pp.run .lg-b { transform-origin: 50% 7%; }
+.season-bar .pp.walk .am-a,
+.season-bar .pp.run .am-a { transform-origin: 50% 10%; }
+.season-bar .pp.walk .am-b.sw,
+.season-bar .pp.run .am-b.sw { transform-origin: 50% 10%; }
+.season-bar .pp.walk .lg-a { animation: ssStrideA .72s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .lg-b { animation: ssStrideB .72s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .am-a { animation: ssSwingA .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-b.sw { animation: ssSwingB .72s ease-in-out infinite; }
+.season-bar .pp.run .lg-a { animation: ssStrideA .4s ease-in-out infinite; }
+.season-bar .pp.run .lg-b { animation: ssStrideB .4s ease-in-out infinite; }
+.season-bar .pp.run .am-a { animation: ssSwingA .4s ease-in-out infinite; }
+.season-bar .pp.run .am-b.sw { animation: ssSwingB .4s ease-in-out infinite; }
+@keyframes ssStrideA {
+  0%,100% { transform: rotate(25deg) translateY(-.3%); }
+  50% { transform: rotate(-25deg) translateY(.6%); }
+}
+@keyframes ssStrideB {
+  0%,100% { transform: rotate(-25deg) translateY(.6%); }
+  50% { transform: rotate(25deg) translateY(-.3%); }
+}
+@keyframes ssSwingA {
+  0%,100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes ssSwingB {
+  0%,100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+.season-bar .pp.walk { animation: ssWeightShift .72s ease-in-out infinite; }
+@keyframes ssWeightShift {
+  0%,100% { transform: translateY(0) rotate(-.35deg); }
+  50% { transform: translateY(-.8%) rotate(.35deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp .physique { transform: none !important; }
+}
