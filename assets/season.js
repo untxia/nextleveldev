@@ -79,7 +79,22 @@
   function bare() { return S('0 0 40 60', '<g fill="none" stroke="#3b2c22" stroke-linecap="round"><path d="M20,60 V26" stroke-width="4"/><path d="M20,40 L9,26 M20,34 L32,20 M20,28 L13,12 M20,27 L26,8 M9,26 L4,22 M32,20 L37,19 M13,12 L9,8" stroke-width="2"/></g>'); }
   function palm() { var f = ''; [-70, -35, 0, 35, 70].forEach(function (a) { f += '<path transform="rotate(' + a + ' 22 14)" d="M22,14 q4,-12 1,-22 q-6,10 -1,22z" fill="#2f9a5a"/>'; }); return S('0 0 44 62', '<path d="M24,62 q-6,-24 -2,-48" fill="none" stroke="#8a5a34" stroke-width="3.6" stroke-linecap="round"/><g class="sway">' + f + '</g><circle cx="21" cy="16" r="2" fill="#6b3f1f"/>'); }
   function house(col, snow) {
-    return S('0 0 50 46', '<rect x="6" y="20" width="38" height="26" fill="' + col + '"/><rect x="6" y="20" width="38" height="26" ' + SH + '/><path d="M2,22 L25,3 L48,22Z" fill="' + (snow ? '#eef4fb' : '#7c2d12') + '"/><rect x="34" y="5" width="5" height="10" fill="' + dk(col, .7) + '"/><rect x="21" y="32" width="8" height="14" rx="1" fill="#3b2416"/><rect class="blink" x="10" y="26" width="8" height="8" rx="1" fill="#fde68a"/><rect x="32" y="26" width="8" height="8" rx="1" fill="#fcd34d"/>' + (snow ? '<rect x="33" y="3" width="7" height="3" rx="1.5" fill="#eef4fb"/>' : ''));
+    var roof = snow ? '#eaf2fb' : '#713b2c';
+    var trim = dk(col, .72);
+    var s = '<ellipse cx="25" cy="45.5" rx="25" ry="2.2" fill="#07101b" opacity=".28"/>';
+    s += '<path d="M4,21 L25,3 L47,21 L43,23 L25,8 L8,23Z" fill="' + dk(roof, .72) + '"/>';
+    s += '<path d="M2,21 L25,2 L48,21 L44,22 L25,6 L6,22Z" fill="' + roof + '"/>';
+    s += '<path d="M7,21 H43 V45 H7Z" fill="' + col + '"/><path d="M7,21 H43 V45 H7Z" ' + SH + '/>';
+    s += '<path d="M7,25 H43 M7,42 H43" stroke="' + trim + '" stroke-width=".8" opacity=".55"/>';
+    s += '<path d="M33,7 V15 H38 V10" fill="' + trim + '" opacity=".9"/>';
+    s += '<rect x="20" y="31" width="9" height="14" rx="1" fill="#30231f"/><circle cx="27" cy="38" r=".7" fill="#fcd34d"/>';
+    s += '<rect x="10" y="26" width="8" height="9" rx=".7" fill="#26394a"/><rect x="31" y="26" width="8" height="9" rx=".7" fill="#26394a"/>';
+    s += '<path d="M14,26 V35 M10,30.5 H18 M35,26 V35 M31,30.5 H39" stroke="#d7e5ef" stroke-width=".7" opacity=".85"/>';
+    s += '<rect class="blink" x="11" y="27" width="6" height="7" rx=".5" fill="#ffd98a" opacity=".9"/><rect class="blink b2" x="32" y="27" width="6" height="7" rx=".5" fill="#ffe5a0" opacity=".82"/>';
+    s += '<path d="M3,22 L25,3 L47,22" fill="none" stroke="#fff" stroke-width=".8" opacity=".24"/>';
+    if (snow) s += '<path d="M2,20 Q12,17 20,19 T48,19 L45,22 Q35,20 25,22 T4,23Z" fill="#fff"/><path d="M34,7 Q37,5 40,7 V10 H34Z" fill="#fff"/>';
+    else s += '<path d="M7,21 L25,7 L43,21" fill="none" stroke="#f4b58a" stroke-width=".7" opacity=".5"/>';
+    return S('0 0 50 46', s);
   }
   function skyline() {
     var s = '', x = 0, i = 0;
@@ -246,7 +261,7 @@
   function defs() {
     if (document.getElementById('ss-shade')) return;
     var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient></defs></svg>';
+    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".48" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="ss-atmosphere" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#07101b" stop-opacity=".2"/></linearGradient></defs></svg>';
     document.body.appendChild(d);
   }
 
