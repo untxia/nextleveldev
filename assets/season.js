@@ -34,9 +34,13 @@
     s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/>';
     if (o.acc === 'backpack') s += '<rect x="5.5" y="20.5" width="9" height="16" rx="3.5" fill="' + (o.accCol || '#ef4444') + '"/><rect x="5.5" y="20.5" width="9" height="16" rx="3.5" ' + SH + '/>';
     s += '<g class="am-a"><rect x="10.4" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + dk(sh) + '"/><circle cx="12.8" cy="38.4" r="2.4" fill="' + dk(sk, .85) + '"/></g>';
-    s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="' + dk(pa) + '"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/></g>';
-    s += '<g class="lg-b"><rect x="19.8" y="38" width="5.6" height="20.5" rx="2.8" fill="' + pa + '"/><rect x="19.4" y="57" width="8.6" height="4.6" rx="2.3" fill="#262633"/></g>';
+    s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="' + dk(pa) + '"/><path d="M15.5,42 V55 M18.8,43 V55" stroke="#fff" stroke-width=".45" opacity=".16"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/><path d="M15,59.2 H21" stroke="#fff" stroke-width=".45" opacity=".25"/></g>';
+    s += '<g class="lg-b"><rect x="19.8" y="38" width="5.6" height="20.5" rx="2.8" fill="' + pa + '"/><path d="M21,42 V55 M24.2,43 V55" stroke="#fff" stroke-width=".45" opacity=".13"/><rect x="19.4" y="57" width="8.6" height="4.6" rx="2.3" fill="#262633"/><path d="M20.2,59.2 H26.4" stroke="#fff" stroke-width=".45" opacity=".22"/></g>';
+    s += '<path d="M12,23 Q8,23 9,30 L11,36 L14,34 L14,27Z" fill="' + dk(sh, .82) + '"/><path d="M28,23 Q32,23 31,30 L29,36 L26,34 L26,27Z" fill="' + dk(sh, .78) + '"/>';
     s += '<rect x="12" y="19.5" width="16" height="23" rx="6.5" fill="' + sh + '"/><rect x="12" y="19.5" width="16" height="23" rx="6.5" ' + SH + '/>';
+    s += '<path d="M20,20 V41 M15,23 Q20,26 25,23" fill="none" stroke="' + dk(sh, .68) + '" stroke-width=".65" opacity=".58"/><path d="M15,27 H18 M22,27 H25" stroke="#fff" stroke-width=".45" opacity=".3"/>';
+    s += '<path d="M14,41 Q20,43 26,41" fill="none" stroke="' + dk(sh, .58) + '" stroke-width=".7" opacity=".55"/>';
+    s += '<path d="M14.4,39.5 H17.5 M22.5,39.5 H25.6" stroke="#fff" stroke-width=".55" opacity=".22"/>';
     if (o.ribbon) s += ribbon(22.5, 28.5, 3.4, o.ribbon);
     if (o.acc === 'ring') s += '<ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#f97316" stroke-width="4.4"/><ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#fff" stroke-width="4.4" stroke-dasharray="5 9"/>';
     if (o.acc === 'scarf') s += '<rect x="12.4" y="17.8" width="15.4" height="4.8" rx="2.4" fill="' + (o.accCol || '#22d3ee') + '"/><rect x="14" y="20.5" width="4.2" height="10" rx="1.7" fill="' + dk(o.accCol || '#22d3ee', .85) + '"/>';
@@ -48,7 +52,10 @@
     else if (o.hat === 'cap') s += '<path d="M12.4,9.4 a7.6,7.8 0 0 1 15.2,0z" fill="' + hc + '"/><rect x="24.5" y="7.8" width="7.5" height="2" rx="1" fill="' + dk(hc, .75) + '"/>';
     else if (o.hat === 'straw') s += '<ellipse cx="20" cy="7.6" rx="11.5" ry="2.3" fill="#e2bd62"/><path d="M14,7.6 a6,5.4 0 0 1 12,0z" fill="#eccb78"/><rect x="14" y="6" width="12" height="1.6" fill="#b45309"/>';
     else s += '<path d="M12.4,10.6 a7.6,7.6 0 0 1 15.1,-1.2 c-2,-2.6 -6,-3.4 -9,-2.4 c-2.6,.5 -4.7,1.7 -6.1,3.6z" fill="' + ha + '"/>';
-    s += '<circle cx="23.5" cy="11" r=".95" fill="#17171f"/>';
+    s += '<ellipse cx="23.5" cy="11" rx="1.15" ry="1.45" fill="#17171f"/><circle cx="23.85" cy="10.55" r=".38" fill="#fff" opacity=".8"/>';
+    s += '<path d="M18.5,9.3 q1.5,-1.1 3,0" fill="none" stroke="' + dk(ha, .8) + '" stroke-width=".65" stroke-linecap="round"/>';
+    s += '<path d="M25.2,15.2 q-1.6,.9 -3.2,0" fill="none" stroke="#b66d58" stroke-width=".55" stroke-linecap="round" opacity=".8"/>';
+    s += '<ellipse cx="16.1" cy="13.4" rx="1.6" ry=".8" fill="#ef9a91" opacity=".2"/>';
     if (o.glasses) s += '<rect x="20.2" y="9" width="7.6" height="3.6" rx="1.7" fill="#0b0b12"/><path d="M20.2,10.4 L12.8,9.6" stroke="#0b0b12" stroke-width=".8"/>';
     if (o.stache) s += stache(24.4, 14.2, 3.3, o.stache === true ? '#2a1c14' : o.stache);
     else s += '<path d="M22.3,14.6 q1.7,1.3 3.3,0" fill="none" stroke="#7a4a3a" stroke-width=".8" stroke-linecap="round"/>';
