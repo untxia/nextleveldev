@@ -30,8 +30,8 @@
   /* ---------- personnage ---------- */
   function person(o) {
     o = o || {};
-    var sk = o.skin || '#f0c8a4', sh = o.shirt || '#8b5cf6', pa = o.pants || '#2a3350', ha = o.hair || '#3a2a20', HX = 40.4, HY = 31.5, s = '';
-    s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/>';
+    var sk = o.skin || '#f0c8a4', sh = o.shirt || '#8b5cf6', pa = o.pants || '#2a3350', ha = o.hair || '#3a2a20', HX = 40.4, HY = 31.5, s = '';\n    var bodyKey = String(o.build || o.shirt || 'average'), bodyHash = 0; for (var bi = 0; bi < bodyKey.length; bi++) bodyHash = (bodyHash * 31 + bodyKey.charCodeAt(bi)) | 0;\n    var physique = o.build || ['slim', 'average', 'stocky'][Math.abs(bodyHash) % 3], bodyScale = physique === 'stocky' ? 1.2 : physique === 'slim' ? .88 : 1;
+    s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/><g class="physique" transform="translate(' + (20 - 20 * bodyScale).toFixed(2) + ',0) scale(' + bodyScale.toFixed(2) + ',1)">';
     if (o.acc === 'backpack') s += '<rect x="5.5" y="20.5" width="9" height="16" rx="3.5" fill="' + (o.accCol || '#ef4444') + '"/><rect x="5.5" y="20.5" width="9" height="16" rx="3.5" ' + SH + '/>';
     s += '<g class="am-a"><rect x="10.4" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + dk(sh) + '"/><circle cx="12.8" cy="38.4" r="2.4" fill="' + dk(sk, .85) + '"/></g>';
     s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="url(#ss-trousers)"/><path d="M15.5,42 V55 M18.8,43 V55" stroke="#fff" stroke-width=".45" opacity=".16"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/><path d="M15,59.2 H21" stroke="#fff" stroke-width=".45" opacity=".25"/></g>';
@@ -69,7 +69,7 @@
     if (h === 'stick') s += '<path d="M' + HX + ',' + (HY - 2) + ' L44,62" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>';
     if (h === 'string') s += '<path d="M' + HX + ',' + HY + ' Q52,10 70,-26" fill="none" stroke="#e5e7eb" stroke-width=".5"/>';
     s += '<g class="am-b ' + (o.wave ? 'am-w' : h ? 'am-h' : 'sw') + '"><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + sh + '"/><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" ' + SH + '/><circle cx="26.9" cy="38.4" r="2.4" fill="' + sk + '"/></g>';
-    return S('-8 -30 64 94', s, 'pp ' + (o.mode || 'walk'));
+    s += '</g>';\n    return S('-8 -30 64 94', s, 'pp ' + (o.mode || 'walk') + ' build-' + physique);
   }
 
   /* ---------- décors ---------- */
