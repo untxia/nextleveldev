@@ -123,3 +123,19 @@
 @media (prefers-reduced-motion: reduce) {
   .season-bar .ss-i, .season-bar .ss-a, .season-bar .ss-ban { filter: none; }
 }
+
+/* Mouvement plus organique : vent, marche et vie dans les décors */
+.season-bar .pp.walk { animation: ssBob .42s ease-in-out infinite alternate; }
+.season-bar .pp.run { animation-duration: .19s; }
+.season-bar .pp .lg-a, .season-bar .pp .lg-b,
+.season-bar .pp .am-a, .season-bar .pp .am-b { transform-box: fill-box; }
+.season-bar .ss-i:not(.sky) { transform-origin: 50% 100%; }
+.season-bar .ss-i.cloud { opacity: .8; }
+.season-bar .ss-f { filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
+@keyframes ssBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp.walk, .season-bar .pp.run { animation: none !important; }
+}
