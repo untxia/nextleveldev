@@ -139,3 +139,61 @@
 @media (prefers-reduced-motion: reduce) {
   .season-bar .pp.walk, .season-bar .pp.run { animation: none !important; }
 }
+
+
+/* Gestuelle plus naturelle : appuis, inertie et micro-mouvements */
+.season-bar .pp.walk {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: ssBodyWalk .72s cubic-bezier(.36,.02,.58,1) infinite;
+}
+.season-bar .pp.run {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: ssBodyRun .38s ease-in-out infinite;
+}
+.season-bar .pp.walk .lg-a,
+.season-bar .pp.walk .lg-b,
+.season-bar .pp.walk .am-a,
+.season-bar .pp.walk .am-b.sw {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+}
+.season-bar .pp.walk .lg-a { animation: ssLegA .72s ease-in-out infinite; }
+.season-bar .pp.walk .lg-b { animation: ssLegB .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-a { animation: ssArmA .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-b.sw { animation: ssArmB .72s ease-in-out infinite; }
+.season-bar .pp.run .lg-a { animation: ssLegA .38s ease-in-out infinite; }
+.season-bar .pp.run .lg-b { animation: ssLegB .38s ease-in-out infinite; }
+.season-bar .pp.run .am-a { animation: ssArmA .38s ease-in-out infinite; }
+.season-bar .pp.run .am-b.sw { animation: ssArmB .38s ease-in-out infinite; }
+.season-bar .pp .am-w { transform-box: fill-box; transform-origin: 50% 8%; }
+.season-bar .pp:not(.idle) { filter: drop-shadow(0 1.5px 1.6px rgba(0,0,0,.32)); }
+@keyframes ssBodyWalk {
+  0%,100% { transform: translateY(0) rotate(-.5deg); }
+  50% { transform: translateY(-1.1%) rotate(.5deg); }
+}
+@keyframes ssBodyRun {
+  0%,100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-2.2%) rotate(1.2deg); }
+}
+@keyframes ssLegA {
+  0%,100% { transform: rotate(22deg) translateY(-.5%); }
+  50% { transform: rotate(-22deg) translateY(.5%); }
+}
+@keyframes ssLegB {
+  0%,100% { transform: rotate(-22deg) translateY(.5%); }
+  50% { transform: rotate(22deg) translateY(-.5%); }
+}
+@keyframes ssArmA {
+  0%,100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes ssArmB {
+  0%,100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp.walk, .season-bar .pp.run,
+  .season-bar .pp.walk *, .season-bar .pp.run * { animation: none !important; }
+}
