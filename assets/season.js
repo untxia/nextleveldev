@@ -34,10 +34,10 @@
     s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/>';
     if (o.acc === 'backpack') s += '<rect x="5.5" y="20.5" width="9" height="16" rx="3.5" fill="' + (o.accCol || '#ef4444') + '"/><rect x="5.5" y="20.5" width="9" height="16" rx="3.5" ' + SH + '/>';
     s += '<g class="am-a"><rect x="10.4" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + dk(sh) + '"/><circle cx="12.8" cy="38.4" r="2.4" fill="' + dk(sk, .85) + '"/></g>';
-    s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="' + dk(pa) + '"/><path d="M15.5,42 V55 M18.8,43 V55" stroke="#fff" stroke-width=".45" opacity=".16"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/><path d="M15,59.2 H21" stroke="#fff" stroke-width=".45" opacity=".25"/></g>';
-    s += '<g class="lg-b"><rect x="19.8" y="38" width="5.6" height="20.5" rx="2.8" fill="' + pa + '"/><path d="M21,42 V55 M24.2,43 V55" stroke="#fff" stroke-width=".45" opacity=".13"/><rect x="19.4" y="57" width="8.6" height="4.6" rx="2.3" fill="#262633"/><path d="M20.2,59.2 H26.4" stroke="#fff" stroke-width=".45" opacity=".22"/></g>';
+    s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="url(#ss-trousers)"/><path d="M15.5,42 V55 M18.8,43 V55" stroke="#fff" stroke-width=".45" opacity=".16"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/><path d="M15,59.2 H21" stroke="#fff" stroke-width=".45" opacity=".25"/></g>';
+    s += '<g class="lg-b"><rect x="19.8" y="38" width="5.6" height="20.5" rx="2.8" fill="url(#ss-trousers)"/><path d="M21,42 V55 M24.2,43 V55" stroke="#fff" stroke-width=".45" opacity=".13"/><rect x="19.4" y="57" width="8.6" height="4.6" rx="2.3" fill="#262633"/><path d="M20.2,59.2 H26.4" stroke="#fff" stroke-width=".45" opacity=".22"/></g>';
     s += '<path d="M12,23 Q8,23 9,30 L11,36 L14,34 L14,27Z" fill="' + dk(sh, .82) + '"/><path d="M28,23 Q32,23 31,30 L29,36 L26,34 L26,27Z" fill="' + dk(sh, .78) + '"/>';
-    s += '<rect x="12" y="19.5" width="16" height="23" rx="6.5" fill="' + sh + '"/><rect x="12" y="19.5" width="16" height="23" rx="6.5" ' + SH + '/>';
+    s += '<rect x="12" y="19.5" width="16" height="23" rx="6.5" fill="url(#ss-fabric)"/><rect x="12" y="19.5" width="16" height="23" rx="6.5" ' + SH + '/>';
     s += '<path d="M20,20 V41 M15,23 Q20,26 25,23" fill="none" stroke="' + dk(sh, .68) + '" stroke-width=".65" opacity=".58"/><path d="M15,27 H18 M22,27 H25" stroke="#fff" stroke-width=".45" opacity=".3"/>';
     s += '<path d="M14,41 Q20,43 26,41" fill="none" stroke="' + dk(sh, .58) + '" stroke-width=".7" opacity=".55"/>';
     s += '<path d="M14.4,39.5 H17.5 M22.5,39.5 H25.6" stroke="#fff" stroke-width=".55" opacity=".22"/>';
@@ -45,7 +45,7 @@
     if (o.acc === 'ring') s += '<ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#f97316" stroke-width="4.4"/><ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#fff" stroke-width="4.4" stroke-dasharray="5 9"/>';
     if (o.acc === 'scarf') s += '<rect x="12.4" y="17.8" width="15.4" height="4.8" rx="2.4" fill="' + (o.accCol || '#22d3ee') + '"/><rect x="14" y="20.5" width="4.2" height="10" rx="1.7" fill="' + dk(o.accCol || '#22d3ee', .85) + '"/>';
     if (o.long) s += '<path d="M12.7,9.5 q-2.6,8 -.8,14.5 l4.4,0 q-2.2,-7 -.4,-13.5z" fill="' + ha + '"/>';
-    s += '<circle cx="20" cy="11.5" r="7.6" fill="' + sk + '"/><circle cx="20" cy="11.5" r="7.6" ' + SH + ' opacity=".7"/>';
+    s += '<ellipse cx="20" cy="18.7" rx="4.8" ry="1.1" fill="#241b20" opacity=".18"/><circle cx="20" cy="11.5" r="7.6" fill="' + sk + '"/><path d="M14.2,12.5 Q15.4,18.2 20,18.8 Q24.8,18.2 25.8,12.5 Q24.2,16.2 20,16.5 Q15.8,16.2 14.2,12.5Z" fill="#6b382e" opacity=".09"/><path d="M14.1,9.5 Q15.5,4.4 20,4.1 Q24.8,4.4 26,9.5 Q22,6.6 18.5,7.5Z" fill="' + ha + '" opacity=".42"/><circle cx="20" cy="11.5" r="7.6" ' + SH + ' opacity=".45"/>');
     var hc = o.hatCol || '#ef4444';
     if (o.hat === 'bonnet') s += '<path d="M12.3,9.8 a7.7,7.9 0 0 1 15.4,0z" fill="' + hc + '"/><rect x="11.8" y="8.2" width="16.4" height="3.2" rx="1.6" fill="' + dk(hc, .8) + '"/><circle cx="20" cy="1.6" r="2.2" fill="#fff"/>';
     else if (o.hat === 'santa') s += '<path d="M12.4,9.6 C13,2.5 20,.2 26.5,3.6 C24.5,5 23,7 27.6,9.6z" fill="#dc2626"/><rect x="11.8" y="8" width="16.4" height="3.2" rx="1.6" fill="#fff"/><circle cx="27" cy="3.6" r="2.1" fill="#fff"/>';
@@ -268,7 +268,7 @@
   function defs() {
     if (document.getElementById('ss-shade')) return;
     var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".48" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="ss-atmosphere" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#07101b" stop-opacity=".2"/></linearGradient></defs></svg>';
+    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-fabric" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".28" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="ss-trousers" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080d18" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".48" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="ss-atmosphere" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#07101b" stop-opacity=".2"/></linearGradient></defs></svg>';
     document.body.appendChild(d);
   }
 
