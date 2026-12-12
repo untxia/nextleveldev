@@ -30,7 +30,9 @@
   /* ---------- personnage ---------- */
   function person(o) {
     o = o || {};
-    var sk = o.skin || '#f0c8a4', sh = o.shirt || '#8b5cf6', pa = o.pants || '#2a3350', ha = o.hair || '#3a2a20', HX = 40.4, HY = 31.5, s = '';\n    var bodyKey = String(o.build || o.shirt || 'average'), bodyHash = 0; for (var bi = 0; bi < bodyKey.length; bi++) bodyHash = (bodyHash * 31 + bodyKey.charCodeAt(bi)) | 0;\n    var physique = o.build || ['slim', 'average', 'stocky'][Math.abs(bodyHash) % 3], bodyScale = physique === 'stocky' ? 1.2 : physique === 'slim' ? .88 : 1;
+    var sk = o.skin || '#f0c8a4', sh = o.shirt || '#8b5cf6', pa = o.pants || '#2a3350', ha = o.hair || '#3a2a20', HX = 40.4, HY = 31.5, s = '';
+    var bodyKey = String(o.build || o.shirt || 'average'), bodyHash = 0; for (var bi = 0; bi < bodyKey.length; bi++) bodyHash = (bodyHash * 31 + bodyKey.charCodeAt(bi)) | 0;
+    var physique = o.build || ['slim', 'average', 'stocky'][Math.abs(bodyHash) % 3], bodyScale = physique === 'stocky' ? 1.2 : physique === 'slim' ? .88 : 1;
     s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/><g class="physique" transform="translate(' + (20 - 20 * bodyScale).toFixed(2) + ',0) scale(' + bodyScale.toFixed(2) + ',1)">';
     if (o.acc === 'backpack') s += '<rect x="5.5" y="20.5" width="9" height="16" rx="3.5" fill="' + (o.accCol || '#ef4444') + '"/><rect x="5.5" y="20.5" width="9" height="16" rx="3.5" ' + SH + '/>';
     s += '<g class="am-a"><rect x="10.4" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + dk(sh) + '"/><circle cx="12.8" cy="38.4" r="2.4" fill="' + dk(sk, .85) + '"/></g>';
@@ -69,7 +71,8 @@
     if (h === 'stick') s += '<path d="M' + HX + ',' + (HY - 2) + ' L44,62" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>';
     if (h === 'string') s += '<path d="M' + HX + ',' + HY + ' Q52,10 70,-26" fill="none" stroke="#e5e7eb" stroke-width=".5"/>';
     s += '<g class="am-b ' + (o.wave ? 'am-w' : h ? 'am-h' : 'sw') + '"><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + sh + '"/><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" ' + SH + '/><circle cx="26.9" cy="38.4" r="2.4" fill="' + sk + '"/></g>';
-    s += '</g>';\n    return S('-8 -30 64 94', s, 'pp ' + (o.mode || 'walk') + ' build-' + physique);
+    s += '</g>';
+    return S('-8 -30 64 94', s, 'pp ' + (o.mode || 'walk') + ' build-' + physique);
   }
 
   /* ---------- décors ---------- */
@@ -157,7 +160,7 @@
     function act(svg, w, d, dl, o) { o = o || {}; H.push('<span class="ss-a ' + (o.rev ? 'rev ' : '') + (o.cls || '') + '" style="width:' + (w * 1.14).toFixed(2) + 'em;bottom:' + (o.b == null ? .32 : o.b) + 'em;--d:' + d + 's;--dl:' + dl + 's;--sx:' + (o.sx == null ? 50 : o.sx) + '%"><span class="fl' + (o.hop ? ' hop' : o.boat ? ' bobw' : '') + '">' + svg + '</span></span>'); }
     function fall(n, cols, cls, smin, smax) { for (var i = 0; i < n; i++) H.push('<span class="ss-f ' + (cls || '') + '" style="left:' + rnd(1, 99).toFixed(1) + '%;--s:' + rnd(smin || 3, smax || 5).toFixed(1) + 'px;--c:' + pick(cols) + ';--d:' + rnd(4, 9).toFixed(1) + 's;--dl:-' + rnd(0, 9).toFixed(1) + 's;--dx:' + rnd(-24, 24).toFixed(0) + 'px;--ry:' + rnd(8, 70).toFixed(0) + '%"></span>'); }
     function stars(n) { for (var i = 0; i < n; i++) H.push('<span class="ss-s" style="left:' + rnd(1, 99).toFixed(1) + '%;top:' + rnd(4, 52).toFixed(0) + '%;--d:' + rnd(1.5, 4).toFixed(1) + 's;--dl:-' + rnd(0, 4).toFixed(1) + 's"></span>'); }
-    function land(g2, g1, line) { H.push('<svg class="ss-g" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,40 V20 Q150,4 320,16 T640,14 T960,10 T1200,18 V40Z" fill="' + g2 + '"/><path d="M0,40 V27 Q200,16 420,25 T820,24 T1200,22 V40Z" fill="' + g1 + '"/><path d="M0,27 Q200,16 420,25 T820,24 T1200,22" fill="none" stroke="' + (line || '#22d3ee') + '" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/></svg>'); }
+    function land(g2, g1, line) { H.push('<svg class="ss-g ss-land" viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><linearGradient id="ss-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#020617" stop-opacity=".22"/></linearGradient></defs><path d="M0,40 V18 Q130,1 270,15 T560,13 T850,9 T1200,17 V40Z" fill="' + g2 + '" opacity=".68"/><path d="M0,40 V24 Q180,12 360,22 T720,19 T1000,20 T1200,18 V40Z" fill="' + g2 + '"/><path d="M0,40 V28 Q200,16 420,25 T820,24 T1200,22 V40Z" fill="' + g1 + '"/><path d="M0,27 Q200,16 420,25 T820,24 T1200,22" fill="none" stroke="' + (line || '#22d3ee') + '" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/><path d="M0,28 Q220,20 430,28 T850,26 T1200,25 V40 H0Z" fill="url(#ss-ground)"/><g fill="#fff" opacity=".10"><circle cx="92" cy="31" r=".7"/><circle cx="176" cy="35" r=".6"/><circle cx="334" cy="30" r=".8"/><circle cx="518" cy="34" r=".6"/><circle cx="744" cy="31" r=".7"/><circle cx="1028" cy="33" r=".7"/></g></svg>'); }
     function sea(c1, c2, tall) { function wp(y, a) { var d = 'M-100,60 V' + y; for (var x = -100; x < 1400; x += 50) d += ' q12.5,' + (-a) + ' 25,0 t25,0'; return d + ' V60Z'; } H.push('<svg class="ss-g' + (tall ? ' tall' : '') + '" viewBox="0 0 1200 60" preserveAspectRatio="none"><g class="wv w2"><path d="' + wp(14, 7) + '" fill="' + c2 + '"/></g><g class="wv"><path d="' + wp(26, 6) + '" fill="' + c1 + '"/></g></svg>'); }
     var P = person;
 
@@ -259,7 +262,9 @@
     }
     bar.className = 'season-bar'; bar.setAttribute('role', 'status');
     bar.style.setProperty('--sky1', SKY[m][0]); bar.style.setProperty('--sky2', SKY[m][1]); bar.style.setProperty('--season', TXT[m][2]);
-    bar.innerHTML = H.join('') + '<span class="ss-ban' + (m === 11 ? ' sl' : '') + '"><span class="bn"><span class="st"></span></span><i class="rope"></i><span class="pl">' + (m === 11 ? sleigh() : plane()) + '</span></span>';
+    var weather = ['clear','snow','showers','spring','breeze','heat','sunny','coastal','autumn','rain','mist','snow'][m];
+    bar.setAttribute('data-weather', weather);
+    bar.innerHTML = H.join('') + '<span class="ss-weather ' + weather + '" aria-hidden="true"></span><span class="ss-ban' + (m === 11 ? ' sl' : '') + '"><span class="bn"><span class="st"></span></span><i class="rope"></i><span class="pl">' + (m === 11 ? sleigh() : plane()) + '</span></span>';
     var st = bar.querySelector('.st');
     bar._setText = function () { st.textContent = (document.documentElement.lang === 'en' ? TXT[m][1] : TXT[m][0]).replace('{Y}', String(year)); };
     bar._setText();
