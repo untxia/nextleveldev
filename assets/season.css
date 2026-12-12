@@ -1,5 +1,5 @@
 /* Thème du mois : scène illustrée animée dans le header (voir season.js) */
-.season-bar { position: relative; z-index: 45; height: 6.4em; font-size: 16px; overflow: hidden; background: linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 100%); border-bottom: 1px solid rgba(255,255,255,.08); isolation: isolate; }
+.season-bar { position: relative; z-index: 45; height: 7.1em; font-size: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--season, #8b5cf6) 25%, transparent), transparent 58%), linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 72%, color-mix(in srgb, var(--sky2, #1a1040) 72%, #08080c) 100%); border-bottom: 1px solid rgba(255,255,255,.12); isolation: isolate; box-shadow: inset 0 -18px 28px -24px rgba(0,0,0,.8); }
 .season-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: 9; background: linear-gradient(90deg, transparent, #22d3ee 25%, #8b5cf6 75%, transparent); opacity: .8; }
 .season-bar::after { content: ''; position: absolute; inset: 0; z-index: 7; pointer-events: none; background: linear-gradient(90deg, #08080c 0, rgba(8,8,12,0) 9%, rgba(8,8,12,0) 91%, #08080c 100%), linear-gradient(180deg, rgba(8,8,12,.26) 0, rgba(8,8,12,0) 50%); }
 .season-bar svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -12,9 +12,9 @@
 .ss-ban.sl .rope { width: .8em; margin-right: -.4em; }
 @keyframes ssBan { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 @keyframes ssFlag { from { transform: skewY(-2.2deg); } to { transform: skewY(2.2deg); } }
-.ss-g { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 1.6em !important; width: 100%; }
-.ss-g.tall { height: 2.3em !important; z-index: 1; }
-.ss-g.city { height: 3.7em !important; z-index: 1; }
+.ss-g { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 2em !important; width: 100%; }
+.ss-g.tall { height: 2.8em !important; z-index: 1; }
+.ss-g.city { height: 4.2em !important; z-index: 1; }
 .ss-i { position: absolute; z-index: 3; line-height: 0; pointer-events: none; }
 .ss-i.sky { z-index: 1; }
 .ss-i.front { z-index: 5; }
@@ -95,4 +95,31 @@
   .ss-a { left: var(--sx, 50%); transform: none; }
   .ss-ban { left: 50%; transform: translateX(-50%); }
   .ss-f { top: var(--ry, 40%); }
+}
+
+/* Relief, profondeur et ambiance des scènes saisonnières */
+.season-bar::after {
+  background:
+    linear-gradient(90deg, #08080c 0, rgba(8,8,12,.12) 13%, transparent 30%, transparent 70%, rgba(8,8,12,.12) 87%, #08080c 100%),
+    linear-gradient(180deg, rgba(8,8,12,.08), transparent 42%, rgba(4,8,16,.22));
+}
+.season-bar::before { height: 2px; opacity: .9; filter: drop-shadow(0 0 5px var(--season)); }
+.season-bar .ss-i, .season-bar .ss-a { filter: drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
+.season-bar .ss-i.sky, .season-bar .ss-a.sky { filter: none; }
+.season-bar .ss-ban { filter: drop-shadow(0 3px 5px rgba(0,0,0,.38)); }
+.season-bar .ss-ban .bn { backdrop-filter: blur(7px); border: 1px solid rgba(255,255,255,.2); }
+@keyframes ssCloud {
+  from { transform: translateX(-4em) translateY(0); }
+  50% { transform: translateX(1em) translateY(-.12em); }
+  to { transform: translateX(6em) translateY(0); }
+}
+@keyframes ssSway {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+@media (max-width: 720px) {
+  .season-bar { height: 6.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .ss-i, .season-bar .ss-a, .season-bar .ss-ban { filter: none; }
 }
