@@ -41,6 +41,11 @@
     s += '<path d="M12,23 Q8,23 9,30 L11,36 L14,34 L14,27Z" fill="' + dk(sh, .82) + '"/><path d="M28,23 Q32,23 31,30 L29,36 L26,34 L26,27Z" fill="' + dk(sh, .78) + '"/>';
     s += '<rect x="12" y="19.5" width="16" height="23" rx="6.5" fill="url(#ss-fabric)"/><rect x="12" y="19.5" width="16" height="23" rx="6.5" ' + SH + '/>';
     s += '<path d="M20,20 V41 M15,23 Q20,26 25,23" fill="none" stroke="' + dk(sh, .68) + '" stroke-width=".65" opacity=".58"/><path d="M15,27 H18 M22,27 H25" stroke="#fff" stroke-width=".45" opacity=".3"/>';
+    s += '<path d="M12.5 22.5 Q15 24.5 17.8 23.2 L20 26.4 L22.2 23.2 Q25 24.5 27.5 22.5" fill="none" stroke="#fff" stroke-width=".75" opacity=".52"/>';
+    s += '<path d="M14.2 30.5 Q16 32 17.8 30.5 M22.2 30.5 Q24 32 25.8 30.5" fill="none" stroke="' + dk(sh,.58) + '" stroke-width=".65" opacity=".72"/>';
+    s += '<path d="M14.3 34.2 L17.5 34.2 M22.5 34.2 L25.7 34.2" stroke="#fff" stroke-width=".45" opacity=".24"/>';
+    s += '<path d="M14.8 42.2 Q20 44 25.2 42.2" fill="none" stroke="#111827" stroke-width=".55" opacity=".35"/>';
+    s += '<path d="M15.2 58.2 Q18 59.1 21.3 58.2 M20.5 58.2 Q23.3 59.1 26.2 58.2" fill="none" stroke="#fff" stroke-width=".45" opacity=".25"/>';
     s += '<path d="M14,41 Q20,43 26,41" fill="none" stroke="' + dk(sh, .58) + '" stroke-width=".7" opacity=".55"/>';
     s += '<path d="M14.4,39.5 H17.5 M22.5,39.5 H25.6" stroke="#fff" stroke-width=".55" opacity=".22"/>';
     if (o.ribbon) s += ribbon(22.5, 28.5, 3.4, o.ribbon);
@@ -57,6 +62,8 @@
     s += '<ellipse cx="23.5" cy="11" rx="1.15" ry="1.45" fill="#17171f"/><circle cx="23.85" cy="10.55" r=".38" fill="#fff" opacity=".8"/>';
     s += '<path d="M18.5,9.3 q1.5,-1.1 3,0" fill="none" stroke="' + dk(ha, .8) + '" stroke-width=".65" stroke-linecap="round"/>';
     s += '<path d="M25.2,15.2 q-1.6,.9 -3.2,0" fill="none" stroke="#b66d58" stroke-width=".55" stroke-linecap="round" opacity=".8"/>';
+    s += '<path d="M22.1 12.8 q1.1 .7 2.2 .1" fill="none" stroke="#8f5947" stroke-width=".35" opacity=".55"/>';
+    s += '<path d="M17.1 7.4 q2.1 -1.6 4.2 -.8" fill="none" stroke="#fff" stroke-width=".4" opacity=".18"/>';
     s += '<ellipse cx="16.1" cy="13.4" rx="1.6" ry=".8" fill="#ef9a91" opacity=".2"/>';
     if (o.glasses) s += '<rect x="20.2" y="9" width="7.6" height="3.6" rx="1.7" fill="#0b0b12"/><path d="M20.2,10.4 L12.8,9.6" stroke="#0b0b12" stroke-width=".8"/>';
     if (o.stache) s += stache(24.4, 14.2, 3.3, o.stache === true ? '#2a1c14' : o.stache);
