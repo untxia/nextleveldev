@@ -89,30 +89,32 @@
     s+='</g>';
     return S('-8 -30 64 98',s,'pp '+(o.mode||'walk')+' build-'+physique);
   }
-  function tree(col, o) {
-    o = o || {};
-    var dark = dk(col, .66), mid = dk(col, .84);
-    var s = '<ellipse cx="20" cy="58" rx="12" ry="2" fill="#06130f" opacity=".25"/><path d="M17.5 31h5v28h-5z" fill="#59402b"/><path d="M18 37l-7-8m12 4 7-9m-12 1-4-8m9 8 6-8" stroke="#765038" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path d="M20 3C10 3 6 11 8 18 0 22 4 34 13 35c1 8 15 10 19 1 9-2 10-14 3-19C37 8 29 2 20 3Z" fill="' + dark + '"/>' +
-      '<path d="M20 5C12 5 9 12 12 18 5 22 9 31 16 31c4 6 13 5 16-2 7-2 8-10 2-14C34 8 27 4 20 5Z" fill="' + col + '"/>' +
-      '<path d="M12 17c3-7 9-9 14-7m-13 18c5-5 11-5 18-2m-5-14 5 5" fill="none" stroke="#fff" stroke-width="1.2" opacity=".18" stroke-linecap="round"/>' +
-      '<path d="M7 25q4-8 9-7m9-10q6 1 8 6" fill="none" stroke="' + mid + '" stroke-width="2" opacity=".7" stroke-linecap="round"/>';
-    if (o.dots) for (var i = 0; i < 11; i++) s += '<circle cx="' + (8 + (i * 37 % 25)) + '" cy="' + (10 + (i * 53 % 22)) + '" r="1.45" fill="' + o.dots + '" opacity=".9"/>';
-    return S('0 0 40 60', '<g class="sway">' + s + '</g>');
+  function tree(col,o) {
+    o=o||{}; var dark=dk(col,.58),mid=dk(col,.82),s='';
+    s+='<ellipse cx="20" cy="58" rx="13" ry="2.2" fill="#020b12" opacity=".3"/>';
+    s+='<path d="M17 33 Q16 45 17 59 L23 59 Q24 44 22 32Z" fill="#60432d"/><path d="M19 38 L10 29 M21 34 L29 23 M19 46 L30 39" stroke="#79553a" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<path d="M20 2 C10 2 6 10 9 17 C1 21 4 33 13 35 C13 45 27 47 32 38 C42 35 41 22 34 17 C36 8 28 1 20 2Z" fill="'+dark+'"/>';
+    s+='<path d="M20 4 C12 4 9 11 12 17 C5 22 9 31 16 32 C19 39 29 39 32 31 C39 28 37 20 31 16 C32 9 26 4 20 4Z" fill="'+col+'"/>';
+    s+='<path d="M11 17 Q14 8 22 8 M10 25 Q14 19 18 20 M22 11 Q28 8 31 15 M19 29 Q26 23 34 26" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" opacity=".2"/>';
+    s+='<path d="M8 29 Q12 34 16 32 M25 37 Q32 35 34 29" fill="none" stroke="'+mid+'" stroke-width="1.7" opacity=".7"/>';
+    if(o.dots) for(var i=0;i<14;i++){var x=8+(i*29%25),y=9+(i*17%27);s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3===0?1.8:1.15)+'" fill="'+o.dots+'" opacity=".9"/>';}
+    return S('0 0 40 60','<g class="sway">'+s+'</g>');
   }
   function pine(snow) {
-    var g = '#1d5a43';
-    var s = '<ellipse cx="15" cy="57" rx="9" ry="1.5" fill="#07130f" opacity=".25"/><path d="M13 43h4v15h-4z" fill="#59402b"/>';
-    [[15,3,12,24],[15,14,16,39],[15,27,20,54]].forEach(function(t,i){
-      var x=t[0], y=t[1], w=t[2], b=t[3];
-      s += '<path d="M'+x+','+y+' C'+(x-3)+','+(y+5)+' '+(x-w*.72)+','+(b-8)+' '+(x-w)+','+b+' Q'+x+','+(b+3)+' '+(x+w)+','+b+' C'+(x+w*.72)+','+(b-8)+' '+(x+3)+','+(y+5)+' '+x+','+y+'Z" fill="'+dk(g,1-i*.12)+'"/>';
-      s += '<path d="M'+x+','+(y+2)+' Q'+(x-4)+','+(y+12)+' '+(x-w*.72)+','+(b-7)+' Q'+(x-3)+','+(b-5)+' '+x+','+(b-8)+'Z" fill="#2c7655" opacity=".72"/>';
-      if(snow) {
-        s += '<path d="M'+(x-2)+','+(y+4)+' Q'+(x-7)+','+(y+10)+' '+(x-w*.7)+','+(b-8)+' Q'+(x-6)+','+(b-5)+' '+(x-2)+','+(b-9)+' Q'+(x+1)+','+(b-12)+' '+(x+3)+','+(y+7)+'Z" fill="#f4f8fc"/>';
-        s += '<path d="M'+(x-w*.72)+','+(b-8)+'q4,2 7,-1'+'" fill="none" stroke="#cbd8e7" stroke-width=".8"/>';
+    var g='#174b3a',s='<ellipse cx="15" cy="58" rx="10" ry="1.8" fill="#020b12" opacity=".32"/><path d="M12.5 42 H17.5 V59 H12.5Z" fill="#60432d"/>';
+    [[15,2,12,24],[15,12,16,40],[15,25,20,56]].forEach(function(t,i){
+      var x=t[0],y=t[1],w=t[2],b=t[3],base=dk(g,1-i*.1);
+      s+='<path d="M'+x+' '+y+' C'+(x-3)+' '+(y+6)+' '+(x-w*.72)+' '+(b-7)+' '+(x-w)+' '+b+' Q'+x+' '+(b+4)+' '+(x+w)+' '+b+' C'+(x+w*.7)+' '+(b-8)+' '+(x+3)+' '+(y+5)+' '+x+' '+y+'Z" fill="'+base+'"/>';
+      s+='<path d="M'+x+' '+(y+3)+' Q'+(x-5)+' '+(y+13)+' '+(x-w*.72)+' '+(b-8)+' Q'+(x-4)+' '+(b-4)+' '+x+' '+(b-9)+'Z" fill="#2b7957" opacity=".78"/>';
+      s+='<path d="M'+(x+2)+' '+(y+9)+' Q'+(x+6)+' '+(y+17)+' '+(x+w*.72)+' '+(b-7)+'" fill="none" stroke="#0b3328" stroke-width="1.1" opacity=".62"/>';
+      for(var n=0;n<4;n++){var yy=y+9+n*5,xx=x-(w*.25)+(n%2)*2;s+='<path d="M'+xx+' '+yy+' l-4 3 m4 -3 l4 3" stroke="#4a966d" stroke-width=".75" opacity=".65"/>';}
+      if(snow){
+        s+='<path d="M'+(x-2)+' '+(y+5)+' Q'+(x-7)+' '+(y+11)+' '+(x-w*.7)+' '+(b-8)+' Q'+(x-6)+' '+(b-5)+' '+(x-2)+' '+(b-9)+' Q'+(x+1)+' '+(b-12)+' '+(x+3)+' '+(y+8)+'Z" fill="#f7fbff"/>';
+        s+='<path d="M'+(x-w*.7)+' '+(b-8)+' Q'+(x-3)+' '+(b-5)+' '+(x+3)+' '+(b-10)+'" fill="none" stroke="#c5d6e8" stroke-width=".9"/>';
+        s+='<path d="M'+(x-2)+' '+(y+6)+' Q'+x+' '+(y+3)+' '+(x+3)+' '+(y+8)+'" fill="none" stroke="#fff" stroke-width="1.1" opacity=".9"/>';
       }
     });
-    return S('0 0 30 60', s);
+    return S('0 0 30 60',s);
   }
   function bare() { return S('0 0 40 60', '<g fill="none" stroke="#3b2c22" stroke-linecap="round"><path d="M20,60 V26" stroke-width="4"/><path d="M20,40 L9,26 M20,34 L32,20 M20,28 L13,12 M20,27 L26,8 M9,26 L4,22 M32,20 L37,19 M13,12 L9,8" stroke-width="2"/></g>'); }
   function palm() { var f = ''; [-70, -35, 0, 35, 70].forEach(function (a) { f += '<path transform="rotate(' + a + ' 22 14)" d="M22,14 q4,-12 1,-22 q-6,10 -1,22z" fill="#2f9a5a"/>'; }); return S('0 0 44 62', '<path d="M24,62 q-6,-24 -2,-48" fill="none" stroke="#8a5a34" stroke-width="3.6" stroke-linecap="round"/><g class="sway">' + f + '</g><circle cx="21" cy="16" r="2" fill="#6b3f1f"/>'); }
@@ -140,7 +142,19 @@
     return '<svg class="ss-g city" viewBox="0 0 1200 60" preserveAspectRatio="none">' + s + '</svg>';
   }
   function school() { return S('0 0 96 58', '<rect x="6" y="24" width="84" height="34" fill="#c2674a"/><rect x="6" y="24" width="84" height="34" ' + SH + '/><path d="M32,24 L48,6 L64,24Z" fill="#8a3a22"/><rect x="34" y="24" width="28" height="34" fill="#d4775a"/><circle cx="48" cy="20" r="5" fill="#f8fafc"/><path d="M48,20 V17 M48,20 h2.4" stroke="#1f2937" stroke-width=".9"/><rect x="43" y="40" width="10" height="18" rx="1" fill="#3b2416"/><g fill="#bfe3ff"><rect x="12" y="32" width="8" height="9"/><rect x="23" y="32" width="8" height="9"/><rect x="65" y="32" width="8" height="9"/><rect x="76" y="32" width="8" height="9"/></g><path d="M48,6 V-8" stroke="#9ca3af" stroke-width="1"/><path class="swayt" d="M48,-8 h11 v6 h-11z" fill="#2563eb"/><path d="M51.6,-8 h3.8 v6 h-3.8z" fill="#fff"/><path d="M55.4,-8 h3.6 v6 h-3.6z" fill="#ef4444"/>'); }
-  function snowman() { return S('0 0 34 50', '<ellipse cx="17" cy="48.6" rx="12" ry="1.6" fill="rgba(0,0,0,.25)"/><circle cx="17" cy="37" r="11" fill="#f1f6fc"/><circle cx="17" cy="20" r="8" fill="#f8fbff"/><circle cx="17" cy="37" r="11" ' + SH + '/><path d="M9,14 h16 M12,14 V4 h10 V14" fill="#1f2937" stroke="#1f2937" stroke-width="2"/><path d="M17,21 l8,1.6 -8,1.4z" fill="#f97316"/><circle cx="14" cy="18" r="1" fill="#111"/><circle cx="20" cy="18" r="1" fill="#111"/><rect x="9.5" y="26" width="15" height="3.4" rx="1.7" fill="#dc2626"/><path d="M6,34 L-1,27 M28,34 L35,27" stroke="#5b3a22" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="34" r="1" fill="#111"/><circle cx="17" cy="39" r="1" fill="#111"/>'); }
+  function snowman() {
+    return S('0 0 42 58',
+      '<ellipse cx="21" cy="56" rx="15" ry="1.8" fill="#020b16" opacity=".3"/>'+
+      '<ellipse cx="21" cy="40" rx="14" ry="14.8" fill="#cbd7e4" opacity=".7"/><ellipse cx="19" cy="38" rx="13.2" ry="14" fill="#f7fbff"/>'+
+      '<ellipse cx="16" cy="32" rx="5.5" ry="8" fill="#fff" opacity=".55"/><ellipse cx="21" cy="19" rx="9.8" ry="10.4" fill="#d2dfeb"/><ellipse cx="19" cy="17.5" rx="9.2" ry="9.8" fill="#fff"/>'+
+      '<ellipse cx="16" cy="14" rx="3.5" ry="5" fill="#fff" opacity=".58"/>'+
+      '<path d="M10 10 H29 V13 Q20 15 10 13Z" fill="#0d1726"/><path d="M13 1 H27 V11 H13Z" fill="#111c2c"/><path d="M14 2 H18 V10 H14Z" fill="#fff" opacity=".12"/><path d="M10 10 H29" stroke="#45566b" stroke-width="1"/>'+
+      '<circle cx="16" cy="17" r="1.15" fill="#111827"/><circle cx="23" cy="17" r="1.15" fill="#111827"/><circle cx="16.3" cy="16.6" r=".35" fill="#fff"/><circle cx="23.3" cy="16.6" r=".35" fill="#fff"/>'+
+      '<path d="M19 20 L29 22 L19 24Z" fill="#f97316"/><path d="M19 20 L27 22 L19 22.8Z" fill="#ffb05e"/>'+
+      '<path d="M11 26 Q20 29 29 26 L28 31 Q20 34 12 31Z" fill="#b91c35"/><path d="M12 27 Q20 30 28 27" fill="none" stroke="#fca5a5" stroke-width="1.2"/><path d="M24 29 L27 40 L31 40 L29 29Z" fill="#991b32"/>'+
+      '<path d="M8 36 L1 29 M34 36 L41 28" stroke="#765039" stroke-width="2" stroke-linecap="round"/><path d="M8 36 L4 31 M34 36 L38 31" stroke="#a47a51" stroke-width=".8" stroke-linecap="round"/>'+
+      '<circle cx="21" cy="36" r="1.15" fill="#253044"/><circle cx="21" cy="42" r="1.15" fill="#253044"/><circle cx="21" cy="48" r="1.15" fill="#253044"/>');
+  }
   function xmas() {
     var s = '<rect x="21" y="60" width="6" height="8" fill="#4a3424"/>', c = ['#ef4444', '#fcd34d', '#38bdf8', '#e879f9'];
     [[24, 8, 15, 30], [24, 22, 20, 46], [24, 36, 24, 62]].forEach(function (t, i) { s += '<path d="M' + t[0] + ',' + t[1] + ' L' + (24 + t[2]) + ',' + t[3] + ' L' + (24 - t[2]) + ',' + t[3] + 'Z" fill="' + dk('#1f7a4d', 1 - i * .12) + '"/>'; });
