@@ -295,3 +295,47 @@
 @media (prefers-reduced-motion:reduce) {
   .season-bar .ss-weather::before, .season-bar .ss-weather::after { animation:none !important; }
 }
+
+
+/* Refonte visuelle : bandeau panoramique, décors plus présents et scènes lisibles */
+.season-bar {
+  height: 10.5em;
+  background:
+    radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--season, #8b5cf6) 34%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 78%, color-mix(in srgb, var(--sky2, #1a1040) 70%, #08080c) 100%);
+}
+.season-bar .ss-g.ss-land {
+  height: 6.1em !important;
+  z-index: 2;
+  filter: drop-shadow(0 -3px 5px rgba(0,0,0,.2));
+}
+.season-bar .ss-g.tall { height: 4.1em !important; }
+.season-bar .ss-g.city { height: 5.2em !important; }
+.season-bar .ss-i { filter: drop-shadow(0 2px 3px rgba(0,0,0,.38)); }
+.season-bar .ss-i.sky { filter: drop-shadow(0 1px 2px rgba(0,0,0,.12)); }
+.season-bar .ss-i.front { filter: drop-shadow(0 3px 3px rgba(0,0,0,.42)); }
+.season-bar .pp { transform-origin: 50% 100%; }
+.season-bar .pp:not(.idle) { filter: drop-shadow(0 3px 3px rgba(0,0,0,.48)); }
+.season-bar .ss-weather { opacity: .9; mix-blend-mode: screen; }
+.season-bar[data-weather="snow"] .ss-weather::before {
+  background-image:
+    radial-gradient(3px 3px at 8% 18%,rgba(255,255,255,.95) 50%,transparent 60%),
+    radial-gradient(2px 2px at 32% 62%,rgba(255,255,255,.85) 50%,transparent 60%),
+    radial-gradient(3px 3px at 70% 34%,rgba(255,255,255,.9) 50%,transparent 60%),
+    radial-gradient(2px 2px at 88% 76%,rgba(255,255,255,.8) 50%,transparent 60%);
+  background-size: 105px 75px;
+}
+.season-bar[data-weather="rain"] .ss-weather::before,
+.season-bar[data-weather="showers"] .ss-weather::before {
+  background: repeating-linear-gradient(105deg,transparent 0 15px,rgba(190,220,255,.52) 16px,transparent 17px 29px);
+}
+@media (max-width: 720px) {
+  .season-bar { height: 8.8em; }
+  .season-bar .ss-g.ss-land { height: 5.2em !important; }
+  .season-bar .ss-g.tall { height: 3.4em !important; }
+  .season-bar .ss-g.city { height: 4.2em !important; }
+  .season-bar .ss-ban { top: .25em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .ss-weather { mix-blend-mode: normal; }
+}
