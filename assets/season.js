@@ -202,23 +202,24 @@
     function act(svg, w, d, dl, o) { o = o || {}; H.push('<span class="ss-a ' + (o.rev ? 'rev ' : '') + (o.cls || '') + '" style="width:' + (w * 1.14).toFixed(2) + 'em;bottom:' + (o.b == null ? .32 : o.b) + 'em;--d:' + d + 's;--dl:' + dl + 's;--sx:' + (o.sx == null ? 50 : o.sx) + '%"><span class="fl' + (o.hop ? ' hop' : o.boat ? ' bobw' : '') + '">' + svg + '</span></span>'); }
     function fall(n, cols, cls, smin, smax) { for (var i = 0; i < n; i++) H.push('<span class="ss-f ' + (cls || '') + '" style="left:' + rnd(1, 99).toFixed(1) + '%;--s:' + rnd(smin || 3, smax || 5).toFixed(1) + 'px;--c:' + pick(cols) + ';--d:' + rnd(4, 9).toFixed(1) + 's;--dl:-' + rnd(0, 9).toFixed(1) + 's;--dx:' + rnd(-24, 24).toFixed(0) + 'px;--ry:' + rnd(8, 70).toFixed(0) + '%"></span>'); }
     function stars(n) { for (var i = 0; i < n; i++) H.push('<span class="ss-s" style="left:' + rnd(1, 99).toFixed(1) + '%;top:' + rnd(4, 52).toFixed(0) + '%;--d:' + rnd(1.5, 4).toFixed(1) + 's;--dl:-' + rnd(0, 4).toFixed(1) + 's"></span>'); }
-    function land(g2, g1, line) {
-    H.push('<svg class="ss-g ss-land" viewBox="0 0 1200 140" preserveAspectRatio="none"><defs>' +
-      '<linearGradient id="ss-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".38" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#020617" stop-opacity=".48"/></linearGradient>' +
-      '<linearGradient id="ss-ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#0b1725" stop-opacity=".16"/></linearGradient>' +
-      '<linearGradient id="ss-foreground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g1 + '"/><stop offset="1" stop-color="#101c29"/></linearGradient>' +
-      '<filter id="ss-soft"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
-      '<path d="M0 140V62L70 36 126 58 205 18 274 54 350 30 432 68 518 24 604 61 690 35 780 69 866 22 948 61 1034 34 1110 58 1200 28V140Z" fill="' + g2 + '" opacity=".34"/>' +
-      '<path d="M0 140V83L110 52 185 74 280 43 365 82 465 48 560 82 660 45 752 79 850 42 948 78 1050 47 1140 75 1200 58V140Z" fill="' + g2 + '" opacity=".58"/>' +
-      '<path d="M0 140V96Q115 69 238 91T475 88T710 91T948 83T1200 91V140Z" fill="' + g1 + '" opacity=".55"/>' +
-      '<path d="M0 96Q115 69 238 91T475 88T710 91T948 83T1200 91" fill="none" stroke="url(#ss-ridge)" stroke-width="5" opacity=".8"/>' +
-      '<path d="M0 140V108Q150 83 300 108T600 103T900 105T1200 99V140Z" fill="url(#ss-foreground)"/>' +
-      '<path d="M0 108Q150 83 300 108T600 103T900 105T1200 99" fill="none" stroke="' + (line || '#22d3ee') + '" stroke-width="1.7" opacity=".38"/>' +
-      '<path d="M0 118Q190 98 390 119T780 114T1200 111V140H0Z" fill="url(#ss-ground)"/>' +
-      '<path d="M0 126Q190 112 380 126T760 122T1200 119" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.1"/>' +
-      '<g fill="#fff" opacity=".12"><path d="M80 111l26-8 22 7-25-3zM300 117l18-5 24 7-24-3zM910 113l22-8 25 6-24-2z"/></g>' +
-      '<g fill="#10251d" opacity=".24"><path d="M70 105l11-28 11 28zM88 107l8-21 8 21zM1080 101l12-32 12 32zM1100 104l9-23 9 23z"/></g>' +
-      '<g fill="#fff" opacity=".1"><circle cx="156" cy="122" r="1.1"/><circle cx="430" cy="130" r=".8"/><circle cx="680" cy="119" r="1"/><circle cx="890" cy="128" r=".9"/><circle cx="1140" cy="122" r="1"/></g></svg>');
+    function land(g2,g1,line) {
+    H.push('<svg class="ss-g ss-land" viewBox="0 0 1200 140" preserveAspectRatio="none"><defs>'+
+      '<linearGradient id="ss-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".42" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#020617" stop-opacity=".5"/></linearGradient>'+
+      '<linearGradient id="ss-ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#0b1725" stop-opacity=".18"/></linearGradient>'+
+      '<linearGradient id="ss-foreground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="#101c29"/></linearGradient>'+
+      '<linearGradient id="ss-fog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="M0 140V76 Q55 42 110 64 T230 62 Q285 18 345 54 T470 64 Q535 14 600 54 T730 63 Q795 20 855 54 T980 66 Q1050 25 1110 56 T1200 62V140Z" fill="'+g2+'" opacity=".28"/>'+
+      '<path d="M0 140V91 Q80 57 155 79 T305 82 Q380 43 455 78 T605 82 Q690 40 770 76 T925 81 Q1010 42 1085 76 T1200 78V140Z" fill="'+g2+'" opacity=".52"/>'+
+      '<path d="M0 140V103 Q100 78 205 100 T410 99 Q520 73 625 100 T840 99 Q960 71 1060 97 T1200 96V140Z" fill="'+g1+'" opacity=".55"/>'+
+      '<path d="M0 103 Q100 78 205 100 T410 99 Q520 73 625 100 T840 99 Q960 71 1060 97 T1200 96" fill="none" stroke="url(#ss-ridge)" stroke-width="5" opacity=".8"/>'+
+      '<path d="M0 140V112 Q115 91 250 112 T500 109 Q640 91 770 111 T1010 108 T1200 105V140Z" fill="url(#ss-foreground)"/>'+
+      '<path d="M0 112 Q115 91 250 112 T500 109 Q640 91 770 111 T1010 108 T1200 105" fill="none" stroke="'+(line||'#22d3ee')+'" stroke-width="1.5" opacity=".34"/>'+
+      '<path d="M0 119 Q160 105 330 122 T670 119 T990 116 T1200 115V140H0Z" fill="url(#ss-ground)"/>'+
+      '<path d="M0 129 Q180 116 370 130 T760 126 T1200 123" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.1"/>'+
+      '<path d="M0 92 Q180 70 350 91 T690 88 T1040 87 T1200 89" fill="none" stroke="url(#ss-fog)" stroke-width="13" opacity=".36"/>'+
+      '<g fill="#fff" opacity=".12"><path d="M72 115q18-8 34-3t28 1q-18 7-35 3zM330 121q17-7 32-2t26 1q-17 6-33 3zM900 116q19-9 37-3t25 1q-19 7-36 3z"/></g>'+
+      '<g fill="#10251d" opacity=".22"><path d="M70 108l10-25 10 25zM87 109l8-18 8 18zM1080 103l12-30 12 30zM1100 105l9-21 9 21z"/></g>'+
+      '<g fill="#fff" opacity=".1"><circle cx="156" cy="125" r="1.1"/><circle cx="430" cy="132" r=".8"/><circle cx="680" cy="122" r="1"/><circle cx="890" cy="130" r=".9"/><circle cx="1140" cy="124" r="1"/></g></svg>');
   }
   function sea(c1, c2, tall) { function wp(y, a) { var d = 'M-100,60 V' + y; for (var x = -100; x < 1400; x += 50) d += ' q12.5,' + (-a) + ' 25,0 t25,0'; return d + ' V60Z'; } H.push('<svg class="ss-g' + (tall ? ' tall' : '') + '" viewBox="0 0 1200 60" preserveAspectRatio="none"><g class="wv w2"><path d="' + wp(14, 7) + '" fill="' + c2 + '"/></g><g class="wv"><path d="' + wp(26, 6) + '" fill="' + c1 + '"/></g></svg>'); }
     var P = person;
