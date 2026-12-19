@@ -1,5 +1,5 @@
 /* Thème du mois : scène illustrée animée dans le header (voir season.js) */
-.season-bar { position: relative; z-index: 45; height: 6.4em; font-size: 16px; overflow: hidden; background: linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 100%); border-bottom: 1px solid rgba(255,255,255,.08); isolation: isolate; }
+.season-bar { position: relative; z-index: 45; height: 7.1em; font-size: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--season, #8b5cf6) 25%, transparent), transparent 58%), linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 72%, color-mix(in srgb, var(--sky2, #1a1040) 72%, #08080c) 100%); border-bottom: 1px solid rgba(255,255,255,.12); isolation: isolate; box-shadow: inset 0 -18px 28px -24px rgba(0,0,0,.8); }
 .season-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: 9; background: linear-gradient(90deg, transparent, #22d3ee 25%, #8b5cf6 75%, transparent); opacity: .8; }
 .season-bar::after { content: ''; position: absolute; inset: 0; z-index: 7; pointer-events: none; background: linear-gradient(90deg, #08080c 0, rgba(8,8,12,0) 9%, rgba(8,8,12,0) 91%, #08080c 100%), linear-gradient(180deg, rgba(8,8,12,.26) 0, rgba(8,8,12,0) 50%); }
 .season-bar svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -12,9 +12,9 @@
 .ss-ban.sl .rope { width: .8em; margin-right: -.4em; }
 @keyframes ssBan { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 @keyframes ssFlag { from { transform: skewY(-2.2deg); } to { transform: skewY(2.2deg); } }
-.ss-g { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 1.6em !important; width: 100%; }
-.ss-g.tall { height: 2.3em !important; z-index: 1; }
-.ss-g.city { height: 3.7em !important; z-index: 1; }
+.ss-g { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 2em !important; width: 100%; }
+.ss-g.tall { height: 2.8em !important; z-index: 1; }
+.ss-g.city { height: 4.2em !important; z-index: 1; }
 .ss-i { position: absolute; z-index: 3; line-height: 0; pointer-events: none; }
 .ss-i.sky { z-index: 1; }
 .ss-i.front { z-index: 5; }
@@ -95,4 +95,321 @@
   .ss-a { left: var(--sx, 50%); transform: none; }
   .ss-ban { left: 50%; transform: translateX(-50%); }
   .ss-f { top: var(--ry, 40%); }
+}
+
+/* Relief, profondeur et ambiance des scènes saisonnières */
+.season-bar::after {
+  background:
+    linear-gradient(90deg, #08080c 0, rgba(8,8,12,.12) 13%, transparent 30%, transparent 70%, rgba(8,8,12,.12) 87%, #08080c 100%),
+    linear-gradient(180deg, rgba(8,8,12,.08), transparent 42%, rgba(4,8,16,.22));
+}
+.season-bar::before { height: 2px; opacity: .9; filter: drop-shadow(0 0 5px var(--season)); }
+.season-bar .ss-i, .season-bar .ss-a { filter: drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
+.season-bar .ss-i.sky, .season-bar .ss-a.sky { filter: none; }
+.season-bar .ss-ban { filter: drop-shadow(0 3px 5px rgba(0,0,0,.38)); }
+.season-bar .ss-ban .bn { backdrop-filter: blur(7px); border: 1px solid rgba(255,255,255,.2); }
+@keyframes ssCloud {
+  from { transform: translateX(-4em) translateY(0); }
+  50% { transform: translateX(1em) translateY(-.12em); }
+  to { transform: translateX(6em) translateY(0); }
+}
+@keyframes ssSway {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+@media (max-width: 720px) {
+  .season-bar { height: 6.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .ss-i, .season-bar .ss-a, .season-bar .ss-ban { filter: none; }
+}
+
+/* Mouvement plus organique : vent, marche et vie dans les décors */
+.season-bar .pp.walk { animation: ssBob .42s ease-in-out infinite alternate; }
+.season-bar .pp.run { animation-duration: .19s; }
+.season-bar .pp .lg-a, .season-bar .pp .lg-b,
+.season-bar .pp .am-a, .season-bar .pp .am-b { transform-box: fill-box; }
+.season-bar .ss-i:not(.sky) { transform-origin: 50% 100%; }
+.season-bar .ss-i.cloud { opacity: .8; }
+.season-bar .ss-f { filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
+@keyframes ssBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp.walk, .season-bar .pp.run { animation: none !important; }
+}
+
+
+/* Gestuelle plus naturelle : appuis, inertie et micro-mouvements */
+.season-bar .pp.walk {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: ssBodyWalk .72s cubic-bezier(.36,.02,.58,1) infinite;
+}
+.season-bar .pp.run {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: ssBodyRun .38s ease-in-out infinite;
+}
+.season-bar .pp.walk .lg-a,
+.season-bar .pp.walk .lg-b,
+.season-bar .pp.walk .am-a,
+.season-bar .pp.walk .am-b.sw {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+}
+.season-bar .pp.walk .lg-a { animation: ssLegA .72s ease-in-out infinite; }
+.season-bar .pp.walk .lg-b { animation: ssLegB .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-a { animation: ssArmA .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-b.sw { animation: ssArmB .72s ease-in-out infinite; }
+.season-bar .pp.run .lg-a { animation: ssLegA .38s ease-in-out infinite; }
+.season-bar .pp.run .lg-b { animation: ssLegB .38s ease-in-out infinite; }
+.season-bar .pp.run .am-a { animation: ssArmA .38s ease-in-out infinite; }
+.season-bar .pp.run .am-b.sw { animation: ssArmB .38s ease-in-out infinite; }
+.season-bar .pp .am-w { transform-box: fill-box; transform-origin: 50% 8%; }
+.season-bar .pp:not(.idle) { filter: drop-shadow(0 1.5px 1.6px rgba(0,0,0,.32)); }
+@keyframes ssBodyWalk {
+  0%,100% { transform: translateY(0) rotate(-.5deg); }
+  50% { transform: translateY(-1.1%) rotate(.5deg); }
+}
+@keyframes ssBodyRun {
+  0%,100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-2.2%) rotate(1.2deg); }
+}
+@keyframes ssLegA {
+  0%,100% { transform: rotate(22deg) translateY(-.5%); }
+  50% { transform: rotate(-22deg) translateY(.5%); }
+}
+@keyframes ssLegB {
+  0%,100% { transform: rotate(-22deg) translateY(.5%); }
+  50% { transform: rotate(22deg) translateY(-.5%); }
+}
+@keyframes ssArmA {
+  0%,100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes ssArmB {
+  0%,100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp.walk, .season-bar .pp.run,
+  .season-bar .pp.walk *, .season-bar .pp.run * { animation: none !important; }
+}
+
+
+/* Silhouettes différenciées : morphologies cohérentes selon les personnages */
+.season-bar .pp .physique {
+  transform-box: view-box;
+  transform-origin: 20px 50%;
+}
+.season-bar .pp.build-slim .physique { filter: none; }
+.season-bar .pp.build-average .physique { filter: none; }
+.season-bar .pp.build-stocky .physique { filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
+
+/* Marche avec transfert du poids et foulée moins saccadée */
+.season-bar .pp.walk .lg-a,
+.season-bar .pp.run .lg-a { transform-origin: 50% 7%; }
+.season-bar .pp.walk .lg-b,
+.season-bar .pp.run .lg-b { transform-origin: 50% 7%; }
+.season-bar .pp.walk .am-a,
+.season-bar .pp.run .am-a { transform-origin: 50% 10%; }
+.season-bar .pp.walk .am-b.sw,
+.season-bar .pp.run .am-b.sw { transform-origin: 50% 10%; }
+.season-bar .pp.walk .lg-a { animation: ssStrideA .72s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .lg-b { animation: ssStrideB .72s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .am-a { animation: ssSwingA .72s ease-in-out infinite; }
+.season-bar .pp.walk .am-b.sw { animation: ssSwingB .72s ease-in-out infinite; }
+.season-bar .pp.run .lg-a { animation: ssStrideA .4s ease-in-out infinite; }
+.season-bar .pp.run .lg-b { animation: ssStrideB .4s ease-in-out infinite; }
+.season-bar .pp.run .am-a { animation: ssSwingA .4s ease-in-out infinite; }
+.season-bar .pp.run .am-b.sw { animation: ssSwingB .4s ease-in-out infinite; }
+@keyframes ssStrideA {
+  0%,100% { transform: rotate(25deg) translateY(-.3%); }
+  50% { transform: rotate(-25deg) translateY(.6%); }
+}
+@keyframes ssStrideB {
+  0%,100% { transform: rotate(-25deg) translateY(.6%); }
+  50% { transform: rotate(25deg) translateY(-.3%); }
+}
+@keyframes ssSwingA {
+  0%,100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes ssSwingB {
+  0%,100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+.season-bar .pp.walk { animation: ssWeightShift .72s ease-in-out infinite; }
+@keyframes ssWeightShift {
+  0%,100% { transform: translateY(0) rotate(-.35deg); }
+  50% { transform: translateY(-.8%) rotate(.35deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .pp .physique { transform: none !important; }
+}
+
+
+/* Paysages plus profonds et météo saisonnière */
+.season-bar .ss-land { filter: drop-shadow(0 -1px 2px rgba(0,0,0,.12)); }
+.season-bar .ss-weather { position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; opacity:.72; }
+.season-bar .ss-weather::before,
+.season-bar .ss-weather::after { content:""; position:absolute; inset:-30% -10%; pointer-events:none; }
+.season-bar[data-weather="snow"] .ss-weather::before {
+  background-image: radial-gradient(2px 2px at 8% 18%,rgba(255,255,255,.9) 50%,transparent 60%), radial-gradient(1.5px 1.5px at 32% 62%,rgba(255,255,255,.8) 50%,transparent 60%), radial-gradient(2px 2px at 70% 34%,rgba(255,255,255,.8) 50%,transparent 60%), radial-gradient(1px 1px at 88% 76%,rgba(255,255,255,.8) 50%,transparent 60%);
+  background-size:150px 90px; animation:ssWeatherSnow 8s linear infinite; opacity:.55;
+}
+.season-bar[data-weather="rain"] .ss-weather::before,
+.season-bar[data-weather="showers"] .ss-weather::before {
+  background:repeating-linear-gradient(105deg,transparent 0 24px,rgba(190,220,255,.42) 25px,transparent 26px 42px);
+  animation:ssWeatherRain .55s linear infinite; opacity:.38;
+}
+.season-bar[data-weather="rain"] .ss-weather::after,
+.season-bar[data-weather="showers"] .ss-weather::after {
+  background:linear-gradient(180deg,rgba(15,23,42,.06),rgba(15,23,42,.2));
+}
+.season-bar[data-weather="mist"] .ss-weather::before {
+  inset:35% -20% -15%; background:linear-gradient(90deg,transparent,rgba(220,232,245,.28),rgba(255,255,255,.12),transparent);
+  filter:blur(8px); animation:ssWeatherMist 13s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="heat"] .ss-weather::before,
+.season-bar[data-weather="sunny"] .ss-weather::before {
+  inset:auto -10% 0; height:45%; background:linear-gradient(0deg,rgba(255,208,130,.14),transparent);
+  filter:blur(5px); animation:ssHeat 5s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="autumn"] .ss-weather::before,
+.season-bar[data-weather="breeze"] .ss-weather::before,
+.season-bar[data-weather="coastal"] .ss-weather::before {
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);
+  animation:ssWind 7s ease-in-out infinite alternate;
+}
+.season-bar[data-weather="spring"] .ss-weather::before {
+  background:linear-gradient(180deg,transparent 55%,rgba(190,230,255,.09));
+}
+@keyframes ssWeatherSnow { from { transform:translate3d(-12px,-12px,0); } to { transform:translate3d(18px,55px,0); } }
+@keyframes ssWeatherRain { from { transform:translate3d(-8px,-12px,0); } to { transform:translate3d(14px,24px,0); } }
+@keyframes ssWeatherMist { from { transform:translateX(-12%); opacity:.25; } to { transform:translateX(12%); opacity:.7; } }
+@keyframes ssHeat { from { opacity:.35; transform:translateY(0); } to { opacity:.8; transform:translateY(-3px); } }
+@keyframes ssWind { from { transform:translateX(-4%); opacity:.2; } to { transform:translateX(4%); opacity:.65; } }
+@media (prefers-reduced-motion:reduce) {
+  .season-bar .ss-weather::before, .season-bar .ss-weather::after { animation:none !important; }
+}
+
+
+/* Refonte visuelle : bandeau panoramique, décors plus présents et scènes lisibles */
+.season-bar {
+  height: 10.5em;
+  background:
+    radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--season, #8b5cf6) 34%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--sky1, #08080c) 0%, var(--sky2, #1a1040) 78%, color-mix(in srgb, var(--sky2, #1a1040) 70%, #08080c) 100%);
+}
+.season-bar .ss-g.ss-land {
+  height: 6.1em !important;
+  z-index: 2;
+  filter: drop-shadow(0 -3px 5px rgba(0,0,0,.2));
+}
+.season-bar .ss-g.tall { height: 4.1em !important; }
+.season-bar .ss-g.city { height: 5.2em !important; }
+.season-bar .ss-i { filter: drop-shadow(0 2px 3px rgba(0,0,0,.38)); }
+.season-bar .ss-i.sky { filter: drop-shadow(0 1px 2px rgba(0,0,0,.12)); }
+.season-bar .ss-i.front { filter: drop-shadow(0 3px 3px rgba(0,0,0,.42)); }
+.season-bar .pp { transform-origin: 50% 100%; }
+.season-bar .pp:not(.idle) { filter: drop-shadow(0 3px 3px rgba(0,0,0,.48)); }
+.season-bar .ss-weather { opacity: .9; mix-blend-mode: screen; }
+.season-bar[data-weather="snow"] .ss-weather::before {
+  background-image:
+    radial-gradient(3px 3px at 8% 18%,rgba(255,255,255,.95) 50%,transparent 60%),
+    radial-gradient(2px 2px at 32% 62%,rgba(255,255,255,.85) 50%,transparent 60%),
+    radial-gradient(3px 3px at 70% 34%,rgba(255,255,255,.9) 50%,transparent 60%),
+    radial-gradient(2px 2px at 88% 76%,rgba(255,255,255,.8) 50%,transparent 60%);
+  background-size: 105px 75px;
+}
+.season-bar[data-weather="rain"] .ss-weather::before,
+.season-bar[data-weather="showers"] .ss-weather::before {
+  background: repeating-linear-gradient(105deg,transparent 0 15px,rgba(190,220,255,.52) 16px,transparent 17px 29px);
+}
+@media (max-width: 720px) {
+  .season-bar { height: 8.8em; }
+  .season-bar .ss-g.ss-land { height: 5.2em !important; }
+  .season-bar .ss-g.tall { height: 3.4em !important; }
+  .season-bar .ss-g.city { height: 4.2em !important; }
+  .season-bar .ss-ban { top: .25em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar .ss-weather { mix-blend-mode: normal; }
+}
+
+
+/* Finition premium : relief atmosphérique et matière dans les paysages */
+.season-bar .ss-land {
+  overflow: visible;
+  filter: drop-shadow(0 -2px 3px rgba(0,0,0,.18)) drop-shadow(0 5px 5px rgba(2,8,18,.16));
+}
+.season-bar .ss-land path { vector-effect: non-scaling-stroke; }
+.season-bar .ss-i:not(.sky) svg {
+  filter: saturate(1.06) contrast(1.035);
+}
+.season-bar .ss-i:not(.sky)::after { content: ""; }
+.season-bar .ss-a .pp {
+  filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.28));
+}
+.season-bar .ss-i .sway {
+  transform-origin: 50% 92%;
+}
+@media (max-width: 720px) {
+  .season-bar .ss-land { filter: drop-shadow(0 -1px 2px rgba(0,0,0,.2)); }
+}
+
+
+/* Direction artistique premium : matière, lumière et profondeur */
+.season-bar {
+  background:
+    radial-gradient(ellipse at 18% 72%, rgba(80,145,205,.14), transparent 38%),
+    radial-gradient(ellipse at 78% 78%, color-mix(in srgb,var(--season,#8b5cf6) 22%,transparent),transparent 46%),
+    linear-gradient(180deg,var(--sky1,#08080c) 0%,var(--sky2,#1a1040) 76%,#101522 100%);
+}
+.season-bar .ss-land {
+  filter: drop-shadow(0 -3px 4px rgba(0,0,0,.2)) drop-shadow(0 6px 6px rgba(2,8,18,.2));
+}
+.season-bar .ss-i svg {
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.season-bar .ss-i:not(.sky) svg,
+.season-bar .ss-a svg {
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.24));
+}
+.season-bar .pp {
+  isolation: isolate;
+}
+.season-bar .pp .physique {
+  transform-box: view-box;
+  transform-origin: 20px 55px;
+}
+.season-bar .pp .lg-a,
+.season-bar .pp .lg-b,
+.season-bar .pp .am-a,
+.season-bar .pp .am-b {
+  transform-box: view-box;
+}
+.season-bar .pp .am-a,
+.season-bar .pp .am-b { transform-origin: 50% 12%; }
+.season-bar .pp .lg-a,
+.season-bar .pp .lg-b { transform-origin: 50% 12%; }
+.season-bar .pp.walk .lg-a { animation: ssStrideA .78s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .lg-b { animation: ssStrideB .78s cubic-bezier(.42,0,.58,1) infinite; }
+.season-bar .pp.walk .am-a { animation: ssSwingA .78s ease-in-out infinite; }
+.season-bar .pp.walk .am-b.sw { animation: ssSwingB .78s ease-in-out infinite; }
+.season-bar .pp.walk { animation: ssWeightShift .78s ease-in-out infinite; }
+.season-bar .ss-i .sway { transform-origin: 50% 94%; }
+.season-bar .ss-ban .bn {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 7px 18px rgba(0,0,0,.18);
+}
+@media (max-width:720px) {
+  .season-bar .ss-a svg { filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.25)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .season-bar .pp.walk .lg-a,.season-bar .pp.walk .lg-b,
+  .season-bar .pp.walk .am-a,.season-bar .pp.walk .am-b.sw { animation:none !important; }
 }

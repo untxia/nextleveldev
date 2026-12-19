@@ -30,56 +30,111 @@
   /* ---------- personnage ---------- */
   function person(o) {
     o = o || {};
-    var sk = o.skin || '#f0c8a4', sh = o.shirt || '#8b5cf6', pa = o.pants || '#2a3350', ha = o.hair || '#3a2a20', HX = 40.4, HY = 31.5, s = '';
-    s += '<ellipse cx="20" cy="62.6" rx="10" ry="1.5" fill="rgba(0,0,0,.4)"/>';
-    if (o.acc === 'backpack') s += '<rect x="5.5" y="20.5" width="9" height="16" rx="3.5" fill="' + (o.accCol || '#ef4444') + '"/><rect x="5.5" y="20.5" width="9" height="16" rx="3.5" ' + SH + '/>';
-    s += '<g class="am-a"><rect x="10.4" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + dk(sh) + '"/><circle cx="12.8" cy="38.4" r="2.4" fill="' + dk(sk, .85) + '"/></g>';
-    s += '<g class="lg-a"><rect x="14.4" y="38" width="5.6" height="20.5" rx="2.8" fill="' + dk(pa) + '"/><rect x="14" y="57" width="8.6" height="4.6" rx="2.3" fill="#15151d"/></g>';
-    s += '<g class="lg-b"><rect x="19.8" y="38" width="5.6" height="20.5" rx="2.8" fill="' + pa + '"/><rect x="19.4" y="57" width="8.6" height="4.6" rx="2.3" fill="#262633"/></g>';
-    s += '<rect x="12" y="19.5" width="16" height="23" rx="6.5" fill="' + sh + '"/><rect x="12" y="19.5" width="16" height="23" rx="6.5" ' + SH + '/>';
-    if (o.ribbon) s += ribbon(22.5, 28.5, 3.4, o.ribbon);
-    if (o.acc === 'ring') s += '<ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#f97316" stroke-width="4.4"/><ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#fff" stroke-width="4.4" stroke-dasharray="5 9"/>';
-    if (o.acc === 'scarf') s += '<rect x="12.4" y="17.8" width="15.4" height="4.8" rx="2.4" fill="' + (o.accCol || '#22d3ee') + '"/><rect x="14" y="20.5" width="4.2" height="10" rx="1.7" fill="' + dk(o.accCol || '#22d3ee', .85) + '"/>';
-    if (o.long) s += '<path d="M12.7,9.5 q-2.6,8 -.8,14.5 l4.4,0 q-2.2,-7 -.4,-13.5z" fill="' + ha + '"/>';
-    s += '<circle cx="20" cy="11.5" r="7.6" fill="' + sk + '"/><circle cx="20" cy="11.5" r="7.6" ' + SH + ' opacity=".7"/>';
-    var hc = o.hatCol || '#ef4444';
-    if (o.hat === 'bonnet') s += '<path d="M12.3,9.8 a7.7,7.9 0 0 1 15.4,0z" fill="' + hc + '"/><rect x="11.8" y="8.2" width="16.4" height="3.2" rx="1.6" fill="' + dk(hc, .8) + '"/><circle cx="20" cy="1.6" r="2.2" fill="#fff"/>';
-    else if (o.hat === 'santa') s += '<path d="M12.4,9.6 C13,2.5 20,.2 26.5,3.6 C24.5,5 23,7 27.6,9.6z" fill="#dc2626"/><rect x="11.8" y="8" width="16.4" height="3.2" rx="1.6" fill="#fff"/><circle cx="27" cy="3.6" r="2.1" fill="#fff"/>';
-    else if (o.hat === 'cap') s += '<path d="M12.4,9.4 a7.6,7.8 0 0 1 15.2,0z" fill="' + hc + '"/><rect x="24.5" y="7.8" width="7.5" height="2" rx="1" fill="' + dk(hc, .75) + '"/>';
-    else if (o.hat === 'straw') s += '<ellipse cx="20" cy="7.6" rx="11.5" ry="2.3" fill="#e2bd62"/><path d="M14,7.6 a6,5.4 0 0 1 12,0z" fill="#eccb78"/><rect x="14" y="6" width="12" height="1.6" fill="#b45309"/>';
-    else s += '<path d="M12.4,10.6 a7.6,7.6 0 0 1 15.1,-1.2 c-2,-2.6 -6,-3.4 -9,-2.4 c-2.6,.5 -4.7,1.7 -6.1,3.6z" fill="' + ha + '"/>';
-    s += '<circle cx="23.5" cy="11" r=".95" fill="#17171f"/>';
-    if (o.glasses) s += '<rect x="20.2" y="9" width="7.6" height="3.6" rx="1.7" fill="#0b0b12"/><path d="M20.2,10.4 L12.8,9.6" stroke="#0b0b12" stroke-width=".8"/>';
-    if (o.stache) s += stache(24.4, 14.2, 3.3, o.stache === true ? '#2a1c14' : o.stache);
-    else s += '<path d="M22.3,14.6 q1.7,1.3 3.3,0" fill="none" stroke="#7a4a3a" stroke-width=".8" stroke-linecap="round"/>';
-    var h = o.hold;
-    if (h === 'balloon') s += '<g class="swayt"><path d="M' + HX + ',' + HY + ' L41,-3" stroke="#cbd5e1" stroke-width=".6"/><ellipse cx="41" cy="-13" rx="7.2" ry="9.2" fill="' + (o.holdCol || '#f5c542') + '"/><ellipse cx="38.6" cy="-16" rx="2" ry="3" fill="#fff" opacity=".45"/></g>';
-    if (h === 'gift') s += '<rect x="36.2" y="31.5" width="9.6" height="9" rx="1.2" fill="#dc2626"/><rect x="40" y="31.5" width="2" height="9" fill="#fcd34d"/><rect x="36.2" y="35" width="9.6" height="2" fill="#fcd34d"/><path d="M41,31.5 q-3,-4 -4,-1 M41,31.5 q3,-4 4,-1" fill="none" stroke="#fcd34d" stroke-width="1.2"/>';
-    if (h === 'basket') s += '<path d="M35.6,33 a5.2,5.6 0 0 1 10.4,0" fill="none" stroke="#92400e" stroke-width="1.2"/><circle cx="38.4" cy="33.2" r="2" fill="#f9a8d4"/><circle cx="41.4" cy="32.4" r="2" fill="#a5f3fc"/><circle cx="43.8" cy="33.4" r="1.8" fill="#fde68a"/><path d="M34.8,33.4 h12 l-1.6,7 h-8.8z" fill="#b45309"/><path d="M35.4,36 h10.8" stroke="#92400e" stroke-width=".8"/>';
-    if (h === 'icecream') s += '<path d="M38.2,27 h5.2 l-2.6,8z" fill="#d6a05a"/><circle cx="40.8" cy="24.8" r="3.2" fill="#f9a8d4"/><circle cx="40.8" cy="21" r="2.6" fill="#fef3c7"/>';
-    if (h === 'sparkler') s += '<path d="M' + HX + ',' + HY + ' L46,18" stroke="#9ca3af" stroke-width=".9"/><g class="twk"><path d="M46,11 l1.4,5 5,1.4 -5,1.4 -1.4,5 -1.4,-5 -5,-1.4 5,-1.4z" fill="#fde68a"/><circle cx="46" cy="18" r="2" fill="#fff"/></g>';
-    if (h === 'can') s += '<rect x="36.6" y="29" width="8.6" height="8" rx="1.6" fill="#38bdf8"/><path d="M45,31 l6.5,-3" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/><path d="M36.6,31 a3,3 0 0 0 0,5" fill="none" stroke="#0ea5e9" stroke-width="1.2"/><circle class="drip" cx="52.4" cy="30" r="1" fill="#a5f3fc"/><circle class="drip d2" cx="53.6" cy="31" r="1" fill="#a5f3fc"/>';
-    if (h === 'stick') s += '<path d="M' + HX + ',' + (HY - 2) + ' L44,62" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>';
-    if (h === 'string') s += '<path d="M' + HX + ',' + HY + ' Q52,10 70,-26" fill="none" stroke="#e5e7eb" stroke-width=".5"/>';
-    s += '<g class="am-b ' + (o.wave ? 'am-w' : h ? 'am-h' : 'sw') + '"><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" fill="' + sh + '"/><rect x="24.5" y="21.5" width="4.8" height="16.5" rx="2.4" ' + SH + '/><circle cx="26.9" cy="38.4" r="2.4" fill="' + sk + '"/></g>';
-    return S('-8 -30 64 94', s, 'pp ' + (o.mode || 'walk'));
+    var sk=o.skin||'#f0c8a4', sh=o.shirt||'#8b5cf6', pa=o.pants||'#2a3350', ha=o.hair||'#3a2a20';
+    var HX=40.4, HY=31.5, s='';
+    var bodyKey=String(o.build||o.shirt||'average'), bodyHash=0;
+    for(var bi=0;bi<bodyKey.length;bi++) bodyHash=(bodyHash*31+bodyKey.charCodeAt(bi))|0;
+    var physique=o.build||['slim','average','stocky'][Math.abs(bodyHash)%3];
+    var bodyScale=physique==='stocky'?1.12:physique==='slim'?.94:1;
+    var jacket=o.jacket||sh, pants=o.pants||'#34415a', boot=o.boots||'#202533';
+    s+='<ellipse cx="20" cy="65" rx="13" ry="2.1" fill="#020617" opacity=".34"/>';
+    s+='<g class="physique" transform="translate('+(20-20*bodyScale).toFixed(2)+',0) scale('+bodyScale.toFixed(2)+',1)">';
+    if(o.acc==='backpack') s+='<path d="M8 23 Q5 24 6 31 L8 44 14 43 15 25Z" fill="'+(o.accCol||'#ef4444')+'"/><path d="M8 23 Q5 24 6 31 L8 44 14 43 15 25Z" '+SH+'/>';
+    s+='<path d="M14 39 Q12 47 12 57 L12 62 Q15 64 19 62 L20 45 21 62 Q24 64 28 62 L28 56 Q27 46 26 39Z" fill="url(#ss-trousers)"/>';
+    s+='<path d="M14 42 Q17 45 20 43 M21 43 Q24 45 27 42" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/>';
+    s+='<g class="lg-a"><path d="M14.4 39 L20.3 40 19.3 59 Q18.7 62 15.1 62 L13.8 59Z" fill="'+dk(pants,.78)+'"/><path d="M15 42 L18.4 43 17.5 57" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/><path d="M13.5 58 Q17 60 19.5 58 L20 63 Q18 66 11.5 65 L9.5 64 Q10 60 13.5 58Z" fill="'+boot+'"/><path d="M10 63 Q14 64 19 62" fill="none" stroke="#dbeafe" stroke-opacity=".5" stroke-width=".8"/></g>';
+    s+='<g class="lg-b"><path d="M20 40 L26 39 27.5 58 26.5 62 Q23 64 20.5 62 L19.7 59Z" fill="'+pants+'"/><path d="M22 43 L25 42 25.8 57" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".8"/><path d="M20.5 58 Q24 60 27 58 L30 63 Q29 65 23 65 L20 64Z" fill="'+dk(boot,.9)+'"/><path d="M21 63 Q25 64 29 62" fill="none" stroke="#dbeafe" stroke-opacity=".48" stroke-width=".8"/></g>';
+    s+='<path d="M11 22 Q8 23 8.5 30 L11 40 Q12 43 15 41 L16 29Z" fill="'+dk(jacket,.78)+'"/>';
+    s+='<path d="M29 22 Q32 23 31.5 30 L29 40 Q28 43 25 41 L24 29Z" fill="'+dk(jacket,.72)+'"/>';
+    s+='<g class="am-a"><path d="M11 23 Q8 25 9.5 32 L12 39 Q13.2 41 15.4 39.5 L14 31 16 26Z" fill="'+dk(jacket,.82)+'"/><path d="M11.5 31 L13.8 37" stroke="#fff" stroke-opacity=".2" stroke-width=".8"/><path d="M12 38 Q14 37 15.7 39 L15.2 42 Q12.5 43 11.3 40Z" fill="url(#ss-skin)"/></g>';
+    s+='<g class="am-b '+(o.wave?'am-w':o.hold?'am-h':'sw')+'"><path d="M28.5 23 Q32 25 30.5 32 L28 39 Q26.8 41 24.6 39.5 L26 31 24 26Z" fill="'+jacket+'"/><path d="M28.5 31 L26.2 37" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/><path d="M28 38 Q26 37 24.3 39 L24.8 42 Q27.5 43 28.7 40Z" fill="url(#ss-skin)"/></g>';
+    s+='<path d="M12 21 Q12 18 16 18 H24 Q28 18 28 21 L30 38 Q30 42 26 43 H14 Q10 42 10 38Z" fill="'+dk(jacket,.72)+'"/>';
+    s+='<path d="M12 21 Q12 18 16 18 H24 Q28 18 28 21 L29 37 Q29 41 25 42 H15 Q11 41 11 37Z" fill="'+jacket+'"/>';
+    s+='<path d="M12 23 Q15 19 20 21 Q25 19 28 23 L27 30 Q20 33 13 30Z" fill="#fff" opacity=".09"/>';
+    s+='<path d="M20 20 V41" stroke="'+dk(jacket,.58)+'" stroke-width=".9" opacity=".72"/><path d="M18.5 23 L20 25 21.5 23" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>';
+    s+='<path d="M13 34 Q20 37 27 34" fill="none" stroke="'+dk(jacket,.62)+'" stroke-width=".75" opacity=".55"/>';
+    s+='<path d="M14 26 Q16 28 18 26 M22 26 Q24 28 26 26" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/>';
+    s+='<path d="M15 40 Q20 42 25 40" fill="none" stroke="#111827" stroke-opacity=".4" stroke-width=".9"/>';
+    if(o.ribbon) s+=ribbon(22.5,28.5,3.4,o.ribbon);
+    if(o.acc==='ring') s+='<ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#f97316" stroke-width="4.4"/><ellipse cx="20" cy="36" rx="13" ry="4.6" fill="none" stroke="#fff" stroke-width="4.4" stroke-dasharray="5 9"/>';
+    if(o.acc==='scarf') s+='<path d="M12 19 Q20 22 28 19 L28 23 Q20 26 12 23Z" fill="'+(o.accCol||'#22d3ee')+'"/><path d="M15 22 L17 35 20 36 21 23Z" fill="'+dk(o.accCol||'#22d3ee',.82)+'"/><path d="M16 24 L18 33" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>';
+    if(o.long) s+='<path d="M13 9 Q10 15 12 25 L16 27 16 13Z" fill="'+ha+'"/><path d="M26 10 Q30 16 28 26 L25 28 24 13Z" fill="'+dk(ha,.82)+'"/>';
+    s+='<path d="M16 17 Q20 20 24 17 L24 21 Q20 24 16 21Z" fill="url(#ss-skin)"/>';
+    s+='<path d="M12.5 10.5 Q12 3.5 20 3.2 Q28 3.5 27.5 11.5 L26.5 16 Q24 20 20 20 Q15 19 13 15Z" fill="url(#ss-skin)"/>';
+    s+='<ellipse cx="13.2" cy="12.2" rx="1.8" ry="2.6" fill="'+dk(sk,.92)+'"/><ellipse cx="26.8" cy="12.2" rx="1.8" ry="2.6" fill="'+dk(sk,.92)+'"/>';
+    s+='<path d="M13 10 Q14 4 20 4 Q26 4 27 10 Q24 7 21 8 Q17 6 13 10Z" fill="'+ha+'"/>';
+    s+='<path d="M14 8 Q16 3 21 4" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.1"/>';
+    s+='<path d="M15.2 12.2 Q16.7 11 18.2 12.2 M21.8 12.2 Q23.3 11 24.8 12.2" fill="none" stroke="'+dk(ha,.72)+'" stroke-width=".9" stroke-linecap="round"/>';
+    s+='<ellipse cx="16.8" cy="13.4" rx="1.05" ry="1.25" fill="#18202c"/><ellipse cx="23.2" cy="13.4" rx="1.05" ry="1.25" fill="#18202c"/>';
+    s+='<circle cx="17.1" cy="13" r=".34" fill="#fff"/><circle cx="23.5" cy="13" r=".34" fill="#fff"/>';
+    s+='<path d="M20 13.5 L19.2 15.5 20.5 15.8" fill="none" stroke="'+dk(sk,.72)+'" stroke-width=".65" stroke-linecap="round"/>';
+    s+='<path d="M17.5 17 Q20 18.6 22.5 17" fill="none" stroke="#8f4b43" stroke-width=".85" stroke-linecap="round"/>';
+    s+='<ellipse cx="15.3" cy="15.5" rx="1.6" ry=".8" fill="#f28f86" opacity=".2"/><ellipse cx="24.7" cy="15.5" rx="1.6" ry=".8" fill="#f28f86" opacity=".2"/>';
+    if(o.glasses) s+='<rect x="14.7" y="11.4" width="4.8" height="3.5" rx="1.2" fill="none" stroke="#18202c" stroke-width=".8"/><rect x="20.5" y="11.4" width="4.8" height="3.5" rx="1.2" fill="none" stroke="#18202c" stroke-width=".8"/><path d="M19.5 13 H20.5" stroke="#18202c" stroke-width=".7"/>';
+    if(o.stache) s+=stache(20,16.3,2.4,o.stache===true?'#2a1c14':o.stache);
+    if(o.hat==='bonnet') s+='<path d="M12.3 9.5 Q12.5 1.2 20 1 Q27.5 1.2 27.7 9.5Z" fill="'+(o.hatCol||'#ef4444')+'"/><path d="M12 8.5 Q20 10.5 28 8.5 L28 11.2 Q20 13 12 11.2Z" fill="'+dk(o.hatCol||'#ef4444',.72)+'"/><circle cx="20" cy="1.2" r="2" fill="#fff"/>';
+    else if(o.hat==='santa') s+='<path d="M12 10 Q12 1 21 1 Q28 2 27 7 Q24 5 24 10Z" fill="#dc2626"/><path d="M12 9 Q20 11 28 9 L28 12 Q20 13 12 12Z" fill="#fff"/><circle cx="27" cy="2" r="2.2" fill="#fff"/>';
+    else if(o.hat==='cap') s+='<path d="M12 9 Q13 2 20 2 Q27 2 28 9Z" fill="'+(o.hatCol||'#ef4444')+'"/><path d="M22 8 Q30 7 32 10 Q28 12 21 10Z" fill="'+dk(o.hatCol||'#ef4444',.72)+'"/>';
+    else if(o.hat==='straw') s+='<ellipse cx="20" cy="7" rx="12" ry="2.2" fill="#d7ad58"/><path d="M14 7 Q14 2 20 2 Q26 2 26 7Z" fill="#f0d18a"/><path d="M14 6.4 H26" stroke="#a76b2b" stroke-width="1.2"/>';
+    else s+='<path d="M12 10 Q13 2 20 2 Q27 2 28 10 Q23 6 19 7 Q15 6 12 10Z" fill="'+ha+'"/><path d="M14 6 Q17 2 21 3" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>';
+    var h=o.hold;
+    if(h==='balloon') s+='<g class="swayt"><path d="M'+HX+','+HY+' L41,-3" stroke="#cbd5e1" stroke-width=".6"/><ellipse cx="41" cy="-13" rx="7.2" ry="9.2" fill="'+(o.holdCol||'#f5c542')+'"/><ellipse cx="38.6" cy="-16" rx="2" ry="3" fill="#fff" opacity=".45"/></g>';
+    if(h==='gift') s+='<rect x="36.2" y="31.5" width="9.6" height="9" rx="1.2" fill="#dc2626"/><rect x="40" y="31.5" width="2" height="9" fill="#fcd34d"/><rect x="36.2" y="35" width="9.6" height="2" fill="#fcd34d"/><path d="M41 31.5 q-3 -4 -4 -1 M41 31.5 q3 -4 4 -1" fill="none" stroke="#fcd34d" stroke-width="1.2"/>';
+    if(h==='basket') s+='<path d="M35.6 33 a5.2 5.6 0 0 1 10.4 0" fill="none" stroke="#92400e" stroke-width="1.2"/><circle cx="38.4" cy="33.2" r="2" fill="#f9a8d4"/><circle cx="41.4" cy="32.4" r="2" fill="#a5f3fc"/><circle cx="43.8" cy="33.4" r="1.8" fill="#fde68a"/><path d="M34.8 33.4 h12 l-1.6 7 h-8.8z" fill="#b45309"/>';
+    if(h==='icecream') s+='<path d="M38.2 27 h5.2 l-2.6 8z" fill="#d6a05a"/><circle cx="40.8" cy="24.8" r="3.2" fill="#f9a8d4"/><circle cx="40.8" cy="21" r="2.6" fill="#fef3c7"/>';
+    if(h==='sparkler') s+='<path d="M'+HX+','+HY+' L46,18" stroke="#9ca3af" stroke-width=".9"/><g class="twk"><path d="M46 11 l1.4 5 5 1.4 -5 1.4 -1.4 5 -1.4 -5 -5 -1.4 5 -1.4Z" fill="#fde68a"/><circle cx="46" cy="18" r="2" fill="#fff"/></g>';
+    if(h==='can') s+='<rect x="36.6" y="29" width="8.6" height="8" rx="1.6" fill="#38bdf8"/><path d="M45 31 l6.5 -3" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>';
+    if(h==='stick') s+='<path d="M'+HX+','+(HY-2)+' L44,62" stroke="#a16207" stroke-width="1.5" stroke-linecap="round"/>';
+    if(h==='string') s+='<path d="M'+HX+','+HY+' Q52 10 70 -26" fill="none" stroke="#e5e7eb" stroke-width=".5"/>';
+    s+='</g>';
+    return S('-8 -30 64 98',s,'pp '+(o.mode||'walk')+' build-'+physique);
   }
-
-  /* ---------- décors ---------- */
-  function tree(col, o) {
-    o = o || {}; var s = '<rect x="18" y="32" width="4.4" height="28" rx="1.5" fill="#4a3424"/><circle cx="20" cy="20" r="14" fill="' + col + '"/><circle cx="10.5" cy="28" r="9" fill="' + dk(col, .88) + '"/><circle cx="29.5" cy="28" r="9.5" fill="' + dk(col, .8) + '"/><circle cx="15.5" cy="14.5" r="6" fill="#fff" opacity=".1"/>';
-    if (o.dots) for (var i = 0; i < 9; i++) s += '<circle cx="' + (8 + (i * 37 % 25)) + '" cy="' + (10 + (i * 53 % 22)) + '" r="1.7" fill="' + o.dots + '"/>';
-    return S('0 0 40 60', '<g class="sway">' + s + '</g>');
+  function tree(col,o) {
+    o=o||{}; var dark=dk(col,.58),mid=dk(col,.82),s='';
+    s+='<ellipse cx="20" cy="58" rx="13" ry="2.2" fill="#020b12" opacity=".3"/>';
+    s+='<path d="M17 33 Q16 45 17 59 L23 59 Q24 44 22 32Z" fill="#60432d"/><path d="M19 38 L10 29 M21 34 L29 23 M19 46 L30 39" stroke="#79553a" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<path d="M20 2 C10 2 6 10 9 17 C1 21 4 33 13 35 C13 45 27 47 32 38 C42 35 41 22 34 17 C36 8 28 1 20 2Z" fill="'+dark+'"/>';
+    s+='<path d="M20 4 C12 4 9 11 12 17 C5 22 9 31 16 32 C19 39 29 39 32 31 C39 28 37 20 31 16 C32 9 26 4 20 4Z" fill="'+col+'"/>';
+    s+='<path d="M11 17 Q14 8 22 8 M10 25 Q14 19 18 20 M22 11 Q28 8 31 15 M19 29 Q26 23 34 26" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" opacity=".2"/>';
+    s+='<path d="M8 29 Q12 34 16 32 M25 37 Q32 35 34 29" fill="none" stroke="'+mid+'" stroke-width="1.7" opacity=".7"/>';
+    if(o.dots) for(var i=0;i<14;i++){var x=8+(i*29%25),y=9+(i*17%27);s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3===0?1.8:1.15)+'" fill="'+o.dots+'" opacity=".9"/>';}
+    return S('0 0 40 60','<g class="sway">'+s+'</g>');
   }
   function pine(snow) {
-    var g = '#1d5a43', s = '<rect x="13" y="46" width="4" height="12" fill="#4a3424"/>';
-    [[15, 4, 13, 22], [15, 16, 16, 36], [15, 28, 19, 50]].forEach(function (t, i) { s += '<path d="M' + t[0] + ',' + t[1] + ' L' + (15 + t[2] * .78) + ',' + t[3] + ' L' + (15 - t[2] * .78) + ',' + t[3] + 'Z" fill="' + dk(g, 1 - i * .1) + '"/>'; if (snow) s += '<path d="M' + t[0] + ',' + t[1] + ' L' + (15 + t[2] * .34) + ',' + (t[1] + (t[3] - t[1]) * .45) + ' q-3,3 -5,0 q-3,3 -5,0z" fill="#eef4fb"/>'; });
-    return S('0 0 30 58', s);
+    var g='#174b3a',s='<ellipse cx="15" cy="58" rx="10" ry="1.8" fill="#020b12" opacity=".32"/><path d="M12.5 42 H17.5 V59 H12.5Z" fill="#60432d"/>';
+    [[15,2,12,24],[15,12,16,40],[15,25,20,56]].forEach(function(t,i){
+      var x=t[0],y=t[1],w=t[2],b=t[3],base=dk(g,1-i*.1);
+      s+='<path d="M'+x+' '+y+' C'+(x-3)+' '+(y+6)+' '+(x-w*.72)+' '+(b-7)+' '+(x-w)+' '+b+' Q'+x+' '+(b+4)+' '+(x+w)+' '+b+' C'+(x+w*.7)+' '+(b-8)+' '+(x+3)+' '+(y+5)+' '+x+' '+y+'Z" fill="'+base+'"/>';
+      s+='<path d="M'+x+' '+(y+3)+' Q'+(x-5)+' '+(y+13)+' '+(x-w*.72)+' '+(b-8)+' Q'+(x-4)+' '+(b-4)+' '+x+' '+(b-9)+'Z" fill="#2b7957" opacity=".78"/>';
+      s+='<path d="M'+(x+2)+' '+(y+9)+' Q'+(x+6)+' '+(y+17)+' '+(x+w*.72)+' '+(b-7)+'" fill="none" stroke="#0b3328" stroke-width="1.1" opacity=".62"/>';
+      for(var n=0;n<4;n++){var yy=y+9+n*5,xx=x-(w*.25)+(n%2)*2;s+='<path d="M'+xx+' '+yy+' l-4 3 m4 -3 l4 3" stroke="#4a966d" stroke-width=".75" opacity=".65"/>';}
+      if(snow){
+        s+='<path d="M'+(x-2)+' '+(y+5)+' Q'+(x-7)+' '+(y+11)+' '+(x-w*.7)+' '+(b-8)+' Q'+(x-6)+' '+(b-5)+' '+(x-2)+' '+(b-9)+' Q'+(x+1)+' '+(b-12)+' '+(x+3)+' '+(y+8)+'Z" fill="#f7fbff"/>';
+        s+='<path d="M'+(x-w*.7)+' '+(b-8)+' Q'+(x-3)+' '+(b-5)+' '+(x+3)+' '+(b-10)+'" fill="none" stroke="#c5d6e8" stroke-width=".9"/>';
+        s+='<path d="M'+(x-2)+' '+(y+6)+' Q'+x+' '+(y+3)+' '+(x+3)+' '+(y+8)+'" fill="none" stroke="#fff" stroke-width="1.1" opacity=".9"/>';
+      }
+    });
+    return S('0 0 30 60',s);
   }
   function bare() { return S('0 0 40 60', '<g fill="none" stroke="#3b2c22" stroke-linecap="round"><path d="M20,60 V26" stroke-width="4"/><path d="M20,40 L9,26 M20,34 L32,20 M20,28 L13,12 M20,27 L26,8 M9,26 L4,22 M32,20 L37,19 M13,12 L9,8" stroke-width="2"/></g>'); }
   function palm() { var f = ''; [-70, -35, 0, 35, 70].forEach(function (a) { f += '<path transform="rotate(' + a + ' 22 14)" d="M22,14 q4,-12 1,-22 q-6,10 -1,22z" fill="#2f9a5a"/>'; }); return S('0 0 44 62', '<path d="M24,62 q-6,-24 -2,-48" fill="none" stroke="#8a5a34" stroke-width="3.6" stroke-linecap="round"/><g class="sway">' + f + '</g><circle cx="21" cy="16" r="2" fill="#6b3f1f"/>'); }
   function house(col, snow) {
-    return S('0 0 50 46', '<rect x="6" y="20" width="38" height="26" fill="' + col + '"/><rect x="6" y="20" width="38" height="26" ' + SH + '/><path d="M2,22 L25,3 L48,22Z" fill="' + (snow ? '#eef4fb' : '#7c2d12') + '"/><rect x="34" y="5" width="5" height="10" fill="' + dk(col, .7) + '"/><rect x="21" y="32" width="8" height="14" rx="1" fill="#3b2416"/><rect class="blink" x="10" y="26" width="8" height="8" rx="1" fill="#fde68a"/><rect x="32" y="26" width="8" height="8" rx="1" fill="#fcd34d"/>' + (snow ? '<rect x="33" y="3" width="7" height="3" rx="1.5" fill="#eef4fb"/>' : ''));
+    var roof = snow ? '#eaf2fb' : '#713b2c';
+    var trim = dk(col, .72);
+    var s = '<ellipse cx="25" cy="45.5" rx="25" ry="2.2" fill="#07101b" opacity=".28"/>';
+    s += '<path d="M4,21 L25,3 L47,21 L43,23 L25,8 L8,23Z" fill="' + dk(roof, .72) + '"/>';
+    s += '<path d="M2,21 L25,2 L48,21 L44,22 L25,6 L6,22Z" fill="' + roof + '"/>';
+    s += '<path d="M7,21 H43 V45 H7Z" fill="' + col + '"/><path d="M7,21 H43 V45 H7Z" ' + SH + '/>';
+    s += '<path d="M7,25 H43 M7,42 H43" stroke="' + trim + '" stroke-width=".8" opacity=".55"/>';
+    s += '<path d="M33,7 V15 H38 V10" fill="' + trim + '" opacity=".9"/>';
+    s += '<rect x="20" y="31" width="9" height="14" rx="1" fill="#30231f"/><circle cx="27" cy="38" r=".7" fill="#fcd34d"/>';
+    s += '<rect x="10" y="26" width="8" height="9" rx=".7" fill="#26394a"/><rect x="31" y="26" width="8" height="9" rx=".7" fill="#26394a"/>';
+    s += '<path d="M14,26 V35 M10,30.5 H18 M35,26 V35 M31,30.5 H39" stroke="#d7e5ef" stroke-width=".7" opacity=".85"/>';
+    s += '<rect class="blink" x="11" y="27" width="6" height="7" rx=".5" fill="#ffd98a" opacity=".9"/><rect class="blink b2" x="32" y="27" width="6" height="7" rx=".5" fill="#ffe5a0" opacity=".82"/>';
+    s += '<path d="M3,22 L25,3 L47,22" fill="none" stroke="#fff" stroke-width=".8" opacity=".24"/>';
+    if (snow) s += '<path d="M2,20 Q12,17 20,19 T48,19 L45,22 Q35,20 25,22 T4,23Z" fill="#fff"/><path d="M34,7 Q37,5 40,7 V10 H34Z" fill="#fff"/>';
+    else s += '<path d="M7,21 L25,7 L43,21" fill="none" stroke="#f4b58a" stroke-width=".7" opacity=".5"/>';
+    return S('0 0 50 46', s);
   }
   function skyline() {
     var s = '', x = 0, i = 0;
@@ -87,7 +142,19 @@
     return '<svg class="ss-g city" viewBox="0 0 1200 60" preserveAspectRatio="none">' + s + '</svg>';
   }
   function school() { return S('0 0 96 58', '<rect x="6" y="24" width="84" height="34" fill="#c2674a"/><rect x="6" y="24" width="84" height="34" ' + SH + '/><path d="M32,24 L48,6 L64,24Z" fill="#8a3a22"/><rect x="34" y="24" width="28" height="34" fill="#d4775a"/><circle cx="48" cy="20" r="5" fill="#f8fafc"/><path d="M48,20 V17 M48,20 h2.4" stroke="#1f2937" stroke-width=".9"/><rect x="43" y="40" width="10" height="18" rx="1" fill="#3b2416"/><g fill="#bfe3ff"><rect x="12" y="32" width="8" height="9"/><rect x="23" y="32" width="8" height="9"/><rect x="65" y="32" width="8" height="9"/><rect x="76" y="32" width="8" height="9"/></g><path d="M48,6 V-8" stroke="#9ca3af" stroke-width="1"/><path class="swayt" d="M48,-8 h11 v6 h-11z" fill="#2563eb"/><path d="M51.6,-8 h3.8 v6 h-3.8z" fill="#fff"/><path d="M55.4,-8 h3.6 v6 h-3.6z" fill="#ef4444"/>'); }
-  function snowman() { return S('0 0 34 50', '<ellipse cx="17" cy="48.6" rx="12" ry="1.6" fill="rgba(0,0,0,.25)"/><circle cx="17" cy="37" r="11" fill="#f1f6fc"/><circle cx="17" cy="20" r="8" fill="#f8fbff"/><circle cx="17" cy="37" r="11" ' + SH + '/><path d="M9,14 h16 M12,14 V4 h10 V14" fill="#1f2937" stroke="#1f2937" stroke-width="2"/><path d="M17,21 l8,1.6 -8,1.4z" fill="#f97316"/><circle cx="14" cy="18" r="1" fill="#111"/><circle cx="20" cy="18" r="1" fill="#111"/><rect x="9.5" y="26" width="15" height="3.4" rx="1.7" fill="#dc2626"/><path d="M6,34 L-1,27 M28,34 L35,27" stroke="#5b3a22" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="34" r="1" fill="#111"/><circle cx="17" cy="39" r="1" fill="#111"/>'); }
+  function snowman() {
+    return S('0 0 42 58',
+      '<ellipse cx="21" cy="56" rx="15" ry="1.8" fill="#020b16" opacity=".3"/>'+
+      '<ellipse cx="21" cy="40" rx="14" ry="14.8" fill="#cbd7e4" opacity=".7"/><ellipse cx="19" cy="38" rx="13.2" ry="14" fill="#f7fbff"/>'+
+      '<ellipse cx="16" cy="32" rx="5.5" ry="8" fill="#fff" opacity=".55"/><ellipse cx="21" cy="19" rx="9.8" ry="10.4" fill="#d2dfeb"/><ellipse cx="19" cy="17.5" rx="9.2" ry="9.8" fill="#fff"/>'+
+      '<ellipse cx="16" cy="14" rx="3.5" ry="5" fill="#fff" opacity=".58"/>'+
+      '<path d="M10 10 H29 V13 Q20 15 10 13Z" fill="#0d1726"/><path d="M13 1 H27 V11 H13Z" fill="#111c2c"/><path d="M14 2 H18 V10 H14Z" fill="#fff" opacity=".12"/><path d="M10 10 H29" stroke="#45566b" stroke-width="1"/>'+
+      '<circle cx="16" cy="17" r="1.15" fill="#111827"/><circle cx="23" cy="17" r="1.15" fill="#111827"/><circle cx="16.3" cy="16.6" r=".35" fill="#fff"/><circle cx="23.3" cy="16.6" r=".35" fill="#fff"/>'+
+      '<path d="M19 20 L29 22 L19 24Z" fill="#f97316"/><path d="M19 20 L27 22 L19 22.8Z" fill="#ffb05e"/>'+
+      '<path d="M11 26 Q20 29 29 26 L28 31 Q20 34 12 31Z" fill="#b91c35"/><path d="M12 27 Q20 30 28 27" fill="none" stroke="#fca5a5" stroke-width="1.2"/><path d="M24 29 L27 40 L31 40 L29 29Z" fill="#991b32"/>'+
+      '<path d="M8 36 L1 29 M34 36 L41 28" stroke="#765039" stroke-width="2" stroke-linecap="round"/><path d="M8 36 L4 31 M34 36 L38 31" stroke="#a47a51" stroke-width=".8" stroke-linecap="round"/>'+
+      '<circle cx="21" cy="36" r="1.15" fill="#253044"/><circle cx="21" cy="42" r="1.15" fill="#253044"/><circle cx="21" cy="48" r="1.15" fill="#253044"/>');
+  }
   function xmas() {
     var s = '<rect x="21" y="60" width="6" height="8" fill="#4a3424"/>', c = ['#ef4444', '#fcd34d', '#38bdf8', '#e879f9'];
     [[24, 8, 15, 30], [24, 22, 20, 46], [24, 36, 24, 62]].forEach(function (t, i) { s += '<path d="M' + t[0] + ',' + t[1] + ' L' + (24 + t[2]) + ',' + t[3] + ' L' + (24 - t[2]) + ',' + t[3] + 'Z" fill="' + dk('#1f7a4d', 1 - i * .12) + '"/>'; });
@@ -135,8 +202,26 @@
     function act(svg, w, d, dl, o) { o = o || {}; H.push('<span class="ss-a ' + (o.rev ? 'rev ' : '') + (o.cls || '') + '" style="width:' + (w * 1.14).toFixed(2) + 'em;bottom:' + (o.b == null ? .32 : o.b) + 'em;--d:' + d + 's;--dl:' + dl + 's;--sx:' + (o.sx == null ? 50 : o.sx) + '%"><span class="fl' + (o.hop ? ' hop' : o.boat ? ' bobw' : '') + '">' + svg + '</span></span>'); }
     function fall(n, cols, cls, smin, smax) { for (var i = 0; i < n; i++) H.push('<span class="ss-f ' + (cls || '') + '" style="left:' + rnd(1, 99).toFixed(1) + '%;--s:' + rnd(smin || 3, smax || 5).toFixed(1) + 'px;--c:' + pick(cols) + ';--d:' + rnd(4, 9).toFixed(1) + 's;--dl:-' + rnd(0, 9).toFixed(1) + 's;--dx:' + rnd(-24, 24).toFixed(0) + 'px;--ry:' + rnd(8, 70).toFixed(0) + '%"></span>'); }
     function stars(n) { for (var i = 0; i < n; i++) H.push('<span class="ss-s" style="left:' + rnd(1, 99).toFixed(1) + '%;top:' + rnd(4, 52).toFixed(0) + '%;--d:' + rnd(1.5, 4).toFixed(1) + 's;--dl:-' + rnd(0, 4).toFixed(1) + 's"></span>'); }
-    function land(g2, g1, line) { H.push('<svg class="ss-g" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,40 V20 Q150,4 320,16 T640,14 T960,10 T1200,18 V40Z" fill="' + g2 + '"/><path d="M0,40 V27 Q200,16 420,25 T820,24 T1200,22 V40Z" fill="' + g1 + '"/><path d="M0,27 Q200,16 420,25 T820,24 T1200,22" fill="none" stroke="' + (line || '#22d3ee') + '" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/></svg>'); }
-    function sea(c1, c2, tall) { function wp(y, a) { var d = 'M-100,60 V' + y; for (var x = -100; x < 1400; x += 50) d += ' q12.5,' + (-a) + ' 25,0 t25,0'; return d + ' V60Z'; } H.push('<svg class="ss-g' + (tall ? ' tall' : '') + '" viewBox="0 0 1200 60" preserveAspectRatio="none"><g class="wv w2"><path d="' + wp(14, 7) + '" fill="' + c2 + '"/></g><g class="wv"><path d="' + wp(26, 6) + '" fill="' + c1 + '"/></g></svg>'); }
+    function land(g2,g1,line) {
+    H.push('<svg class="ss-g ss-land" viewBox="0 0 1200 140" preserveAspectRatio="none"><defs>'+
+      '<linearGradient id="ss-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".42" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#020617" stop-opacity=".5"/></linearGradient>'+
+      '<linearGradient id="ss-ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#0b1725" stop-opacity=".18"/></linearGradient>'+
+      '<linearGradient id="ss-foreground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="#101c29"/></linearGradient>'+
+      '<linearGradient id="ss-fog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="M0 140V76 Q55 42 110 64 T230 62 Q285 18 345 54 T470 64 Q535 14 600 54 T730 63 Q795 20 855 54 T980 66 Q1050 25 1110 56 T1200 62V140Z" fill="'+g2+'" opacity=".28"/>'+
+      '<path d="M0 140V91 Q80 57 155 79 T305 82 Q380 43 455 78 T605 82 Q690 40 770 76 T925 81 Q1010 42 1085 76 T1200 78V140Z" fill="'+g2+'" opacity=".52"/>'+
+      '<path d="M0 140V103 Q100 78 205 100 T410 99 Q520 73 625 100 T840 99 Q960 71 1060 97 T1200 96V140Z" fill="'+g1+'" opacity=".55"/>'+
+      '<path d="M0 103 Q100 78 205 100 T410 99 Q520 73 625 100 T840 99 Q960 71 1060 97 T1200 96" fill="none" stroke="url(#ss-ridge)" stroke-width="5" opacity=".8"/>'+
+      '<path d="M0 140V112 Q115 91 250 112 T500 109 Q640 91 770 111 T1010 108 T1200 105V140Z" fill="url(#ss-foreground)"/>'+
+      '<path d="M0 112 Q115 91 250 112 T500 109 Q640 91 770 111 T1010 108 T1200 105" fill="none" stroke="'+(line||'#22d3ee')+'" stroke-width="1.5" opacity=".34"/>'+
+      '<path d="M0 119 Q160 105 330 122 T670 119 T990 116 T1200 115V140H0Z" fill="url(#ss-ground)"/>'+
+      '<path d="M0 129 Q180 116 370 130 T760 126 T1200 123" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.1"/>'+
+      '<path d="M0 92 Q180 70 350 91 T690 88 T1040 87 T1200 89" fill="none" stroke="url(#ss-fog)" stroke-width="13" opacity=".36"/>'+
+      '<g fill="#fff" opacity=".12"><path d="M72 115q18-8 34-3t28 1q-18 7-35 3zM330 121q17-7 32-2t26 1q-17 6-33 3zM900 116q19-9 37-3t25 1q-19 7-36 3z"/></g>'+
+      '<g fill="#10251d" opacity=".22"><path d="M70 108l10-25 10 25zM87 109l8-18 8 18zM1080 103l12-30 12 30zM1100 105l9-21 9 21z"/></g>'+
+      '<g fill="#fff" opacity=".1"><circle cx="156" cy="125" r="1.1"/><circle cx="430" cy="132" r=".8"/><circle cx="680" cy="122" r="1"/><circle cx="890" cy="130" r=".9"/><circle cx="1140" cy="124" r="1"/></g></svg>');
+  }
+  function sea(c1, c2, tall) { function wp(y, a) { var d = 'M-100,60 V' + y; for (var x = -100; x < 1400; x += 50) d += ' q12.5,' + (-a) + ' 25,0 t25,0'; return d + ' V60Z'; } H.push('<svg class="ss-g' + (tall ? ' tall' : '') + '" viewBox="0 0 1200 60" preserveAspectRatio="none"><g class="wv w2"><path d="' + wp(14, 7) + '" fill="' + c2 + '"/></g><g class="wv"><path d="' + wp(26, 6) + '" fill="' + c1 + '"/></g></svg>'); }
     var P = person;
 
     switch (m) {
@@ -237,7 +322,9 @@
     }
     bar.className = 'season-bar'; bar.setAttribute('role', 'status');
     bar.style.setProperty('--sky1', SKY[m][0]); bar.style.setProperty('--sky2', SKY[m][1]); bar.style.setProperty('--season', TXT[m][2]);
-    bar.innerHTML = H.join('') + '<span class="ss-ban' + (m === 11 ? ' sl' : '') + '"><span class="bn"><span class="st"></span></span><i class="rope"></i><span class="pl">' + (m === 11 ? sleigh() : plane()) + '</span></span>';
+    var weather = ['clear','snow','showers','spring','breeze','heat','sunny','coastal','autumn','rain','mist','snow'][m];
+    bar.setAttribute('data-weather', weather);
+    bar.innerHTML = H.join('') + '<span class="ss-weather ' + weather + '" aria-hidden="true"></span><span class="ss-ban' + (m === 11 ? ' sl' : '') + '"><span class="bn"><span class="st"></span></span><i class="rope"></i><span class="pl">' + (m === 11 ? sleigh() : plane()) + '</span></span>';
     var st = bar.querySelector('.st');
     bar._setText = function () { st.textContent = (document.documentElement.lang === 'en' ? TXT[m][1] : TXT[m][0]).replace('{Y}', String(year)); };
     bar._setText();
@@ -246,7 +333,7 @@
   function defs() {
     if (document.getElementById('ss-shade')) return;
     var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient></defs></svg>';
+    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ss-fabric" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".28" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="ss-trousers" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080d18" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="ss-shade" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".48" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="ss-atmosphere" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#07101b" stop-opacity=".2"/></linearGradient><linearGradient id="ss-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d9"/><stop offset=".38" stop-color="#e9b995"/><stop offset="1" stop-color="#9b5d48"/></linearGradient><linearGradient id="ss-jacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".24" stop-color="#fff" stop-opacity=".06"/><stop offset=".72" stop-color="#07101b" stop-opacity=".04"/><stop offset="1" stop-color="#020617" stop-opacity=".32"/></linearGradient></defs></svg>';
     document.body.appendChild(d);
   }
 

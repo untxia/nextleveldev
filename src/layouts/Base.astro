@@ -16,6 +16,8 @@ interface Props {
 const { title, description, path, ogDescription = description, styles = [], noIntro = false } = Astro.props;
 const url = new URL(path, 'https://nextleveldev.fr').href;
 // Feuilles de style qui existent en deux versions : face Tech (assets/) et face Simple (assets/simple/)
+// Version des décors saisonniers (force le rafraîchissement du cache après une mise à jour)
+const SEASON_V = '?v=20261213-6';
 const TWO_FACES = ['portal', 'cards', 'offer', 'fx', 'infos', 'letters'];
 ---
 <!doctype html>
@@ -49,7 +51,7 @@ const TWO_FACES = ['portal', 'cards', 'offer', 'fx', 'infos', 'letters'];
       <link rel="stylesheet" href={`assets/simple/${s}.css`} data-face="simple">
       <link rel="stylesheet" href={`assets/${s}.css`} data-face="tech" media="not all">
     </>
-  : <link rel="stylesheet" href={`assets/${s}.css`}>)}
+  : <link rel="stylesheet" href={`assets/${s}.css${s === 'season' ? SEASON_V : ''}`}>)}
 <link rel="stylesheet" href="assets/artisan.css" data-face="simple">
 <link rel="stylesheet" href="assets/face.css">
 <script is:inline>
