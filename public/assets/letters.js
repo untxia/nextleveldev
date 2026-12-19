@@ -4,7 +4,7 @@
   var SEL = 'h1, h2, h3, .hero-lede, .section-head p';
   var root = document.documentElement;
   var targets = [], runs = [];
-  var COLORS = ['var(--violet-2)', 'var(--cyan)', '#c4b5fd', 'var(--cyan)'];
+  var COLORS = ['var(--violet-2)', 'var(--cyan)', 'var(--lt-3)', 'var(--cyan)'];
   var BAD = 'input,textarea,select,button,img,svg,iframe,a';
 
   function rnd(a, b) { return a + Math.random() * (b - a); }

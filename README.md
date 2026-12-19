@@ -20,9 +20,10 @@ The website of **NextLevel Dev**, Christophe Datcharry's freelance web developme
 
 ## 🧱 Stack
 
-- Plain HTML, CSS and JavaScript: no framework and no build step
+- [Astro](https://astro.build) 5, building a fully static site (one `.html` file per page, same URLs as before)
+- Plain CSS and JavaScript for the styles and effects, served from `public/assets`
 - [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (self-hosted)
-- Google Fonts: Syne, Manrope, JetBrains Mono
+- Google Fonts: Archivo (titles), Manrope (text), JetBrains Mono (small tech touches)
 - [Netlify](https://www.netlify.com) for hosting and form history
 - [Web3Forms](https://web3forms.com) to forward form messages by email
 - [Umami](https://umami.is) for analytics
@@ -33,24 +34,28 @@ The website of **NextLevel Dev**, Christophe Datcharry's freelance web developme
 
 ```
 nextleveldev/
-├── index.html              # Home page: services, FAQ, process, projects, contact
-├── boutique.html           # Plans, options and quote request
-├── contact.html            # Contact page
-├── carte.html              # Digital business card
-├── creation-site-internet-artisan-saint-palais.html   # Local landing page (French)
-├── mentions-legales.html   # Legal notice and privacy policy
-├── netlify.toml            # Security headers
-├── manifest.json           # Web app manifest
-├── robots.txt
-├── sitemap.xml
+├── src/
+│   ├── layouts/Base.astro  # Shared <head>: SEO, sharing, icons, fonts, analytics
+│   ├── components/         # Footer, launch offer banner
+│   └── pages/              # One file per page
+│       ├── index.astro     # Home page: services, trades, FAQ, process, projects, contact
+│       ├── boutique.astro  # Plans, options and quote request
+│       ├── contact.astro   # Contact page
+│       ├── carte.astro     # Digital business card
+│       ├── creation-site-internet-artisan-saint-palais.astro   # Local landing page (French)
+│       └── mentions-legales.astro   # Legal notice and privacy policy
+├── astro.config.mjs
+├── netlify.toml            # Build settings and security headers
 ├── LOGBOOK.md              # What changed, when and why
-└── assets/
+└── public/                 # Copied as is: manifest.json, robots.txt, sitemap.xml and
+    └── assets/
     ├── offer.js            # Launch offer settings
     ├── mail.js             # Form submission
     ├── season.js           # Monthly header theme
     ├── portal.js           # Menu, section switching and page transitions
     ├── intro.js            # Opening animation, played once per visit
     ├── letters.js, fx.js, bg.js, smooth.js   # Visual effects and scrolling
+    ├── artisan.css         # Light « workshop » theme for tradespeople, loaded last
     ├── *.css               # Styles shared between pages
     └── images, logos, vCard and QR code
 ```
@@ -59,21 +64,20 @@ nextleveldev/
 
 ## 🚀 Run locally
 
-You only need [Node.js](https://nodejs.org):
+You need [Node.js](https://nodejs.org) 22:
 
 ```bash
-npx serve .
+npm install
+npm run dev       # live preview while editing
+npm run build     # builds the site into dist/
+npm run preview   # serves dist/ to check the final result
 ```
-
-Then open the address shown in the terminal.
-
-Use a server that supports URLs without `.html`, as `serve` does. The menu links to `/boutique`, so opening the files directly or using `python -m http.server` breaks that link.
 
 > ⚠️ **Forms are live, even locally.** Submitting one sends a real email through Web3Forms.
 
 ## 🌐 Deployment
 
-The site is hosted on Netlify, at [nextleveldev.fr](https://nextleveldev.fr). It is fully static and needs no build command.
+The site is hosted on Netlify, at [nextleveldev.fr](https://nextleveldev.fr). Netlify runs `npm run build` and publishes the `dist` folder (see `netlify.toml`).
 
 ---
 
@@ -82,10 +86,10 @@ The site is hosted on Netlify, at [nextleveldev.fr](https://nextleveldev.fr). It
 | What | Where |
 |---|---|
 | Remaining launch spots (`0` ends the offer) | `PLACES_RESTANTES` in `assets/offer.js` |
-| Prices | `index.html`, `boutique.html` and the local landing page, including the structured data |
-| French text | Directly in the HTML |
-| English text | The `DICT` object in each page; `mentions-legales.html` holds both languages side by side |
-| Colours | `:root` CSS variables at the top of each page |
+| Prices | `src/pages/index.astro`, `boutique.astro` and the local landing page, including the structured data |
+| French text | Directly in the page files in `src/pages` |
+| English text | The `DICT` object in each page; `mentions-legales.astro` holds both languages side by side |
+| Colours | `public/assets/artisan.css` (theme) and the `:root` variables at the top of each page |
 | Monthly theme | `assets/season.js`; add `?mois=12` to the URL to preview a month |
 | Form delivery | `assets/mail.js` |
 

@@ -22,7 +22,7 @@
   var en = /^en/i.test((function () { try { return localStorage.getItem('nld-lang') || ''; } catch (e) { return ''; } })() || root.lang || '');
   var d = document.createElement('div'); d.id = 'nld-intro'; d.setAttribute('role', 'presentation');
   d.innerHTML = '<div class="ip l"></div><div class="ip r"></div><div class="seam"></div>' +
-    '<div class="ic"><div class="mk"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ni-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#29d3ee"/></linearGradient></defs><path d="M24,80 V20 L76,80 V20"/></svg><img src="assets/logo-mark-320.webp" alt=""></div>' +
+    '<div class="ic"><div class="mk"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ni-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wire-a)"/><stop offset="1" style="stop-color:var(--wire-b)"/></linearGradient></defs><path d="M24,80 V20 L76,80 V20"/></svg><img src="assets/logo-mark-320.webp" alt=""></div>' +
     '<div class="nm">NextLevel<span>Dev</span></div><div class="sl">' + (en ? 'Beyond limits' : 'Au-delà des limites') + '</div><div class="pb"><i></i></div></div>' +
     '<div class="sk">' + (en ? 'Click to skip' : 'Cliquer pour passer') + '</div>';
   document.body.appendChild(d); root.classList.add('intro-on');

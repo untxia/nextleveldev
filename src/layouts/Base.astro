@@ -1,0 +1,94 @@
+---
+// Gabarit commun à toutes les pages : balises <head> (SEO, partage, icônes,
+// polices, statistiques) puis le contenu de la page.
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page, par exemple "/boutique" */
+  path: string;
+  ogDescription?: string;
+  /** Feuilles de style de public/assets à charger, dans l'ordre */
+  styles?: string[];
+  /** Désactive l'animation d'ouverture (page carte de visite) */
+  noIntro?: boolean;
+}
+
+const { title, description, path, ogDescription = description, styles = [], noIntro = false } = Astro.props;
+const url = new URL(path, 'https://nextleveldev.fr').href;
+// Feuilles de style qui existent en deux versions : face Tech (assets/) et face Simple (assets/simple/)
+const TWO_FACES = ['portal', 'cards', 'offer', 'fx', 'infos', 'letters'];
+---
+<!doctype html>
+<html lang="fr" data-no-intro={noIntro ? '' : undefined}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="author" content="NextLevel Dev">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextLevel Dev">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://nextleveldev.fr/assets/logo-lockup.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<link rel="manifest" href="manifest.json">
+<slot name="head" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+{styles.map((s) => TWO_FACES.includes(s)
+  ? <>
+      <link rel="stylesheet" href={`assets/simple/${s}.css`} data-face="simple">
+      <link rel="stylesheet" href={`assets/${s}.css`} data-face="tech" media="not all">
+    </>
+  : <link rel="stylesheet" href={`assets/${s}.css`}>)}
+<link rel="stylesheet" href="assets/artisan.css" data-face="simple">
+<link rel="stylesheet" href="assets/face.css">
+<script is:inline>
+/* Site double face : « simple » (artisans, par défaut) ou « tech ». Choisi avant l'affichage, sans flash. */
+(function () {
+  var f = 'simple', saved = null, q = location.search.match(/[?&]face=(simple|tech)\b/), emb = null;
+  /* Page affichée en aperçu derrière l'écran de choix : elle prend la face demandée, sans rien enregistrer. */
+  try { emb = window.frameElement && window.frameElement.getAttribute('data-face-preview'); } catch (e) {}
+  try { saved = localStorage.getItem('nld-face') || sessionStorage.getItem('nld-face'); } catch (e) {}
+  if (saved === 'tech' || saved === 'simple') f = saved;
+  if (q) f = q[1];
+  if (emb) { f = emb; document.documentElement.setAttribute('data-embed', ''); }
+  window.NLD_EMBED = !!emb;
+  document.documentElement.setAttribute('data-face', f);
+  /* Première visite : l'écran déchiré « Simple / Tech » s'affiche, il remplace l'intro de cette visite. */
+  if (emb) { try { sessionStorage.setItem('nld-intro', '1'); } catch (e) {} }
+  else if ((!saved && !q) || /[?&]choose\b/.test(location.search)) {
+    document.documentElement.setAttribute('data-choose', '');
+    try { sessionStorage.setItem('nld-intro', '1'); } catch (e) {}
+  }
+  document.querySelectorAll('link[data-face],style[data-face]').forEach(function (el) {
+    el.media = el.getAttribute('data-face') === f ? 'all' : 'not all';
+  });
+  var tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = f === 'tech' ? '#08080c' : '#F6F4EF';
+})();
+</script>
+<script is:inline>
+/* Statistiques Umami (pas pour les aperçus de l'écran de choix, pour ne pas compter de fausses visites) */
+if (!window.NLD_EMBED) {
+  var um = document.createElement('script');
+  um.defer = true; um.src = 'https://cloud.umami.is/script.js';
+  um.setAttribute('data-website-id', '9d1f5cf3-93de-4ce5-8c79-342e6d58c234');
+  document.head.appendChild(um);
+}
+</script>
+</head>
+<body>
+<slot />
+<script is:inline src="assets/face.js"></script>
+</body>
+</html>

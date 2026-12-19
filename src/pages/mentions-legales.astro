@@ -1,15 +1,90 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mentions légales &amp; confidentialité — NextLevel Dev</title>
-<meta name="description" content="Mentions légales et politique de confidentialité de NextLevel Dev : éditeur, hébergeur, données des formulaires, durée de conservation et vos droits.">
-<link rel="canonical" href="https://nextleveldev.fr/mentions-legales">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Mentions légales & confidentialité — NextLevel Dev"
+  description="Mentions légales et politique de confidentialité de NextLevel Dev : éditeur, hébergeur, données des formulaires, durée de conservation et vos droits."
+  path="/mentions-legales"
+  styles={['letters', 'cards', 'bg', 'smooth', 'season', 'portal']}
+>
+<Fragment slot="head">
+<style is:inline data-face="simple">
+  :root {
+    --bg: #F6F4EF;
+    --bg-card: #FFFFFF;
+    --line: rgba(23,32,51,0.09);
+    --line-soft: rgba(23,32,51,0.05);
+    --chrome: #172033;
+    --chrome-dim: #5B6476;
+    --text: #2E3748;
+    --text-dim: #6B7385;
+    --violet: #0E7C93;
+    --cyan: #0B6E83;
+    --cyan-dim: #095C6E;
+    --focus: #0E7C93;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); }
+  a:hover { color: var(--chrome); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  h1, h2, h3 { font-family: 'Archivo', 'Manrope', sans-serif; color: var(--chrome); font-weight: 800; margin: 0; text-wrap: balance; }
+  .mono { font-family: 'Manrope', sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  .nav { position: sticky; top: 0; z-index: 40; background: rgba(246,244,239,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem clamp(1.25rem, 4vw, 2.5rem); max-width: 1140px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 7px; }
+  .brand-name { font-family: 'Archivo', 'Manrope', sans-serif; font-weight: 800; font-size: 1.02rem; color: var(--chrome); }
+  .brand-name span { color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 0.7rem; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-family: 'Manrope', sans-serif; font-size: 0.78rem; }
+  .lang-switch button { background: transparent; color: var(--text-dim); border: 0; padding: 0.5em 0.8em; cursor: pointer; font: inherit; transition: color .15s ease; }
+  .lang-switch button:hover { color: var(--chrome); }
+  .lang-switch button[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan-dim)); color: #172033; font-weight: 600; }
+  .btn-ghost { font-family: 'Manrope', sans-serif; font-size: 0.82rem; padding: 0.62em 1.15em; border-radius: 8px; border: 1px solid var(--line); color: var(--chrome-dim); text-decoration: none; white-space: nowrap; }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--chrome); }
+
+  header.page-head { padding: clamp(2.4rem, 6vw, 3.6rem) 0 1.2rem; }
+  .eyebrow { font-family: 'Manrope', sans-serif; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
+  header.page-head h1 { font-size: clamp(1.9rem, 4.2vw, 2.7rem); margin-top: 0.7rem; }
+  header.page-head p { color: var(--text-dim); margin: 0.8rem 0 0; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .toc a { font-family: 'Manrope', sans-serif; font-size: 0.8rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.4em 1em; color: var(--chrome-dim); }
+  .toc a:hover { border-color: var(--cyan); color: var(--chrome); }
+
+  section.doc { padding: 2.2rem 0 0.5rem; scroll-margin-top: 5rem; }
+  section.doc > h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; margin-top: 1.1rem; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .card p { margin: 0.5rem 0 0; font-size: 0.96rem; }
+  .card p:first-of-type { margin-top: 0; }
+  dl { margin: 0; display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 0.5rem 1.2rem; font-size: 0.96rem; }
+  dt { color: var(--chrome-dim); }
+  dd { margin: 0; color: var(--chrome); overflow-wrap: anywhere; }
+  ul.plain { margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.96rem; }
+  ul.plain li { margin: 0.35rem 0; }
+  .updated { color: var(--text-dim); font-size: 0.84rem; margin-top: 1.8rem; font-family: 'Manrope', sans-serif; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 3.2rem; padding: 2rem 0 2.2rem; }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.76rem; color: var(--text-dim); font-family: 'Manrope', sans-serif; }
+
+  html[lang="fr"] .en { display: none !important; }
+  html[lang="en"] .fr { display: none !important; }
+
+  @media (max-width: 640px) {
+    dl { grid-template-columns: 1fr; gap: 0.1rem; }
+    dd { margin-bottom: 0.7rem; }
+    .brand-name { display: none; }
+  }
+</style>
+<style is:inline data-face="tech" media="not all">
   :root {
     --bg: #08080c;
     --bg-card: #17171f;
@@ -85,16 +160,8 @@
     .brand-name { display: none; }
   }
 </style>
-<link rel="stylesheet" href="assets/letters.css">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="9d1f5cf3-93de-4ce5-8c79-342e6d58c234"></script>
-<link rel="stylesheet" href="assets/cards.css">
-<link rel="stylesheet" href="assets/bg.css">
-<link rel="stylesheet" href="assets/smooth.css">
-<link rel="stylesheet" href="assets/season.css">
-<link rel="stylesheet" href="assets/portal.css">
-</head>
-<body>
-<script src="assets/intro.js"></script>
+</Fragment>
+<script is:inline src="assets/intro.js"></script>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -338,7 +405,7 @@
   </div>
 </footer>
 
-<script>
+<script is:inline>
 (function () {
   var root = document.documentElement;
   var titles = { fr: 'Mentions légales & confidentialité — NextLevel Dev', en: 'Legal notice & privacy — NextLevel Dev' };
@@ -366,11 +433,10 @@
   if (root.lang === 'en' && location.hash === '#confidentialite') location.replace('#privacy-en');
 })();
 </script>
-<script src="assets/lenis.min.js"></script>
-<script src="assets/smooth.js"></script>
-<script src="assets/bg.js"></script>
-<script src="assets/letters.js"></script>
-<script src="assets/portal.js" defer></script>
-<script src="assets/season.js" defer></script>
-</body>
-</html>
+<script is:inline src="assets/lenis.min.js"></script>
+<script is:inline src="assets/smooth.js"></script>
+<script is:inline src="assets/bg.js"></script>
+<script is:inline src="assets/letters.js"></script>
+<script is:inline src="assets/portal.js" defer></script>
+<script is:inline src="assets/season.js" defer></script>
+</Base>

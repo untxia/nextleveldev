@@ -1,0 +1,117 @@
+/* Site double face : réglages communs aux deux faces et interrupteur Simple / Tech. */
+:root { --wire-a: #a78bfa; --wire-b: #29d3ee; --lt-3: #c4b5fd; }
+html[data-face="simple"] { --wire-a: #0E7C93; --wire-b: #F5B700; --lt-3: #0B6577; }
+
+/* Ce qui n'appartient qu'à une face */
+html[data-face="simple"] .bg-code { display: none; }
+html[data-face="tech"] .trades { display: none; }
+
+/* Retournement de page au changement de face */
+@keyframes face-out { to { transform: perspective(1400px) rotateY(-90deg) scale(.92); opacity: .4; } }
+@keyframes face-in { from { transform: perspective(1400px) rotateY(90deg) scale(.92); opacity: .4; } }
+::view-transition-old(root) { animation: face-out .32s cubic-bezier(.5,0,.75,0) both; transform-origin: 50% 50%; }
+::view-transition-new(root) { animation: face-in .38s cubic-bezier(.25,1,.5,1) .3s both; transform-origin: 50% 50%; }
+::view-transition-group(root) { background: #0f1320; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- Bouton « Changer de style » dans la barre ---------- */
+.face-again { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: .4em; padding: .45em .75em; border-radius: 999px; font: 700 .76rem/1 'Manrope', system-ui, sans-serif; flex: none; background: transparent; transition: background .2s, color .2s, border-color .2s; }
+.face-again svg { width: 16px; height: 16px; flex: none; }
+html[data-face="simple"] .face-again { color: #172033; border: 1.5px solid #172033; background: #fff; }
+html[data-face="simple"] .face-again:hover { background: #FFC300; }
+html[data-face="tech"] .face-again { color: #c4b5fd; border: 1px solid rgba(167,139,250,.4); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+html[data-face="tech"] .face-again:hover { background: rgba(139,92,246,.16); color: #fff; }
+.face-again:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 980px) { .face-again span { display: none; } .face-again { padding: .5em .55em; } }
+
+/* ---------- Écran de choix déchiré en deux ---------- */
+@property --split { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+html[data-choose] body { visibility: hidden; }
+html[data-choose] .fc { visibility: visible; }
+html.fc-lock, html.fc-lock body { overflow: hidden !important; }
+
+.fc { --split: 50%; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; background: #08080c; transition: --split .55s cubic-bezier(.3,.9,.3,1); }
+.fc.go { transition: --split .75s cubic-bezier(.7,0,.25,1); }
+.fc-half { position: absolute; inset: 0; display: flex; cursor: pointer; }
+.fc-paper { position: absolute; inset: 0; background: #FBFAF6; filter: drop-shadow(0 0 6px rgba(0,0,0,.45)); }
+.fc-in { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; max-width: 26rem; opacity: 0; transform: translateY(14px); transition: opacity .6s ease .15s, transform .6s cubic-bezier(.2,.8,.2,1) .15s; }
+.fc.in .fc-in { opacity: 1; transform: none; }
+.fc.go .fc-in { opacity: 0; transform: translateY(-10px); transition-delay: 0s; transition-duration: .3s; }
+.fc-k { display: inline-flex; align-items: center; gap: .5em; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.fc-k svg { width: 18px; height: 18px; }
+.fc-h1 { display: block; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -.03em; }
+.fc-in p { margin: 0; font-size: 1.05rem; line-height: 1.55; max-width: 34ch; }
+.fc-go { align-self: flex-start; appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: .6em; margin-top: 8px; padding: 1em 1.5em; border-radius: 12px; font-size: 1.02rem; font-weight: 800; transition: transform .2s, box-shadow .2s; }
+.fc-go i { font-style: normal; transition: transform .2s; }
+.fc-go:hover i, .fc-go:focus-visible i { transform: translateX(4px); }
+
+/* Moitié Simple : papier, bleu marine, jaune chantier */
+.fc-s { background: #F6F4EF; color: #172033; font-family: 'Manrope', system-ui, sans-serif;
+  background-image: radial-gradient(rgba(23,32,51,.07) 1px, transparent 1px); background-size: 22px 22px; }
+.fc-s .fc-h1 { font-family: 'Archivo', 'Manrope', sans-serif; }
+.fc-s .fc-k { color: #0B6577; }
+.fc-s .fc-in p { color: #46516A; }
+.fc-s .fc-go { background: #FFC300; color: #172033; border: 2px solid #172033; box-shadow: 4px 4px 0 #172033; font-family: 'Manrope', system-ui, sans-serif; }
+.fc-s .fc-go:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #172033; }
+
+/* Moitié Tech : nuit, néons, code */
+.fc-t { color: #E4E6ED; font-family: 'Manrope', system-ui, sans-serif;
+  background: radial-gradient(60% 70% at 85% 20%, rgba(139,92,246,.35), transparent 70%), radial-gradient(50% 60% at 70% 90%, rgba(41,211,238,.22), transparent 70%), #08080c; }
+.fc-t .fc-h1 { font-family: 'Syne', 'Manrope', sans-serif; background: linear-gradient(90deg, #c4b5fd, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fc-t .fc-k { color: #67e8f9; font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .06em; }
+.fc-t .fc-in p { color: #B8BBC6; }
+.fc-t .fc-go { background: linear-gradient(135deg, #8b5cf6, #29d3ee); color: #08080c; border: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px -10px rgba(139,92,246,.9); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.fc-t .fc-go:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 16px 40px -10px rgba(41,211,238,.9); }
+.fc-code { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font: 500 .8rem/1 'JetBrains Mono', ui-monospace, monospace; color: rgba(167,139,250,.34); }
+.fc-code span { position: absolute; white-space: nowrap; left: calc(52% + (var(--i) * 37 % 40) * 1%); top: calc(var(--i) * 7% + 2%); animation: fc-blink 4s ease-in-out calc(var(--i) * -.6s) infinite; }
+@keyframes fc-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Disposition côte à côte (écran large) : le texte suit la déchirure */
+.fc-in { position: absolute; }
+.fc-v .fc-in { top: 50%; translate: 0 -50%; width: min(26rem, calc(50vw - 9vw)); }
+.fc-v .fc-s .fc-in { right: calc(100% - var(--split) + 4.5vw); }
+.fc-v .fc-t .fc-in { left: calc(var(--split) + 4.5vw); }
+/* Disposition haut / bas (téléphone) */
+.fc-h .fc-in { left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); }
+.fc-h .fc-s .fc-in { bottom: calc(100% - var(--split) + 30px); }
+.fc-h .fc-t .fc-in { top: calc(var(--split) + 34px); }
+.fc-h .fc-in { gap: 10px; max-width: 30rem; width: 100%; }
+.fc-h .fc-h1 { font-size: clamp(1.7rem, 8vw, 2.3rem); }
+.fc-h .fc-in p { font-size: .95rem; }
+.fc-h .fc-go { padding: .85em 1.2em; font-size: .95rem; }
+.fc-h .fc-code { color: rgba(167,139,250,.18); }
+.fc-h .fc-code span { left: calc((var(--i) * 37 % 60) * 1%); top: calc(55% + var(--i) * 3%); }
+
+.fc-top { position: absolute; z-index: 2; top: max(18px, env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.96); color: #172033; font: 800 .9rem 'Manrope', system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: opacity .3s; }
+.fc-top img { width: 28px; height: 28px; border-radius: 8px; }
+.fc-same { position: absolute; z-index: 2; bottom: max(16px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(8,8,12,.7); color: #E4E6ED; font: 600 .78rem 'Manrope', system-ui, sans-serif; white-space: nowrap; transition: opacity .3s; }
+.fc-h .fc-top { font-size: .8rem; max-width: calc(100% - 32px); white-space: normal; text-align: left; }
+.fc-h .fc-same { display: none; }
+.fc.go .fc-top, .fc.go .fc-same { opacity: 0; }
+
+/* Le côté non choisi glisse hors de l'écran, puis l'écran de choix s'efface sur le site */
+.fc-v.go-simple .fc-t .fc-code { transform: translateX(30%); transition: transform .75s cubic-bezier(.7,0,.25,1); }
+.fc.out { opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc, .fc.go, .fc-in, .fc.out { transition: none !important; }
+  .fc-code span { animation: none; }
+}
+
+/* ---------- Aperçu du vrai site dans chaque moitié ---------- */
+.fc-frame { position: absolute; inset: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease, filter .45s ease; }
+.fc-frame.on { opacity: 1; }
+.fc-s .fc-frame { background: #F6F4EF; }
+.fc-t .fc-frame { background: #08080c; }
+.fc-t .fc-code { display: none; }
+/* Cartes de choix posées sur l'aperçu */
+.fc-in { padding: 26px 28px; border-radius: 18px; }
+.fc-s .fc-in { background: rgba(255,255,255,.94); border: 2px solid #172033; box-shadow: 8px 8px 0 #FFC300; }
+.fc-t .fc-in { background: rgba(10,10,18,.86); border: 1px solid rgba(167,139,250,.45); box-shadow: 0 0 40px rgba(139,92,246,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fc-h .fc-in { padding: 18px 18px; }
+/* La moitié non survolée s'efface un peu ; sa carte se retire pour laisser voir l'aperçu */
+.fc.lean-simple .fc-t .fc-frame, .fc.lean-tech .fc-s .fc-frame { filter: brightness(.55) saturate(.7); }
+.fc.lean-simple .fc-t .fc-in, .fc.lean-tech .fc-s .fc-in { opacity: 0; pointer-events: none; transition-delay: 0s; transition-duration: .25s; }
+.fc.go .fc-frame { filter: none !important; }

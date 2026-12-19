@@ -1,30 +1,631 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Développeur web freelance Pays Basque & Béarn · Sites pour artisans · NextLevel Dev</title>
-<meta name="description" content="Développeur web freelance près de Saint-Palais : création de site pour artisans et commerces du Pays Basque et du Béarn, applications et IA. Offre de lancement.">
-<meta name="author" content="NextLevel Dev">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#08080c">
-<link rel="canonical" href="https://nextleveldev.fr/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NextLevel Dev">
-<meta property="og:title" content="Développeur web freelance Pays Basque & Béarn · Sites pour artisans · NextLevel Dev">
-<meta property="og:description" content="Développeur web freelance près de Saint-Palais : création de site pour artisans et commerces du Pays Basque et du Béarn, applications et IA. Offre de lancement.">
-<meta property="og:url" content="https://nextleveldev.fr/">
-<meta property="og:image" content="https://nextleveldev.fr/assets/logo-lockup.png">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo-mark.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/logo-mark.png">
-<link rel="manifest" href="manifest.json">
-<script type="application/ld+json">
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import LaunchBar from '../components/LaunchBar.astro';
+---
+<Base
+  title="Développeur web freelance Pays Basque & Béarn · Sites pour artisans · NextLevel Dev"
+  description="Développeur web freelance près de Saint-Palais : création de site pour artisans et commerces du Pays Basque et du Béarn, applications et IA. Offre de lancement."
+  path="/"
+  styles={['fx', 'letters', 'cards', 'bg', 'smooth', 'offer', 'season', 'portal', 'infos']}
+>
+<Fragment slot="head">
+<script is:inline type="application/ld+json">
 {"@context":"https://schema.org","@type":["ProfessionalService","LocalBusiness"],"name":"NextLevel Dev","url":"https://nextleveldev.fr/","@id":"https://nextleveldev.fr/#entreprise","logo":"https://nextleveldev.fr/assets/logo-mark.png","email":"chris@nextleveldev.fr","image":"https://nextleveldev.fr/assets/logo-lockup.png","priceRange":"590 € - 4 000 €","description":"Développeur web freelance près de Saint-Palais : création de sites pour artisans et commerces, applications web et intégration d'IA, au Pays Basque et en Béarn, ou 100 % à distance.","founder":{"@type":"Person","name":"Christophe Datcharry"},"address":{"@type":"PostalAddress","addressLocality":"Béhasque-Lapiste","postalCode":"64120","addressRegion":"Pyrénées-Atlantiques","addressCountry":"FR"},"areaServed":[{"@type":"AdministrativeArea","name":"Pays Basque"},{"@type":"AdministrativeArea","name":"Béarn"},{"@type":"AdministrativeArea","name":"Pyrénées-Atlantiques"},{"@type":"City","name":"Saint-Palais"}],"availableLanguage":["fr","en"],"sameAs":["https://github.com/untxia","https://linkedin.com/in/christophe-datcharry"]}</script>
-<script type="application/ld+json">
+<script is:inline type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien coûte un site internet pour un artisan ?","acceptedAnswer":{"@type":"Answer","text":"Un site pour artisan coûte 590 € pour 1 à 3 pages, ou 790 € pour un site de 5 pages au maximum avec fiche Google et référencement local. Ce sont des prix fixes, TVA non applicable."}},{"@type":"Question","name":"Vous intervenez à Saint-Palais ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Je suis installé à Béhasque-Lapiste, près de Saint-Palais, et je travaille pour les artisans et commerces de tout le Pays Basque et du Béarn. Le projet peut aussi se faire entièrement à distance."}},{"@type":"Question","name":"Quel est le délai pour avoir mon site ?","acceptedAnswer":{"@type":"Answer","text":"Comptez 2 à 3 semaines après réception de vos textes et de vos photos pour un site d'artisan. Un site Pro ou une application demande plus de temps : le délai est fixé ensemble au départ."}},{"@type":"Question","name":"Est-ce que le site m’appartient ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Une fois le paiement complet réglé, le site est à vous. La maintenance mensuelle est facultative."}},{"@type":"Question","name":"Faut-il tout payer d’avance ?","acceptedAnswer":{"@type":"Answer","text":"Non. Un acompte de 30 % est demandé à la commande. Le solde est réglé selon les modalités du devis."}},{"@type":"Question","name":"Comment vous joindre ?","acceptedAnswer":{"@type":"Answer","text":"Par e-mail à chris@nextleveldev.fr ou avec le formulaire du site. Je réponds moi-même, en général sous 24 h."}}]}</script>
-<style>
+<style is:inline data-face="simple">
+  :root {
+    --bg: #F6F4EF;
+    --bg-raised: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --line: rgba(23,32,51,0.09);
+    --line-soft: rgba(23,32,51,0.05);
+    --chrome: #172033;
+    --chrome-dim: #5B6476;
+    --text: #2E3748;
+    --text-dim: #6B7385;
+    --violet: #0E7C93;
+    --violet-2: #0E7C93;
+    --cyan: #0B6E83;
+    --cyan-dim: #095C6E;
+    --focus: #0E7C93;
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: var(--violet); color: #172033; }
+
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  h1, h2, h3 {
+    font-family: 'Archivo', 'Manrope', sans-serif;
+    color: var(--chrome);
+    font-weight: 800;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .mono {
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.4em;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246,244,239,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem clamp(1.25rem, 4vw, 2.5rem);
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+  }
+  .brand-name {
+    font-family: 'Archivo', 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--chrome);
+    letter-spacing: 0.01em;
+  }
+  .brand-name span { color: var(--cyan); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2rem);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--chrome); }
+
+  .btn {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    padding: 0.62em 1.15em;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--violet), var(--cyan-dim));
+    color: #172033;
+    font-weight: 600;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost {
+    border-color: var(--line);
+    color: var(--chrome-dim);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--chrome); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(14,124,147,0.16), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--chrome) 10%, var(--violet-2) 55%, var(--cyan) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lede {
+    margin-top: 1.15rem;
+    font-size: 1.08rem;
+    color: var(--text);
+    max-width: 46ch;
+  }
+  .hero-cta {
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .btn-lg { font-size: 0.9rem; padding: 0.85em 1.5em; }
+
+  .hero-meta {
+    margin-top: 2.4rem;
+    display: flex;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .hero-meta b { color: var(--chrome-dim); font-weight: 600; }
+
+  .hero-art {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-art-frame {
+    position: relative;
+    width: min(400px, 100%);
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(155deg, rgba(14,124,147,0.55), rgba(14,124,147,0.25) 45%, rgba(23,32,51,0.06));
+  }
+  .hero-art-inner {
+    background: #FFFFFF;
+    border-radius: 17px;
+    overflow: hidden;
+  }
+  .hero-art img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  /* ---------- stack strip ---------- */
+  .strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+  .strip-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .strip-item {
+    padding: 1.1rem 0.75rem;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    border-right: 1px solid var(--line-soft);
+  }
+  .strip-item:last-child { border-right: none; }
+  .strip-item b { display: block; color: var(--chrome-dim); font-size: 0.86rem; margin-bottom: 0.15rem; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .section-head {
+    max-width: 56ch;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .section-head h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    margin-top: 0.6rem;
+  }
+  .section-head p { color: var(--text-dim); margin-top: 0.8rem; }
+
+  /* value grid */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .value-card {
+    background: var(--bg-card);
+    padding: 1.75rem 1.6rem;
+  }
+  .value-card .mark {
+    font-family: 'Manrope', sans-serif;
+    color: var(--cyan);
+    font-size: 0.8rem;
+  }
+  .value-card h3 {
+    font-size: 1.08rem;
+    margin-top: 0.6rem;
+  }
+  .value-card p {
+    margin: 0.55rem 0 0;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+  }
+
+  /* services teaser */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+  .svc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.8rem 1.6rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .svc-card:hover { border-color: rgba(14,124,147,0.45); transform: translateY(-2px); }
+  .svc-tag {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    color: var(--violet-2);
+  }
+  .svc-card h3 { font-size: 1.18rem; }
+  .svc-price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.3rem;
+    color: var(--chrome);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.2rem;
+  }
+  .svc-price span { display: block; font-size: 0.72rem; color: var(--text-dim); font-family: 'Manrope', sans-serif; }
+  .svc-card p { color: var(--text-dim); font-size: 0.9rem; margin: 0; }
+  .svc-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.87rem;
+    color: var(--text);
+  }
+  .svc-card li { display: flex; gap: 0.55rem; }
+  .svc-card li::before { content: "→"; color: var(--cyan); flex-shrink: 0; }
+  .svc-card .btn { margin-top: auto; align-self: flex-start; }
+
+  /* rate grid */
+  .rate-grid {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .rate-item { background: var(--bg-raised); padding: 1.3rem 1.5rem; }
+  .rate-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .rate-price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.15rem;
+    color: var(--chrome);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.35rem;
+  }
+  .rate-price span { font-size: 0.72rem; color: var(--text-dim); font-family: 'Manrope', sans-serif; }
+  .rate-item p { color: var(--text-dim); font-size: 0.86rem; margin: 0.4rem 0 0; }
+  @media (max-width: 1000px) { .rate-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .rate-grid { grid-template-columns: 1fr; } }
+
+  /* process */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+  }
+  .process-step { position: relative; padding-top: 0.2rem; }
+  .process-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.9rem;
+  }
+  .process-step h3 { font-size: 1rem; }
+  .process-step p { color: var(--text-dim); font-size: 0.88rem; margin: 0.4rem 0 0; }
+
+  /* portfolio */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+  .work-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.6rem;
+  }
+  .work-card .mono { font-size: 0.72rem; color: var(--text-dim); }
+  .work-card h3 { font-size: 1.05rem; margin-top: 0.5rem; }
+  .work-card p { color: var(--text-dim); font-size: 0.88rem; margin: 0.5rem 0 0; }
+  .work-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.9rem; }
+  .work-badges span {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.68rem;
+    color: var(--chrome-dim);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.2em 0.55em;
+  }
+
+  .work-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .work-link:hover { border-bottom-color: var(--cyan); }
+
+  /* cta banner */
+  .cta-banner {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(2.2rem, 5vw, 3.2rem);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(14,124,147,0.14), transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(14,124,147,0.12), transparent 55%),
+      var(--bg-raised);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .cta-banner h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); max-width: 32ch; }
+  .cta-banner p { color: var(--text-dim); margin: 0.6rem 0 0; }
+
+  .mail-line { font-size: 0.9rem; }
+  .mail-addr { font-family: 'Manrope', sans-serif; color: var(--chrome); user-select: all; }
+  .copy-btn {
+    font-family: 'Manrope', sans-serif; font-size: 0.72rem; cursor: pointer;
+    color: var(--chrome-dim); background: transparent; border: 1px solid var(--line);
+    border-radius: 6px; padding: 0.25em 0.7em; margin-left: 0.4rem;
+  }
+  .copy-btn:hover { color: var(--chrome); border-color: var(--cyan); }
+
+
+  .nld-form { display: grid; gap: 0.8rem; }
+  .nld-form label { display: grid; gap: 0.3rem; font-size: 0.82rem; color: var(--chrome-dim); }
+  .nld-form input, .nld-form textarea {
+    font: inherit; font-size: 0.92rem; color: var(--chrome); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 9px; padding: 0.65rem 0.8rem; width: 100%;
+  }
+  .nld-form input:focus, .nld-form textarea:focus { outline: none; border-color: var(--cyan); }
+  .nld-form textarea { min-height: 7rem; resize: vertical; }
+  .nld-form .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .nld-form button[type=submit] { cursor: pointer; border: 0; font: inherit; }
+  .nld-form button[disabled] { opacity: .5; cursor: wait; }
+  .nld-status { font-size: 0.85rem; min-height: 1.2em; margin: 0; }
+  .nld-status.ok { color: var(--cyan); }
+  .nld-status.err { color: #B42318; }
+
+  .form-card { margin-top: 1.1rem; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.4rem, 4vw, 2.2rem); background: var(--bg-raised); }
+  .form-card h3 { font-size: 1.15rem; margin: 0 0 1rem; }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2.6rem 0 2.2rem;
+  }
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 0.6rem; }
+  .foot-brand img { width: 26px; height: 26px; border-radius: 6px; }
+  .foot-brand span { font-family: 'Archivo', 'Manrope', sans-serif; font-weight: 800; color: var(--chrome-dim); font-size: 0.92rem; }
+  .foot-links {
+    display: flex;
+    gap: 1.4rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.8rem;
+  }
+  .foot-links a { text-decoration: none; color: var(--text-dim); }
+  .foot-links a:hover { color: var(--cyan); }
+  .foot-bottom {
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    font-family: 'Manrope', sans-serif;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; }
+    .hero-art-frame { width: min(280px, 70vw); }
+    .value-grid, .svc-grid, .work-grid { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr 1fr; }
+    .strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .strip-item:nth-child(2) { border-right: none; }
+    .nav-links { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  /* ---------- motion ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-26px, 22px) scale(1.08); }
+  }
+
+  .nav { transition: box-shadow 0.3s ease, border-color 0.3s ease; }
+  .nav.scrolled { box-shadow: 0 12px 30px -14px rgba(23,32,51,0.165); border-color: rgba(23,32,51,0.13); }
+
+  body.motion-on .hero .eyebrow,
+  body.motion-on .hero h1,
+  body.motion-on .hero-lede,
+  body.motion-on .hero-cta,
+  body.motion-on .hero-meta,
+  body.motion-on .hero-art {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  body.motion-on .hero .eyebrow { animation-delay: 0.05s; }
+  body.motion-on .hero h1 { animation-delay: 0.16s; }
+  body.motion-on .hero-lede { animation-delay: 0.3s; }
+  body.motion-on .hero-cta { animation-delay: 0.44s; }
+  body.motion-on .hero-meta { animation-delay: 0.56s; }
+  body.motion-on .hero-art { animation-delay: 0.32s; animation-duration: 1s; }
+
+  body.motion-on .hero::before { animation: drift 16s ease-in-out infinite; }
+
+  .reveal.will-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal.will-animate.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .value-grid .value-card:nth-child(1) { --reveal-delay: 0s; }
+  .value-grid .value-card:nth-child(2) { --reveal-delay: 0.1s; }
+  .value-grid .value-card:nth-child(3) { --reveal-delay: 0.2s; }
+  .svc-grid .svc-card:nth-child(1) { --reveal-delay: 0s; }
+  .svc-grid .svc-card:nth-child(2) { --reveal-delay: 0.1s; }
+  .svc-grid .svc-card:nth-child(3) { --reveal-delay: 0.2s; }
+  .process .process-step:nth-child(1) { --reveal-delay: 0s; }
+  .process .process-step:nth-child(2) { --reveal-delay: 0.08s; }
+  .process .process-step:nth-child(3) { --reveal-delay: 0.16s; }
+  .process .process-step:nth-child(4) { --reveal-delay: 0.24s; }
+  .work-grid .work-card:nth-child(1) { --reveal-delay: 0s; }
+  .work-grid .work-card:nth-child(2) { --reveal-delay: 0.1s; }
+  .work-grid .work-card:nth-child(3) { --reveal-delay: 0.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.motion-on .hero .eyebrow,
+    body.motion-on .hero h1,
+    body.motion-on .hero-lede,
+    body.motion-on .hero-cta,
+    body.motion-on .hero-meta,
+    body.motion-on .hero-art,
+    .reveal.will-animate {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body.motion-on .hero::before { animation: none !important; }
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 0.7rem; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-family: 'Manrope', sans-serif; font-size: 0.78rem; }
+  .lang-switch button { background: transparent; color: var(--text-dim); border: 0; padding: 0.5em 0.8em; cursor: pointer; font: inherit; transition: color .15s ease; }
+  .lang-switch button:hover { color: var(--chrome); }
+  .lang-switch button[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan-dim)); color: #172033; font-weight: 600; }
+  @media (max-width: 480px) { .brand-name { display: none; } }
+</style>
+<style is:inline data-face="tech" media="not all">
   :root {
     --bg: #08080c;
     --bg-raised: #121218;
@@ -635,29 +1236,13 @@
   .lang-switch button[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan-dim)); color: #08080c; font-weight: 600; }
   @media (max-width: 480px) { .brand-name { display: none; } }
 </style>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/fx.css">
-<link rel="stylesheet" href="assets/letters.css">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="9d1f5cf3-93de-4ce5-8c79-342e6d58c234"></script>
-<link rel="stylesheet" href="assets/cards.css">
-<link rel="stylesheet" href="assets/bg.css">
-<link rel="stylesheet" href="assets/smooth.css">
-<link rel="stylesheet" href="assets/offer.css">
-<link rel="stylesheet" href="assets/season.css">
-<link rel="stylesheet" href="assets/portal.css">
-<link rel="stylesheet" href="assets/infos.css">
-</head>
-<body>
-<script src="assets/intro.js"></script>
-<div class="launch-bar" data-launch-only><div class="wrap lb2"><span class="lb-rk" aria-hidden="true">🚀</span><div class="lb-mq"><div class="lb-tr"><span class="lb-i">Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.<span data-places-extra data-i18n-skip></span></span><span class="lb-sep" aria-hidden="true">✦</span><span class="lb-dup" aria-hidden="true"><span class="lb-i">Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.<span data-places-extra data-i18n-skip></span></span><span class="lb-sep" aria-hidden="true">✦</span><span class="lb-i">Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.<span data-places-extra data-i18n-skip></span></span><span class="lb-sep" aria-hidden="true">✦</span><span class="lb-i">Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.<span data-places-extra data-i18n-skip></span></span><span class="lb-sep" aria-hidden="true">✦</span></span></div></div><a class="lb-go" href="boutique.html#lancement">Voir l'offre <span aria-hidden="true">→</span></a></div></div>
+</Fragment>
+<script is:inline src="assets/intro.js"></script>
+<LaunchBar href="boutique.html#lancement" />
 <nav class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">
-      <img src="data:image/webp;base64,UklGRtIWAABXRUJQVlA4IMYWAAAQVACdASqgAKAAPj0aikOiIaEVKQbwIAPEoAyQhkUa/gecDZv8l+JvZB4kRcfYb49/c/ch8zfRz5gH6qfrV12PMl+4Hqrf6/9ePeP/Y/27/QD5AP6d/wPWd/33smf33/L+wv+sfpt+x/+037ae0N/8+sA//+sisd9Ivwb3J5b8Rfvf/keuX+2/4vjHwEfav+L4Nm2XoO95vNInT5AXlz4bZmD/w/1v5O+4n9F/zf/o/zHwCfzD+pf7D+5/4n3pfWt+z/sWfrJ/7xWwGM+0+uGXjrWFgFL0tU/bCNA6pMNo3IAc6ataMqYTnBZtpziLMIi5TYd+hi16SBA2hIURNGDKjGJ1ZtBQFuggu0Y+EN9EQbUE+FyYPy6CRv0sXS3YRgwJ21mrLk/+FiDQ4FM5/sh86/ahR+vcO2F1bBrbgPjfd2Dtfd6ZcL3jDuBfwhgOxCHInEpVvozULoGxac9ieT72DK9Jp95VMsTO4GF4f33GNckuhAJflWbBL5Ko+M2T6WewfrT3gTCAo8sz/66KmNlAYk3cSLUFmCArt5oR9h6c315GnuhqgOwk6svJt8qfmnfF87gEzg/sZNmiv629esXzCBSo0I0/yjpOQi0yS7th+eagk8Qn8RPP1Dvv2sq3rjaWQtjvj3t3z2fDsqjzaw6DpYJBfV3S9fkUQchj6QC2SlocXCBwtbyXDTVsZsYF3E+5g0HmlM6OheyGA9cl6eahTXd8biSY2SFRP8kPXjtiakv2jiGQbk6ad5fRISJNZWGSTWJxdFIkzrvIHeZl9xiWOVSC9Fk4h1ZrfElC9eCsPyG5vwGthsEc5j7UiP5ruW3/uevst25dg+ApOiYl9JdbR9fCsjYlUDi28TaCnlImEGyX+QjlWEpZD7h1Ux1q+E8Xufqtj0D8HwAA/v+dHMcyvjr/ymXkV0zQff8vgm/embe4hzcrNWPH/HfR4g2T47ZKx4Rzt8fPl5WV/yM5+f2LerfpA8nMdiYXywgZ3cRDtGcketZ3ux08vIbl8/eWYu+9PLR/D1YwpMbaVXP5qZULx4XhKybo69hbAnX/AL6Pwt68B721zuwm07vEZV2HssCat93WAwZLIDrYUT7d6Pqk+iHAM3nIsUTaAhwW+1QljAptGc3iVHur675FGomVf/DyRlK/Uc1kGgSNpb/V2Gq4PMZu8KRZAa1yCHqQWzvzIui55ZufIO94p8dPolsOGXLvOUzzJX3r5qmGr3O9ccIRli4tcjiHfnVT5MGh30jDadYQGOBAbGRWf0bXWoB6j6b6ub6OgpX/GnlU2g6+pWTN518AeZxO3eMlY50lqOEGAUhWBdhKWnHuW2CNLbJ6Ozdi+5YJ+jPodPQz8fI0+sppmhRNLR3QTUTMJus+9HA2S4m6IIYnQWQdX8kc3UAUVTFNfre7xbVM6quy2T5DOuM/JkeLKYVtMO5mFVwGZewFTHP9tZAZAlOt1t/eQPoetrvO9eN0rMJFN7wCAbJzGNkAcPLawHbZHPejUzhcJ+WF7ngHu/PPmEMqzx0eILWna5g+his/KAICgAnF7yP1KsIgB/kGRGi7vk3iWMYr519WnK+0W/Az/i9OaLVSORw5++GufxL/+jvDphvRsn7H4kh7tx5vOS3KcprNuBffI5dCWworJw2m9asdvP/N/vnVYSLAkGTYxLAXn4PyopBcN0rnmwhAuBQ/BDONXUtQlDtl1KFwSp7qu/MsvMLRTsGCz8gWFeT4MnVKkhVCZRje6zpCIX8bW5cg/zl/BgOkOywj+V8GzOqnm4mMK/Fm02iLgsPL9QofZhn9sjWqWpOH50sAmJhw2eRH3H7HEPqjCS+npZ/IHZ1My0AYjptgoPUtSk8et+8K+/jcxiq+l0ZogDmtlyxICWxAVTfWy1LRLbeOuEoDQ5LmCCpqgnZIloqHVTbt0uP3oiYSlgH2OL82apLVv9fZEzOwMo7E/vIEj9L7Y6e6t5tYfcDg9bpNID1/j7a5gbKp29wrSZT32iESM0GnnaJ9PfuqRAM0uYt8zPgh6AcbvBcsbXyzS9N5JOhyviIgTXYEIIFlv0HhG3rDIohRDaesEoctw4YncclCUJ0XYV0lWohVDimmaBasLaaUznHlpzlBUJMeaXG/a7/HdN0/dLDmnrAIVqF7KCOihjcvyyNFFknfw0CnJa4Nu3SKpZ+mcDdnOhtLl+0xWuw0AqX79me70C9k5I0l4P1Hv0twhSaQAl/Sd+a95e63aL0ElwmkfvulTVZEWbRP3MlER8AyYZ+KiYhtWPMIurLY22SgJhWYF10E+nxdYYQnPU1Pun38AHXSdLu3CRXh22/am27XLys5KPGZALUvEQPD0ctbz6I/XzLq4sF+FbquGn/FYoDYtyFCCFf1oFQzRtjBzdMPzA3jdTk8Pign1Wl8JGy3vVEA4+0J1M21nxRMSsXf897sonX/52OX0SNzlqOW9kkKElfAAWj4vmTJm1ZwphiUSETD9AqMWDsRtjdfrda5JuWL3SMzj1EPeDEZ3sWnPgzEd9r4tn9jftXoEMlGFpp3XlpSd0ndhOmZRphvHuCjVM4Vuy/eRfOttYQpapwKkIjhu40cJhSvGYZPCxoFRuhtxTJwTgRN72JOCi0x18uP1mQhEqTAeNs4pXg1/C8eFi4HeeFf4YAAOR+qJmd8vBqkeWb+1H6G8iunSIHFOfz/9KPjLe7zcvUmOSxviayPTXWLd+TAnMota/LnbwAbU/F4MHWMLEefMZ0eUBF3R8ERFRafVrCt97RWI4S7yDrDUSqKoZV5840d+CBfgsljEA3TrqSdgtcaArHPwI3WeP446EDObubi4whhJDMOR0SN8JRWM2CkPK84qIHcqacj294lJxXfY7qo2WgosXswP9fgnLi2Q4WIyQJv1qeADf5ltCyp0yw5VznpBAW9o6HpgRndiZFDANN+w/y1koy6VYh9jiQpQu05bUcOUeXjE2mhx69nEWVLlgpcn2WiT1vS4uYAacQzHyg38lieRDwqQ38uh3lVYfWOuWlEaviO/KX6g+aMcFK4G7t5Fp/gT7nvWmoLERpRGpq/UcqGDG5f3HiApRLorJiRJ3eJ9m5zunL32eL1w2Ed9t3hJhvosnn89DUPm/AoE8hwcv3p3ZPy7M5EjwB2l1A5gnnJ0v91tE55LbnMEhHbzXpzJP/7unod5K2fP/323hLF9lOZT3vn+8QSjUvFCheKe6jekTo/EniG6GXQlphd+v4wbZw9KCDK4OxZJatE4IN1PDgfnaWbzcgXUvyfC+oFjcnPb76rA/dhfUqMSX6YpkodkpX4yvHuLHxyoLqzPVyuMBn4sdzlMvr1/sn6rLtd+/kZF8jYZd1+C46OCjWYrjOVVZMLONPG+bXWpfZ7S4ARfaXXUObcuNU4RUCWTgSPeGAlf8IdP4MBUaiNcFmaMWKC2kZk1uMW+cOBdyPy2XBOj//v6cynLfHwAvzUFKtDDAa6XyDcPGLVG18FXoX6CpRqSR1xnAv8W7t720Fy9fxmbHQAFDxZYZLROpBNnmpICeHExrphfLdfEyGdPP9dBJjV5nm+oBFKovPlAOGs5pK8JOQ3tBimjXUN0OAQwqw0RS/7MKTYHg2WKkwTgJ7CozcQwok2Kp2rMQW6zbDqWZtUsVrmLEmYX6fFgyNhKNx1sR7v+pftZJ3+CiusKBW2fM/sS5Y504PFHSsOY9uh+gtxkbxyr62EW1G6PKq3Dxb4ajDNUIYGTG60Zy7aaXWH9M6vOQQDvAzD4OxPSNjkNV/L9x3BT6ujMmc5kwCF0ZyS0IitwuXm5ZneYXOAoMt3jOhpBU3eyOGzVewRncZr5sCO1cQnH6/RM5zAAvK9WF/KahwqAnmcGNfBB3mU6q0p4+3q+GezWYahNa8NWVdF1/i1nZbOGQgss9zdpZJ7Z9LwHtlGU7I9jH2VPpDuusaxPutFVSqWj1cKRU5F2aEnytuNRJRHZ2GE9NrJR9QvlNaatg+uQqOoDzyI72UQDU9PMf7OXuyiV2JqnZiB9VzgvYj2rDe/UPqD8N52HhhslKmCCJhBKvlc1fRTRjol23Ll7H2WaWSL04+xkZ0pC4vUV/+cqg9P8jO6U/3LcN8rR+LHEtUNdese0lvB7nPyPkIx4gX7z82nDTzaVZ30xIhJ7vTCBBm3Bhn+NpIX4oJoDc3DI9Bb51pqBdl18wfTW/f6cHdZ9nR4+6kPgVeCf7NYOP0z7sOR3ex93QlGHtae0gxhvfU1BMn3f6s5SE41KB24PlW0LP1u3f0OOGdMvem7hN8FFqQRVwsZnput1tsVAiRYZg95z6LE6VENy5G++uMrpsTej55jWg8v5WfslIdHI0dW0ypWqD2Gm8dwI1/fIp+XhWOvLlCKmBACByd/KjvE6Zz/DoruzvG+RROcJiorWMeaqwZNoAX7pLicl8tWsabh4XZAlOfkqMFCs5DJSm88sTLRdHuW3zg+O2Xe1YIb5f2b6Im6jO75s2ZwZlb3hxk1htX1pkeCwXL7uhPTGZ7FmTEaVidSAstGprS9W7Wa3Y/YMEMUXBiWJZf+2WLUsyskEtSrRKdp+jaB3PpyHTUne2hMcqe9+PovRfb/62BGHVX5rvuOCMGABg9PwJAWNR5JYFXqKGi0BXz/PyAIn1BswRFnCn3n7O1Cwf4Wx7pWtSqtNJLbc2LdXlgTckO8Dfnq0ndGa+l5M54Ygnu9kbUEU1+fwh7zPrOVuWA/95ujW3Ms2cqtK7DfLf4RRuAX6UIN6HvoCIUNZ9xKQjA3/s//Ic8uRgN3I+NtJ1QXl8SVMqJqwujjwNucK6VJtQd2aCyR99N36FkY5WRM5NPAgDYo4BLWq0yLE/TjBMv3QFLF6NsE3MeqqipCxgH15SaPhKc9k0bmg7w2oU6y/ub8C9KEoHIXScPGk4i/D0wncxg7fM5lqtAvSFEZIA0fC3gOY/t2/SNdfSM3r3qQCQXmK7icZ7OrPuymVL2gh7I6dvv5dg1gxN1qVeD9bWJ57TvqvfHRznXIHM2aXJ5PST+/s03yYNFQbnmb6Y2WymJh1A4gv8qfwh+UV/A4bzokPodOMlxTdPs7HDiUpFgqhw8wMks3MW7dTnE9ult7WcOT7SrmuH14JmWy9peZW4mmkH8RdVVXrC9zPURFMcGT4oEvTZJOzwITXEkhrtrp0i+NNRbWGceDhZG2XBo+yZRTH3Zku/aVo3BDwW7Nyum7eParT0Y7hHR0rqYd/OWbydupAsaZ8BHrBIwzbMXLuCtxr6mvtu9aA1T1sKlMkNhPZSWHltsAOCNXXj6thOcsjmi2mOb3SLijh3qK8J1Z5xdr/K1yZf5GAC9WYO6HGV1trr2SBFxYYeUidggy5LcMgpWoCanLQ1Km7X31qQBhpqQablbVOFC1T8TDaeRqOMK3xo3Nx7lMsQV1YJMzNUsafuptetTT6QDQCifk8GbCwgvSeyh05y8L9cfE5Zifd1zyW2HA2jPKTtHYTqPwqDgmggCzCaEyaCkTLS5E+dqusO2GZ5GC8wuDyAmTQViV3Xm8WOgA0+VZ9ABLx7OaCkNx4A7pliajuNsgODl2HQUAj58tBcWvFAQCczg3cRbVYCW4RCjURpdcyIy8NhsnlbqJqGVNopTsPKdhKAgu+CMlwjgMLSISjkWBG13OSiMsFoar8JCS0dfGF5hcYzkM54ghClWUic/D0wLlk0yG3K8kGzJ3jxgkGQM6k2cekrGUhYarZFDpMc2wZPJNFysrSmD0X3+d+bv6KoPjJXm4dj3Is0yrU0VpjcYGci0DBuBBKMIumLZvFnUqeJlo8brW22DYsH9+8Mkf7wKfvBv1RF8cIStKMBn8HmcI7oJQ5ZbYqg3b91zV1kM759LaCPtLjHepToaIzwx8if1HSpZO/HTn2cVDEbGbwUoBNNAknEaNGhzqZdxwP7r382/kfh1AXqfupDqOl0fA1i+/9IN+WbSJapPGChEX/+S/NVy2ubzV79J7GXBhnUlgmEDRQ0x9bUhnCzazaB+/PkVfmBESarmGBLOkd8WzA0KiR+kF+bTIf5b0rafLlD0aoAoxkWdgxJbVKOr/5q7isKtv/yqEF3KfFoGoBHSUlHP4nOCpKcUcTBCt7BQGO+CcIPv10FppRBArm6+VHQu88jrNOSYwJ1ZWqqEUZRDiqv1U7TtdxUPznW92dw31lgGMX7YKe6tWDoFnEdE05X73kXLqNI9BV0ptay//OUehaWuq6wHZhEL9GZ6N/i0FNtD4+0rQ0NZxjFw6wmErlVD5dqJIvj1+WozDu533lHsPR2WpnFRaZwcktxaCyU3ig3FHSeLO7nHw2jYKuwvB0jXoYrnMNcaxZgHC692rPoHrMMH8318fiKaNYo3fHxzSq3RUEzlI5OFKfLDgvKR2K9Rj28zdeJYY67ZzZ7B99vOnk6QDITfGZ68zHh2Ak3r9eRyKvYKL/dE4UMzba3IYA5yp6/tvRkhhOhIxg/Mlazh4Oj1HZRwASSEMD6uaPlPNEs0wRTvDnXCWrGySwjjb6wyEzBcwibu2O47FjhU0gCrXgBGezM66iB66dZ4PgRBtDZu+35y4DzwQw9kTiQecnHz7OPEowD0b9nTcUXieihzGlt6lz1WxKVhVqh3gIF/zr1jmiAXWo9Ax8RQT2apEakcD0xLvAF2yGlH9pM0YhnpQtT6aCvqzDL5SBY/4y50A50//6PwKENZDjSbx7PkpA+GpYBeeBT4JIZTY5xokNWn0wDADabGgxmyiQuy0Dtu2K5qb9/iO6Bp6TfVwTIQpvz6FEsYT0vyVnA6Bnt4/UAM+N326LK+Tp+Ry5YXFTEJCQCU/mq2dT5LIYKHiFDNugkS8NcluE833bVDv56qhB3k1L67vMkqsbBsAb+4mVnPuvBcPW9+I0zvMpFoJH8KXLH+UuHtKCgq3bWyJyNaa8MC8nZvQlVheucR3FqlUl6bHHdyzbDKsRWzlqaf8UBmdayjafz//BzdSmcmprwrVWpiT5cCs7MjjXTU52kSPghNeOcGbFQW6CaevbavDhDe/vzDqdQz0wG3uq3osfx//FoakrwSSn8WpGoLl0D5H2Gn44q7GJF9gxO05+qTAblbaTlyaTobqzwh77Iov1mgWuopCvJc5uaBLuWvTONUkdgg+aCsmOsFnYIEsV2PKg6bhROX6fc96bYIOznH+BSn+VMlXQjFT/Rm4aSiEWDdQqG9Mo6f3+Etr8I5nOVeHWdxVRvpCS/8q271DaElSAzfcSx9ndXqH3FHCMVfLquJUzLy1Uuw0mHz5bZyoMo4HRTRmlhYknp4q8q3DH+xmowalVi5c8S101VxW+KPxTeQtEInup+gIWVnJh5nSMUcRqwOeU4cQe5Sb4Qu79SsiHPVYytwY8xaRyExuZoxD9QU2R/gwZjWgpwIG3vzomiBrRwJ5DdVy6uq+/yTEDf3pb02pTF8904D2RL0hMjCKWejfJyac5wCSyse4V41zbt+vBDnqwos6uBJ8Z1ebBK3GzCZ+1RmAIGGAwHX0okE/+VraH1Hbc04bgw5QuPoYdxGdnVZB/Ulmm6d+DKsNPHA7zbMmUnjmdhvBjX9ljb0bvFP9Su+k2jsZBP65eFCpX756rwiCqnqPCzfZjOseK5f7gx815yMwgjFl2Z9fXC3ld0ooItlw45b/JPPbDh/mdrEdEgQoGfUvckI9jvz+/ETubdXj76woOFg1trTONMzkpGg6s2SnEjX556GntmVjpLnQupeKpk0I8DG/S2h85yydw/ZrxwNGP71tQTdJ/PALIWSEig2MYoXjrkAA" alt="NextLevel Dev" />
+      <img src="assets/logo-nav.webp" alt="NextLevel Dev" />
       <span class="brand-name">NextLevel<span>Dev</span></span>
     </a>
     <div class="nav-links">
@@ -736,6 +1321,28 @@
     </div>
   </section>
 
+
+  <section class="trades" data-view="services">
+    <div class="wrap trades-grid">
+      <div class="trades-tx">
+        <div class="eyebrow">Pour les métiers d'ici</div>
+        <h2>Un site pensé pour votre métier</h2>
+        <p>Plombier, maçon ou boulangère : vos clients vous cherchent sur leur téléphone. Votre site doit leur montrer votre travail et leur donner envie de vous appeler.</p>
+        <ul class="trade-chips">
+          <li>Plombier</li><li>Électricien</li><li>Maçon</li><li>Paysagiste</li><li>Menuisier</li><li>Couvreur</li><li>Boulangerie</li><li>Gîte &amp; chambres d'hôtes</li><li>Commerce</li>
+        </ul>
+      </div>
+      <div class="demo" aria-label="Exemple de démonstration d'un site d'artisan">
+        <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i18n-skip>votre-entreprise.fr</span></div>
+        <div class="demo-page" aria-hidden="true">
+          <div class="demo-top"><b>Votre entreprise</b><span>Appeler</span></div>
+          <div class="demo-hero"><b>Dépannage rapide, devis clair</b><small>Saint-Palais et alentours</small></div>
+          <div class="demo-tiles"><i></i><i></i><i></i></div>
+        </div>
+        <p class="demo-note"><b>IA</b> Exemple de démonstration</p>
+      </div>
+    </div>
+  </section>
 
   <section class="sw-sec" data-view="services">
     <div class="wrap">
@@ -979,36 +1586,15 @@
 </main>
 <a class="fab" href="#contact">Demander un devis</a>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="data:image/webp;base64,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" alt="" />
-        <span>NextLevel Dev</span>
-      </div>
-      <div class="foot-links">
-        <a href="contact.html">Email</a>
-        <a href="https://linkedin.com/in/christophe-datcharry" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/untxia" target="_blank" rel="noopener">GitHub</a>
-        <a href="#faq">Questions fréquentes</a>
-        <a href="creation-site-internet-artisan-saint-palais.html">Site pour artisan à Saint-Palais</a>
-        <a href="mentions-legales.html">Mentions légales</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 NextLevel Dev — Christophe Datcharry · Pays Basque &amp; Béarn · 100&nbsp;% à distance possible</span>
-      <span>{ code. build. automate. innovate. }</span>
-    </div>
-  </div>
-</footer>
+<Footer extra={[{ href: 'creation-site-internet-artisan-saint-palais.html', label: 'Site pour artisan à Saint-Palais' }, { href: '#faq', label: 'Questions fréquentes' }]} tagline="{ code. build. automate. innovate. }" />
 
-<script src="assets/lenis.min.js"></script>
-<script src="assets/smooth.js"></script>
-<script src="assets/bg.js"></script>
-<script src="assets/letters.js"></script>
-<script>
+<script is:inline src="assets/lenis.min.js"></script>
+<script is:inline src="assets/smooth.js"></script>
+<script is:inline src="assets/bg.js"></script>
+<script is:inline src="assets/letters.js"></script>
+<script is:inline>
 (function () {
-  var DICT = {"Artisans & commerces": "Tradespeople & shops", "Pays Basque, Béarn, ailleurs": "Basque Country, Béarn, elsewhere", "Offre de lancement": "Launch offer", "5 sites à tarif réduit": "5 websites at a reduced price", "Pour les artisans et commerces": "For tradespeople and shops", "Pays Basque, Béarn ou ailleurs": "Basque Country, Béarn or elsewhere", "Places limitées": "Limited spots", "Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.": "Launch offer: 5 websites at a reduced price for tradespeople and shops in the Basque Country, Béarn or elsewhere. Limited spots.", "Voir l'offre": "See the offer", "Christophe Datcharry": "Christophe Datcharry", "· fondateur de NextLevel Dev": "· founder of NextLevel Dev", "Ancien chef d'entreprise en espaces verts, reconverti dans le web et l'IA : je sais ce qu'un artisan attend d'un site, qu'on le trouve sur Google et qu'il fasse sonner le téléphone.": "A former landscaping business owner, now retrained in web and AI: I know what a tradesperson expects from a website — to be found on Google and to make the phone ring.", "Béhasque-Lapiste, près de Saint-Palais": "Béhasque-Lapiste, near Saint-Palais", "100 % à distance": "100% remote", "possible": "possible", "Qui je suis": "About me", "J'ai été artisan. Aujourd'hui, je crée les sites des artisans.": "I used to be a tradesman. Today, I build websites for tradespeople.", "De 2007 à 2011, j'ai dirigé ma propre entreprise d'espaces verts. J'ai ensuite passé des années sur le terrain : préparation de commandes, préparation automobile, tournées de facteur, conduite de ligne en usine.": "From 2007 to 2011, I ran my own landscaping business. I then spent years on the ground: order picking, car preparation, postal rounds, running a factory production line.", "Je me suis reconverti dans le développement web et l'intelligence artificielle, que j'utilise chaque jour. Je sais ce qu'un artisan attend d'un site : qu'il soit clair, qu'on le trouve sur Google et qu'il fasse sonner le téléphone.": "I retrained in web development and artificial intelligence, which I use every day. I know what a tradesperson expects from a website: that it's clear, that people find it on Google, and that it makes the phone ring.", "près de Saint-Palais": "near Saint-Palais", "Un seul interlocuteur": "One point of contact", "du devis à la mise en ligne": "from quote to launch", "Je réponds moi-même": "I answer myself", "pas de standard, pas d'agence": "no call centre, no agency", "Me parler de votre projet": "Tell me about your project", "Fondateur de NextLevel Dev": "Founder of NextLevel Dev", "Explorer": "Explore", "Par où voulez-vous commencer ?": "Where would you like to start?", "Boutique": "Shop", "Les offres à prix fixe": "Fixed-price offers", "Essentiel, Visible, Sérénité : choisissez votre formule.": "Essential, Visible, Serenity: pick your plan.", "Réalisations": "Work", "Mes projets": "My projects", "ChantierBot, CVlink, MoodCast.": "ChantierBot, CVlink, MoodCast.", "4 étapes": "4 steps", "Ce que je fais": "What I do", "Parlons de votre projet": "Let's talk about your project", "🚀 Offre de lancement · places limitées": "🚀 Launch offer · limited spots", "dès": "from", "dès 590 €": "from €590", "Méthode": "Process", "Projets": "Projects", "Voir la boutique": "View the shop", "France & international · Développeur freelance": "France & worldwide · Freelance developer", "Des sites": "Websites that are", "rapides": "fast", ", sur mesure, et": ", custom-built, and", "boostés à l'IA": "AI-boosted", "NextLevel Dev conçoit et développe des sites vitrines, des applications web et des outils IA pour les artisans, commerces et entreprises, partout en France et à l'international. Un seul interlocuteur, du cadrage à la mise en ligne.": "NextLevel Dev designs and builds showcase websites, web applications and AI tools for craftspeople, shops and businesses, anywhere in France and around the world. One point of contact, from scoping to launch.", "Au-delà des limites.": "Beyond limits.", "Découvrir les offres": "Explore the offers", "Demander un devis": "Request a quote", "dès 800 €": "from €800", "le site vitrine": "for a showcase site", "France & monde": "France & worldwide", "éco-conception": "eco-design", "par défaut": "by default", "Pourquoi NextLevel Dev": "Why NextLevel Dev", "Un développeur, pas une agence — et c'est un avantage": "A developer, not an agency — and that's an advantage", "Pas d'intermédiaire, pas de sur-devis : vous parlez directement à la personne qui code votre projet, du premier échange à la mise en ligne.": "No middleman, no inflated quotes: you talk directly to the person writing the code for your project, from the first conversation to launch.", "Sur mesure, pas de template": "Custom-built, no templates", "Chaque site est construit pour votre activité, pas retapé depuis un thème générique.": "Every site is built for your business, not reworked from a generic theme.", "IA quand elle sert vraiment": "AI when it genuinely helps", "Chatbot, automatisations, recherche intelligente — intégrés seulement quand ils apportent une vraie valeur.": "Chatbots, automations, smart search — added only when they bring real value.", "Éco-conception par défaut": "Eco-design by default", "Code allégé, images optimisées, hébergement sobre : des sites rapides et plus légers pour la planète.": "Lean code, optimized images, low-impact hosting: faster sites that are lighter on the planet.", "Trois façons de passer au niveau supérieur": "Three ways to take it to the next level", "Un aperçu rapide — le détail complet, avec les fonctionnalités incluses, est dans la boutique.": "A quick overview — the full details, with everything included, are in the shop.", "Site Vitrine": "Showcase Website", "800 €": "€800", "à partir de": "from", "Une présence en ligne claire et professionnelle pour votre activité.": "A clear, professional online presence for your business.", "Design sur mesure, responsive": "Custom, responsive design", "Jusqu'à 5 pages": "Up to 5 pages", "Formulaire de contact": "Contact form", "Voir le détail": "See details", "Site Pro": "Pro site", "1 600 €": "€1,600", "Un site complet avec back-office, pour gérer votre activité au quotidien.": "A full website with a back office, to run your business day to day.", "Pages illimitées + CMS": "Unlimited pages + CMS", "Réservation ou catalogue": "Booking or product catalog", "Référencement local (SEO)": "Local SEO", "Application web": "Web application", "4 000 €": "€4,000", "Une application sur mesure pour votre métier : espace client, gestion, outils internes.": "A custom application for your trade: client area, management, internal tools.", "Front + back + base de données": "Front end + back end + database", "Comptes utilisateurs & back-office": "User accounts & back office", "IA intégrable si utile": "AI integration where useful", "Intégration IA": "AI integration", "Chatbot, automatisation ou recherche intelligente ajoutés à un site existant.": "A chatbot, automation or smart search added to an existing website.", "Tarif journalier": "Day rate", "280 €": "€280", "/ jour": "/ day", "Pour les évolutions, renforts ponctuels ou missions en régie.": "For updates, short-term support or time-and-materials work.", "Maintenance": "Maintenance", "49 €": "€49", "/ mois": "/ month", "Mises à jour, sauvegardes, sécurité et petites modifications.": "Updates, backups, security and small changes.", "Comment se déroule un projet": "How a project works", "Échange & cadrage": "Discussion & scoping", "On discute de votre activité, vos besoins réels et votre budget. Devis clair, sans surprise.": "We talk about your business, your real needs and your budget. A clear quote, no surprises.", "Design & maquette": "Design & mockup", "Une proposition visuelle adaptée à votre image, validée avant tout développement.": "A visual proposal that fits your brand, approved before any development starts.", "Développement": "Development", "Code sur mesure, testé, avec des points d'étape réguliers pour suivre l'avancement.": "Custom, tested code, with regular check-ins so you can follow progress.", "Livraison & suivi": "Delivery & follow-up", "Mise en ligne, prise en main, et disponibilité pour les ajustements après lancement.": "Launch, handover, and availability for adjustments after go-live.", "Projets & expérimentations": "Projects & experiments", "Ce que j'ai construit récemment": "What I've built recently", "Quelques projets techniques qui montrent l'étendue du stack — du web classique à l'IA appliquée.": "A few technical projects that show the breadth of the stack — from classic web to applied AI.", "Veille d'offres": "Job monitoring", "Agent IA qui surveille les offres d'emploi (France Travail, Adzuna), les note avec Claude et notifie sur Telegram.": "An AI agent that monitors job postings (France Travail, Adzuna), scores them with Claude and sends alerts on Telegram.", "Application progressive construite avec l'API Anthropic, pensée pour un usage quotidien léger.": "A progressive web app built with the Anthropic API, designed for light daily use.", "Assistant conversationnel": "Conversational assistant", "App conversationnelle SvelteKit + Mistral AI, développée en équipe avec PocketBase.": "A conversational app built with SvelteKit + Mistral AI, developed as a team with PocketBase.", "Un projet en tête ? Parlons-en.": "Got a project in mind? Let's talk.", "Réponse rapide, premier échange sans engagement.": "Quick reply, no-commitment first conversation.", "Écrire un email": "Send an email", "© 2026 NextLevel Dev — Christophe Datcharry · France & international": "© 2026 NextLevel Dev — Christophe Datcharry · France & worldwide", "Mentions légales": "Legal notice", "Outil RH": "HR tool", "Prototype pour cabinets de recrutement : une demande client et une base de CV deviennent des propositions de candidats prêtes à envoyer, avec motifs rédigés par l'IA et données personnelles masquées.": "A prototype for recruitment firms: a client request and a CV database become ready-to-send candidate proposals, with AI-written reasons and personal data hidden.", "Agent IA": "AI agent", "Agent IA pour artisans : analyse de photos de chantier, suivi multi-chantiers, prévision des stocks et devis.": "An AI agent for tradespeople: job-site photo analysis, multi-site tracking, stock forecasting and quotes.", "Voir le site en direct ↗": "View live site ↗", "Voir le projet sur GitHub ↗": "View project on GitHub ↗", "Ou écrivez directement à": "Or write directly to", "Envoyez-moi un message ici": "Send me a message here", "Votre nom": "Your name", "Votre email": "Your email", "Votre message": "Your message", "Ne pas remplir": "Do not fill in", "Développeur web freelance Pays Basque & Béarn · Sites pour artisans · NextLevel Dev": "Freelance web developer Basque Country & Béarn · Websites for craftspeople · NextLevel Dev", "Développeur web freelance près de Saint-Palais : création de site pour artisans et commerces du Pays Basque et du Béarn, applications et IA. Offre de lancement.": "Freelance web developer near Saint-Palais: websites for craftspeople and shops in the Basque Country and Béarn, web apps and AI. Launch offer.", "Pays Basque & Béarn · Développeur freelance": "Basque Country & Béarn · Freelance developer", "NextLevel Dev conçoit et développe des sites vitrines, des applications web et des outils IA pour les artisans, commerces et entreprises du Pays Basque et du Béarn, et 100 % à distance si vous préférez. Un seul interlocuteur, du cadrage à la mise en ligne.": "NextLevel Dev designs and builds showcase websites, web applications and AI tools for craftspeople, shops and businesses in the Basque Country and Béarn, and fully remote if you prefer. One point of contact, from scoping to launch.", "en offre de lancement": "launch offer", "un site clé en main": "a turnkey website", "Pays Basque & Béarn": "Basque Country & Béarn", "100 % à distance possible": "remote work possible", "Trois offres à prix fixe pensées pour les artisans et commerces. Le détail complet est dans la boutique.": "Three fixed-price offers designed for craftspeople and shops. Full details are in the shop.", "1 à 3 pages": "1 to 3 pages", "jusqu'à 5 pages": "up to 5 pages", "avec maintenance": "with maintenance", "Une présence claire pour exister en ligne et rassurer vos clients.": "A clear online presence to exist online and reassure your customers.", "Design adapté à votre métier, lisible sur mobile": "Design tailored to your trade, readable on mobile", "Formulaire de contact et bouton d'appel": "Contact form and call button", "Mise en ligne avec nom de domaine et hébergement": "Launch with domain name and hosting", "Pour être trouvé près de chez vous et montrer votre travail.": "To be found near you and show your work.", "Galerie de réalisations avec photos": "Gallery of your work with photos", "Fiche Google Business et SEO local de base": "Google Business profile and basic local SEO", "Suivi des visites (Google Search Console)": "Visit tracking (Google Search Console)", "L'offre Visible, plus la maintenance : hébergement, sécurité et une modification par mois.": "The Visible offer plus maintenance: hosting, security and one change per month.", "Tout ce que contient l'offre Visible": "Everything included in the Visible offer", "Hébergement et sécurité gérés": "Managed hosting and security", "Réponse rapide en cas de problème": "Quick response if anything goes wrong", "+ 35 €/mois": "+ €35/month", "+ 25 €/mois": "+ €25/month", "Pages illimitées, back-office, réservation ou catalogue, SEO local.": "Unlimited pages, back-office, booking or catalogue, local SEO.", "Réserver ma place": "Reserve my spot", "Voir le détail des offres": "See the offers in detail", "Témoignages": "Testimonials", "Je travaille au Pays Basque et en Béarn, et 100 % à distance si vous préférez.": "I work in the Basque Country and Béarn, and fully remote if you prefer.", "Votre email (pour que je vous réponde)": "Your email (so I can reply)", "L'offre qui vous intéresse": "The offer you are interested in", "Je ne sais pas encore": "I don't know yet", "Votre message (votre métier, votre besoin, vos délais)": "Your message (your trade, your need, your timeline)", "© 2026 NextLevel Dev — Christophe Datcharry · Pays Basque & Béarn · 100 % à distance possible": "© 2026 NextLevel Dev — Christophe Datcharry · Basque Country & Béarn · remote work possible", "🚀 Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque et du Béarn. Places limitées.": "🚀 Launch offer: 5 websites at a reduced price for craftspeople and shops in the Basque Country and Béarn. Limited spots.", "Vos informations servent uniquement à vous répondre et à préparer votre devis.": "Your details are only used to reply to you and prepare your quote.", "Politique de confidentialité": "Privacy policy", "Questions fréquentes": "Frequently asked questions", "Site pour artisan à Saint-Palais": "Websites for tradespeople in Saint-Palais", "Les réponses courtes": "Short answers", "Combien coûte un site internet pour un artisan ?": "How much does a website cost for a tradesperson?", "Un site pour artisan coûte 590 € pour 1 à 3 pages, ou 790 € pour un site de 5 pages au maximum avec fiche Google et référencement local. Ce sont des prix fixes, TVA non applicable.": "A website for a tradesperson costs €590 for 1 to 3 pages, or €790 for up to 5 pages with a Google listing and local SEO. These are fixed prices, VAT not applicable.", "Offre de lancement pour les 5 premiers clients : 390 € et 550 €.": "Launch offer for the first 5 clients: €390 and €550.", "Vous intervenez à Saint-Palais ?": "Do you work in Saint-Palais?", "Oui. Je suis installé à Béhasque-Lapiste, près de Saint-Palais, et je travaille pour les artisans et commerces de tout le Pays Basque et du Béarn. Le projet peut aussi se faire entièrement à distance.": "Yes. I am based in Béhasque-Lapiste, near Saint-Palais, and I work for tradespeople and shops across the Basque Country and Béarn. The project can also be done entirely remotely.", "Quel est le délai pour avoir mon site ?": "How long does it take to get my website?", "Comptez 2 à 3 semaines après réception de vos textes et de vos photos pour un site d'artisan. Un site Pro ou une application demande plus de temps : le délai est fixé ensemble au départ.": "Allow 2 to 3 weeks after I receive your texts and photos for a tradesperson’s website. A Pro site or an application takes longer: we set the timeline together at the start.", "Est-ce que le site m’appartient ?": "Do I own the website?", "Oui. Une fois le paiement complet réglé, le site est à vous. La maintenance mensuelle est facultative.": "Yes. Once full payment has been made, the website is yours. Monthly maintenance is optional.", "Faut-il tout payer d’avance ?": "Do I have to pay everything upfront?", "Non. Un acompte de 30 % est demandé à la commande. Le solde est réglé selon les modalités du devis.": "No. A 30% deposit is requested when ordering. The balance is paid as set out in the quote.", "Comment vous joindre ?": "How can I reach you?", "Par e-mail à chris@nextleveldev.fr ou avec le formulaire du site. Je réponds moi-même, en général sous 24 h.": "By email at chris@nextleveldev.fr or with the form on this site. I reply myself, usually within 24 hours."};
+  var DICT = {"Pour les métiers d'ici": "For local trades", "Un site pensé pour votre métier": "A website designed for your trade", "Plombier, maçon ou boulangère : vos clients vous cherchent sur leur téléphone. Votre site doit leur montrer votre travail et leur donner envie de vous appeler.": "Plumber, builder or baker: your customers look for you on their phone. Your website should show your work and make them want to call you.", "Plombier": "Plumber", "Électricien": "Electrician", "Maçon": "Builder", "Paysagiste": "Landscaper", "Menuisier": "Carpenter", "Couvreur": "Roofer", "Boulangerie": "Bakery", "Gîte & chambres d'hôtes": "Holiday cottage & B&B", "Commerce": "Shop", "Appeler": "Call", "Dépannage rapide, devis clair": "Fast repairs, clear quotes", "Saint-Palais et alentours": "Saint-Palais and nearby", "Exemple de démonstration": "Demo example · fictional business", "Artisans & commerces": "Tradespeople & shops", "Pays Basque, Béarn, ailleurs": "Basque Country, Béarn, elsewhere", "Offre de lancement": "Launch offer", "5 sites à tarif réduit": "5 websites at a reduced price", "Pour les artisans et commerces": "For tradespeople and shops", "Pays Basque, Béarn ou ailleurs": "Basque Country, Béarn or elsewhere", "Places limitées": "Limited spots", "Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque, du Béarn ou d'ailleurs. Places limitées.": "Launch offer: 5 websites at a reduced price for tradespeople and shops in the Basque Country, Béarn or elsewhere. Limited spots.", "Voir l'offre": "See the offer", "Christophe Datcharry": "Christophe Datcharry", "· fondateur de NextLevel Dev": "· founder of NextLevel Dev", "Ancien chef d'entreprise en espaces verts, reconverti dans le web et l'IA : je sais ce qu'un artisan attend d'un site, qu'on le trouve sur Google et qu'il fasse sonner le téléphone.": "A former landscaping business owner, now retrained in web and AI: I know what a tradesperson expects from a website — to be found on Google and to make the phone ring.", "Béhasque-Lapiste, près de Saint-Palais": "Béhasque-Lapiste, near Saint-Palais", "100 % à distance": "100% remote", "possible": "possible", "Qui je suis": "About me", "J'ai été artisan. Aujourd'hui, je crée les sites des artisans.": "I used to be a tradesman. Today, I build websites for tradespeople.", "De 2007 à 2011, j'ai dirigé ma propre entreprise d'espaces verts. J'ai ensuite passé des années sur le terrain : préparation de commandes, préparation automobile, tournées de facteur, conduite de ligne en usine.": "From 2007 to 2011, I ran my own landscaping business. I then spent years on the ground: order picking, car preparation, postal rounds, running a factory production line.", "Je me suis reconverti dans le développement web et l'intelligence artificielle, que j'utilise chaque jour. Je sais ce qu'un artisan attend d'un site : qu'il soit clair, qu'on le trouve sur Google et qu'il fasse sonner le téléphone.": "I retrained in web development and artificial intelligence, which I use every day. I know what a tradesperson expects from a website: that it's clear, that people find it on Google, and that it makes the phone ring.", "près de Saint-Palais": "near Saint-Palais", "Un seul interlocuteur": "One point of contact", "du devis à la mise en ligne": "from quote to launch", "Je réponds moi-même": "I answer myself", "pas de standard, pas d'agence": "no call centre, no agency", "Me parler de votre projet": "Tell me about your project", "Fondateur de NextLevel Dev": "Founder of NextLevel Dev", "Explorer": "Explore", "Par où voulez-vous commencer ?": "Where would you like to start?", "Boutique": "Shop", "Les offres à prix fixe": "Fixed-price offers", "Essentiel, Visible, Sérénité : choisissez votre formule.": "Essential, Visible, Serenity: pick your plan.", "Réalisations": "Work", "Mes projets": "My projects", "ChantierBot, CVlink, MoodCast.": "ChantierBot, CVlink, MoodCast.", "4 étapes": "4 steps", "Ce que je fais": "What I do", "Parlons de votre projet": "Let's talk about your project", "🚀 Offre de lancement · places limitées": "🚀 Launch offer · limited spots", "dès": "from", "dès 590 €": "from €590", "Méthode": "Process", "Projets": "Projects", "Voir la boutique": "View the shop", "France & international · Développeur freelance": "France & worldwide · Freelance developer", "Des sites": "Websites that are", "rapides": "fast", ", sur mesure, et": ", custom-built, and", "boostés à l'IA": "AI-boosted", "NextLevel Dev conçoit et développe des sites vitrines, des applications web et des outils IA pour les artisans, commerces et entreprises, partout en France et à l'international. Un seul interlocuteur, du cadrage à la mise en ligne.": "NextLevel Dev designs and builds showcase websites, web applications and AI tools for craftspeople, shops and businesses, anywhere in France and around the world. One point of contact, from scoping to launch.", "Au-delà des limites.": "Beyond limits.", "Découvrir les offres": "Explore the offers", "Demander un devis": "Request a quote", "dès 800 €": "from €800", "le site vitrine": "for a showcase site", "France & monde": "France & worldwide", "éco-conception": "eco-design", "par défaut": "by default", "Pourquoi NextLevel Dev": "Why NextLevel Dev", "Un développeur, pas une agence — et c'est un avantage": "A developer, not an agency — and that's an advantage", "Pas d'intermédiaire, pas de sur-devis : vous parlez directement à la personne qui code votre projet, du premier échange à la mise en ligne.": "No middleman, no inflated quotes: you talk directly to the person writing the code for your project, from the first conversation to launch.", "Sur mesure, pas de template": "Custom-built, no templates", "Chaque site est construit pour votre activité, pas retapé depuis un thème générique.": "Every site is built for your business, not reworked from a generic theme.", "IA quand elle sert vraiment": "AI when it genuinely helps", "Chatbot, automatisations, recherche intelligente — intégrés seulement quand ils apportent une vraie valeur.": "Chatbots, automations, smart search — added only when they bring real value.", "Éco-conception par défaut": "Eco-design by default", "Code allégé, images optimisées, hébergement sobre : des sites rapides et plus légers pour la planète.": "Lean code, optimized images, low-impact hosting: faster sites that are lighter on the planet.", "Trois façons de passer au niveau supérieur": "Three ways to take it to the next level", "Un aperçu rapide — le détail complet, avec les fonctionnalités incluses, est dans la boutique.": "A quick overview — the full details, with everything included, are in the shop.", "Site Vitrine": "Showcase Website", "800 €": "€800", "à partir de": "from", "Une présence en ligne claire et professionnelle pour votre activité.": "A clear, professional online presence for your business.", "Design sur mesure, responsive": "Custom, responsive design", "Jusqu'à 5 pages": "Up to 5 pages", "Formulaire de contact": "Contact form", "Voir le détail": "See details", "Site Pro": "Pro site", "1 600 €": "€1,600", "Un site complet avec back-office, pour gérer votre activité au quotidien.": "A full website with a back office, to run your business day to day.", "Pages illimitées + CMS": "Unlimited pages + CMS", "Réservation ou catalogue": "Booking or product catalog", "Référencement local (SEO)": "Local SEO", "Application web": "Web application", "4 000 €": "€4,000", "Une application sur mesure pour votre métier : espace client, gestion, outils internes.": "A custom application for your trade: client area, management, internal tools.", "Front + back + base de données": "Front end + back end + database", "Comptes utilisateurs & back-office": "User accounts & back office", "IA intégrable si utile": "AI integration where useful", "Intégration IA": "AI integration", "Chatbot, automatisation ou recherche intelligente ajoutés à un site existant.": "A chatbot, automation or smart search added to an existing website.", "Tarif journalier": "Day rate", "280 €": "€280", "/ jour": "/ day", "Pour les évolutions, renforts ponctuels ou missions en régie.": "For updates, short-term support or time-and-materials work.", "Maintenance": "Maintenance", "49 €": "€49", "/ mois": "/ month", "Mises à jour, sauvegardes, sécurité et petites modifications.": "Updates, backups, security and small changes.", "Comment se déroule un projet": "How a project works", "Échange & cadrage": "Discussion & scoping", "On discute de votre activité, vos besoins réels et votre budget. Devis clair, sans surprise.": "We talk about your business, your real needs and your budget. A clear quote, no surprises.", "Design & maquette": "Design & mockup", "Une proposition visuelle adaptée à votre image, validée avant tout développement.": "A visual proposal that fits your brand, approved before any development starts.", "Développement": "Development", "Code sur mesure, testé, avec des points d'étape réguliers pour suivre l'avancement.": "Custom, tested code, with regular check-ins so you can follow progress.", "Livraison & suivi": "Delivery & follow-up", "Mise en ligne, prise en main, et disponibilité pour les ajustements après lancement.": "Launch, handover, and availability for adjustments after go-live.", "Projets & expérimentations": "Projects & experiments", "Ce que j'ai construit récemment": "What I've built recently", "Quelques projets techniques qui montrent l'étendue du stack — du web classique à l'IA appliquée.": "A few technical projects that show the breadth of the stack — from classic web to applied AI.", "Veille d'offres": "Job monitoring", "Agent IA qui surveille les offres d'emploi (France Travail, Adzuna), les note avec Claude et notifie sur Telegram.": "An AI agent that monitors job postings (France Travail, Adzuna), scores them with Claude and sends alerts on Telegram.", "Application progressive construite avec l'API Anthropic, pensée pour un usage quotidien léger.": "A progressive web app built with the Anthropic API, designed for light daily use.", "Assistant conversationnel": "Conversational assistant", "App conversationnelle SvelteKit + Mistral AI, développée en équipe avec PocketBase.": "A conversational app built with SvelteKit + Mistral AI, developed as a team with PocketBase.", "Un projet en tête ? Parlons-en.": "Got a project in mind? Let's talk.", "Réponse rapide, premier échange sans engagement.": "Quick reply, no-commitment first conversation.", "Écrire un email": "Send an email", "© 2026 NextLevel Dev — Christophe Datcharry · France & international": "© 2026 NextLevel Dev — Christophe Datcharry · France & worldwide", "Mentions légales": "Legal notice", "Outil RH": "HR tool", "Prototype pour cabinets de recrutement : une demande client et une base de CV deviennent des propositions de candidats prêtes à envoyer, avec motifs rédigés par l'IA et données personnelles masquées.": "A prototype for recruitment firms: a client request and a CV database become ready-to-send candidate proposals, with AI-written reasons and personal data hidden.", "Agent IA": "AI agent", "Agent IA pour artisans : analyse de photos de chantier, suivi multi-chantiers, prévision des stocks et devis.": "An AI agent for tradespeople: job-site photo analysis, multi-site tracking, stock forecasting and quotes.", "Voir le site en direct ↗": "View live site ↗", "Voir le projet sur GitHub ↗": "View project on GitHub ↗", "Ou écrivez directement à": "Or write directly to", "Envoyez-moi un message ici": "Send me a message here", "Votre nom": "Your name", "Votre email": "Your email", "Votre message": "Your message", "Ne pas remplir": "Do not fill in", "Développeur web freelance Pays Basque & Béarn · Sites pour artisans · NextLevel Dev": "Freelance web developer Basque Country & Béarn · Websites for craftspeople · NextLevel Dev", "Développeur web freelance près de Saint-Palais : création de site pour artisans et commerces du Pays Basque et du Béarn, applications et IA. Offre de lancement.": "Freelance web developer near Saint-Palais: websites for craftspeople and shops in the Basque Country and Béarn, web apps and AI. Launch offer.", "Pays Basque & Béarn · Développeur freelance": "Basque Country & Béarn · Freelance developer", "NextLevel Dev conçoit et développe des sites vitrines, des applications web et des outils IA pour les artisans, commerces et entreprises du Pays Basque et du Béarn, et 100 % à distance si vous préférez. Un seul interlocuteur, du cadrage à la mise en ligne.": "NextLevel Dev designs and builds showcase websites, web applications and AI tools for craftspeople, shops and businesses in the Basque Country and Béarn, and fully remote if you prefer. One point of contact, from scoping to launch.", "en offre de lancement": "launch offer", "un site clé en main": "a turnkey website", "Pays Basque & Béarn": "Basque Country & Béarn", "100 % à distance possible": "remote work possible", "Trois offres à prix fixe pensées pour les artisans et commerces. Le détail complet est dans la boutique.": "Three fixed-price offers designed for craftspeople and shops. Full details are in the shop.", "1 à 3 pages": "1 to 3 pages", "jusqu'à 5 pages": "up to 5 pages", "avec maintenance": "with maintenance", "Une présence claire pour exister en ligne et rassurer vos clients.": "A clear online presence to exist online and reassure your customers.", "Design adapté à votre métier, lisible sur mobile": "Design tailored to your trade, readable on mobile", "Formulaire de contact et bouton d'appel": "Contact form and call button", "Mise en ligne avec nom de domaine et hébergement": "Launch with domain name and hosting", "Pour être trouvé près de chez vous et montrer votre travail.": "To be found near you and show your work.", "Galerie de réalisations avec photos": "Gallery of your work with photos", "Fiche Google Business et SEO local de base": "Google Business profile and basic local SEO", "Suivi des visites (Google Search Console)": "Visit tracking (Google Search Console)", "L'offre Visible, plus la maintenance : hébergement, sécurité et une modification par mois.": "The Visible offer plus maintenance: hosting, security and one change per month.", "Tout ce que contient l'offre Visible": "Everything included in the Visible offer", "Hébergement et sécurité gérés": "Managed hosting and security", "Réponse rapide en cas de problème": "Quick response if anything goes wrong", "+ 35 €/mois": "+ €35/month", "+ 25 €/mois": "+ €25/month", "Pages illimitées, back-office, réservation ou catalogue, SEO local.": "Unlimited pages, back-office, booking or catalogue, local SEO.", "Réserver ma place": "Reserve my spot", "Voir le détail des offres": "See the offers in detail", "Témoignages": "Testimonials", "Je travaille au Pays Basque et en Béarn, et 100 % à distance si vous préférez.": "I work in the Basque Country and Béarn, and fully remote if you prefer.", "Votre email (pour que je vous réponde)": "Your email (so I can reply)", "L'offre qui vous intéresse": "The offer you are interested in", "Je ne sais pas encore": "I don't know yet", "Votre message (votre métier, votre besoin, vos délais)": "Your message (your trade, your need, your timeline)", "© 2026 NextLevel Dev — Christophe Datcharry · Pays Basque & Béarn · 100 % à distance possible": "© 2026 NextLevel Dev — Christophe Datcharry · Basque Country & Béarn · remote work possible", "🚀 Offre de lancement : 5 sites à tarif réduit pour les artisans et commerces du Pays Basque et du Béarn. Places limitées.": "🚀 Launch offer: 5 websites at a reduced price for craftspeople and shops in the Basque Country and Béarn. Limited spots.", "Vos informations servent uniquement à vous répondre et à préparer votre devis.": "Your details are only used to reply to you and prepare your quote.", "Politique de confidentialité": "Privacy policy", "Questions fréquentes": "Frequently asked questions", "Site pour artisan à Saint-Palais": "Websites for tradespeople in Saint-Palais", "Les réponses courtes": "Short answers", "Combien coûte un site internet pour un artisan ?": "How much does a website cost for a tradesperson?", "Un site pour artisan coûte 590 € pour 1 à 3 pages, ou 790 € pour un site de 5 pages au maximum avec fiche Google et référencement local. Ce sont des prix fixes, TVA non applicable.": "A website for a tradesperson costs €590 for 1 to 3 pages, or €790 for up to 5 pages with a Google listing and local SEO. These are fixed prices, VAT not applicable.", "Offre de lancement pour les 5 premiers clients : 390 € et 550 €.": "Launch offer for the first 5 clients: €390 and €550.", "Vous intervenez à Saint-Palais ?": "Do you work in Saint-Palais?", "Oui. Je suis installé à Béhasque-Lapiste, près de Saint-Palais, et je travaille pour les artisans et commerces de tout le Pays Basque et du Béarn. Le projet peut aussi se faire entièrement à distance.": "Yes. I am based in Béhasque-Lapiste, near Saint-Palais, and I work for tradespeople and shops across the Basque Country and Béarn. The project can also be done entirely remotely.", "Quel est le délai pour avoir mon site ?": "How long does it take to get my website?", "Comptez 2 à 3 semaines après réception de vos textes et de vos photos pour un site d'artisan. Un site Pro ou une application demande plus de temps : le délai est fixé ensemble au départ.": "Allow 2 to 3 weeks after I receive your texts and photos for a tradesperson’s website. A Pro site or an application takes longer: we set the timeline together at the start.", "Est-ce que le site m’appartient ?": "Do I own the website?", "Oui. Une fois le paiement complet réglé, le site est à vous. La maintenance mensuelle est facultative.": "Yes. Once full payment has been made, the website is yours. Monthly maintenance is optional.", "Faut-il tout payer d’avance ?": "Do I have to pay everything upfront?", "Non. Un acompte de 30 % est demandé à la commande. Le solde est réglé selon les modalités du devis.": "No. A 30% deposit is requested when ordering. The balance is paid as set out in the quote.", "Comment vous joindre ?": "How can I reach you?", "Par e-mail à chris@nextleveldev.fr ou avec le formulaire du site. Je réponds moi-même, en général sous 24 h.": "By email at chris@nextleveldev.fr or with the form on this site. I reply myself, usually within 24 hours."};
   var lang = 'fr', originals = new Map(), listeners = [], origTitle = document.title;
   function norm(s) { return s.replace(/[\s ]+/g, ' ').trim(); }
   function has(k) { return Object.prototype.hasOwnProperty.call(DICT, k); }
@@ -1067,9 +1653,9 @@
   setLang(initial(), false);
 })();
 </script>
-<script src="assets/offer.js"></script>
-<script src="assets/fx.js"></script>
-<script>
+<script is:inline src="assets/offer.js"></script>
+<script is:inline src="assets/fx.js"></script>
+<script is:inline>
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1111,7 +1697,7 @@
   }, 1200);
 })();
 </script>
-<script>
+<script is:inline>
 (function () {
   var I = window.NLD_I18N, btn = document.getElementById('copy-mail'), timer;
   if (!btn) return;
@@ -1138,7 +1724,7 @@
   });
 })();
 </script>
-<script>
+<script is:inline>
 (function () {
   var I = window.NLD_I18N, f = document.getElementById('contact-form');
   if (!f) return;
@@ -1162,8 +1748,7 @@
   });
 })();
 </script>
-<script src="assets/portal.js" defer></script>
-<script src="assets/season.js" defer></script>
-<script src="assets/mail.js"></script>
-</body>
-</html>
+<script is:inline src="assets/portal.js" defer></script>
+<script is:inline src="assets/season.js" defer></script>
+<script is:inline src="assets/mail.js"></script>
+</Base>

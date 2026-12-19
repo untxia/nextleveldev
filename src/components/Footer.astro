@@ -1,0 +1,33 @@
+---
+// Pied de page commun. Les liens en plus changent selon la page.
+interface Link { href: string; label: string }
+interface Props {
+  extra?: Link[];
+  tagline?: string;
+}
+const {
+  extra = [{ href: 'creation-site-internet-artisan-saint-palais.html', label: 'Site pour artisan à Saint-Palais' }],
+  tagline = 'Au-delà des limites · { code. build. automate. innovate. }',
+} = Astro.props;
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo-nav.webp" alt="" />
+        <span>NextLevel Dev</span>
+      </div>
+      <div class="foot-links">
+        <a href="contact.html">Email</a>
+        <a href="https://linkedin.com/in/christophe-datcharry" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/untxia" target="_blank" rel="noopener">GitHub</a>
+        {extra.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="mentions-legales.html">Mentions légales</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NextLevel Dev — Christophe Datcharry · Pays Basque &amp; Béarn · 100&nbsp;% à distance possible</span>
+      <span>{tagline}</span>
+    </div>
+  </div>
+</footer>

@@ -167,7 +167,7 @@
         var my = y1 + (y2 - y1) * .55;
         h += '<path data-i="' + i + '" d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' C' + x1.toFixed(1) + ',' + my.toFixed(1) + ' ' + x2.toFixed(1) + ',' + (y2 - (y2 - y1) * .35).toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '"/><circle data-i="' + i + '" cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="5"/>';
       });
-      svg.innerHTML = '<defs><linearGradient id="hwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#29d3ee"/></linearGradient></defs>' + h;
+      svg.innerHTML = '<defs><linearGradient id="hwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wire-a)"/><stop offset="1" style="stop-color:var(--wire-b)"/></linearGradient></defs>' + h;
     };
     window.addEventListener('resize', function () { lines(); });
     window.addEventListener('load', function () { lines(); setTimeout(lines, 400); });
